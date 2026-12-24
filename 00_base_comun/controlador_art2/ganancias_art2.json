@@ -1,1 +1,11 @@
-{"kpp": 8, "kdp": 0, "kpv": 0.027, "kiv": 0.0, "alfa": 0.8807, "beta": 0.0737, "vmax": 3500.0, "slew": 60000.0}
+{
+ "kpp": 17.79,
+ "kdp": 0.0,
+ "kpv": 0.03715,
+ "kiv": 0.1354,
+ "alfa": 0.9465,
+ "beta": 0.1132,
+ "vmax": 3500.0,
+ "slew": 48240.0,
+ "nota": "v3 (24/12/2026): sintonizada en el robot con J = error + 0,15 vib_perp + 0,05 vib_par (sesion_2026-12-24/1_sintonia_cascada)."
+}

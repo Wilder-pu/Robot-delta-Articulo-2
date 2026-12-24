@@ -48,7 +48,7 @@ class Sensores:
 
 class Cascada:
     PARAMS = dict(N=25, fn_hz=6.0, zeta=0.15, retardo=3, tau_i=0.0, wp=1.0, wv=2.0, wa=0.3, wj=1e-3, wc=1e-4, wN=4.0, vmax=400.0, amax=3000.0, jmax=60000.0,
-                  sigma_a=0.10, q_a=2.0, retardo_imu=0, usar_imu=True, cola=3)
+                  sigma_a=0.10, q_a=2.0, retardo_imu=0, usar_imu=True, cola=3, k_perp=1.0)
 
     def __init__(self, cfg, ds, LIM, lim, sensores, dt=0.02, params=None, reloj=time.time):
         self.cfg, self.ds, self.LIM, self.lim, self.sen, self.dt = cfg, ds, LIM, lim, sensores, dt
@@ -60,7 +60,7 @@ class Cascada:
     def _construir(self):
         p = self.par
         self.mpc = ME.MPCEfector(dt=self.dt, N=int(p["N"]), fn_hz=p["fn_hz"], zeta=p["zeta"], retardo=int(p["retardo"]), tau_i=p["tau_i"], vmax=p["vmax"], amax=p["amax"], jmax=p["jmax"],
-                                 wp=p["wp"], wv=p["wv"], wa=p["wa"], wj=p["wj"], wc=p["wc"], wN=p["wN"])
+                                 wp=p["wp"], wv=p["wv"], wa=p["wa"], wj=p["wj"], wc=p["wc"], wN=p["wN"], k_perp=p["k_perp"])
         self.est = EST.EstimadorEfector(dt=self.dt, fn_hz=p["fn_hz"], zeta=p["zeta"], sigma_a=p["sigma_a"], q_a=p["q_a"], retardo_imu=int(p["retardo_imu"]))
 
     def configurar(self, **kw):

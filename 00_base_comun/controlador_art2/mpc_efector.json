@@ -1,5 +1,5 @@
 {
- "_nota": "Artículo 2. MPC sintonizado desde cero sobre la cascada v2 (pruebas/sintonizar_mpc.py, sintonia_mpc_v2/). Pesos iguales con y sin IMU. sigma_a = ruido medido de la IMU.",
+ "_nota": "Art\u00edculo 2. v3 (24/12/2026): pesos sintonizados en el robot sobre la cascada v3 con J = error + 0,15 vib_perp + 0,05 vib_par (sesion_2026-12-24/2_mpc). Comunes con y sin IMU.",
  "retardo": 2,
  "cola": 3,
  "desfase_ref": 5,
@@ -9,14 +9,15 @@
  "retardo_imu": 1,
  "vmax": 500.0,
  "N": 15,
- "wp": 10.16,
- "wv": 0.1024,
- "wa": 0.09508,
- "wj": 0.06212,
- "wc": 0.00434,
- "wN": 1.458,
- "amax": 10300.0,
- "jmax": 49440.0,
- "sigma_a": 0.6,
- "q_a": 2.418
+ "wp": 0.8388,
+ "wv": 0.02996,
+ "wa": 0.1255,
+ "wj": 0.0156,
+ "wc": 0.1,
+ "wN": 1.153,
+ "amax": 5263.0,
+ "jmax": 577100.0,
+ "sigma_a": 3.833,
+ "q_a": 1.322,
+ "k_perp": 9.69
 }

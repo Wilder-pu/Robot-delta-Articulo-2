@@ -27,7 +27,7 @@ ESC_P, ESC_V, ESC_A = 1.0, 20.0, 500.0           # mm, mm/s, mm/s^2
 
 class MPCEfector:
     def __init__(self, dt=0.02, N=25, fn_hz=6.0, zeta=0.15, retardo=2, tau_i=0.0, vmax=400.0, amax=3000.0, jmax=60000.0,
-                 wp=1.0, wv=2.0, wa=0.3, wj=1e-3, wc=1e-4, wN=4.0, ws=30.0, rho=2.0):
+                 wp=1.0, wv=2.0, wa=0.3, wj=1e-3, wc=1e-4, wN=4.0, ws=30.0, rho=2.0, k_perp=1.0):
         """dt [s]; fn_hz, zeta: flexibilidad del efector; retardo: periodos entre la consigna y los encoders (cola de la STM32);
         vmax [mm/s], amax [mm/s^2], jmax [mm/s^3]: limites de la CONSIGNA; wp/wv/wa/wj/wc/wN: pesos (ver arriba)."""
         self.dt, self.N, self.D = float(dt), int(N), int(retardo)
@@ -36,6 +36,8 @@ class MPCEfector:
         self.vmax, self.amax, self.jmax = float(vmax), float(amax), float(jmax)
         self.w = dict(wp=wp, wv=wv, wa=wa, wj=wj, wc=wc, wN=wN)
         self.ws, self.rho = ws, rho
+        self.k_perp = float(k_perp)                   # factor de wa para el error de aceleración PERPENDICULAR a la trayectoria (1 = isótropo)
+        self.dir_ant = np.zeros(3)
         self.maxit, self.eps = 120, 5e-4
         self._modelo()
         self.reiniciar(np.zeros(3))
@@ -92,7 +94,7 @@ class MPCEfector:
         self.Pu = 2.0 * self.esc * H
         n = N; rho, sigma = self.rho, 1e-6
         Kuu = self.Pu + (sigma + rho) * np.eye(n) + rho * (2 * self.Gcv_n.T @ self.Gcv_n + self.Gca_n.T @ self.Gca_n)
-        self.Kinv = np.linalg.inv(Kuu); self.Kss = 2 * self.ws * self.esc + sigma + 3 * rho
+        self.Kuu = Kuu; self.Kinv = np.linalg.inv(Kuu); self.Kss = 2 * self.ws * self.esc + sigma + 3 * rho
 
     # ------------------------------------------------------------------ estado
     def reiniciar(self, c, v=None, a=None, p=None, pv=None):
@@ -127,12 +129,20 @@ class MPCEfector:
         ep = self.Fp @ z0 - Rp; ev = self.Fv @ z0 - Rv; ea = self.Fa @ z0 - Ra          # (N,3): error si no se hiciera nada
         q = (self.Gp.T @ (self._swp[:, None] * ep) + self.Gv.T @ (self._swv[:, None] * ev) + self.Ga.T @ (self._swa[:, None] * ea))
         q = q + self._Hc * (self.Gca_n * self.amax).T @ (self.Fca @ z0)                  # termino lineal de wc * c''^2
+        H3 = None
+        if self.k_perp != 1.0:
+            Pp = self._perpendicular(Rp, Rv); s = self._swa * (self.k_perp - 1.0)
+            q = q + self.Ga.T @ (s[:, None] * np.einsum("kij,kj->ki", Pp, ea))
+            E = np.einsum("kl,km,kij->limj", self.Ga * s[:, None], self.Ga, Pp, optimize=True).reshape(3 * N, 3 * N)
+            E *= 2.0 * self.esc
+            Kuu3 = np.kron(self.Kuu, np.eye(3)) + E
+            H3 = (np.kron(self.Pu, np.eye(3)) + E, np.linalg.inv(Kuu3))
         q = 2.0 * self.esc * q
         fv = self.Fcv @ z0 / self.vmax; fa = self.Fca @ z0 / self.amax            # (N,3) normalizados
         big = 1e20
         lo = np.stack([-np.ones((N, 3)), np.zeros((N, 3)), np.full((N, 3), -big), -1 - fv, -1 - fa])
         hi = np.stack([np.ones((N, 3)), np.full((N, 3), big), 1 - fv, np.full((N, 3), big), 1 - fa])
-        xu, xs, y, it, res = self._admm(q, lo, hi)
+        xu, xs, y, it, res = self._admm(q, lo, hi, H3)
         ub = np.clip(xu, -1, 1); u0 = ub[0] * self.jmax
         u0 = np.clip(u0, (-self.amax - self.ca) / self.dt, (self.amax - self.ca) / self.dt); u0 = np.clip(u0, -self.jmax, self.jmax)     # el primer paso cumple a y jerk exactamente
         self.xu = np.vstack([ub[1:], ub[-1:]]); self.xs = np.vstack([xs[1:], xs[-1:]]); self.y = y
@@ -154,7 +164,17 @@ class MPCEfector:
         self.c = c_ant + s * (self.c - c_ant); self.cv = s * self.cv; self.ca = ca_ant + s * (self.ca - ca_ant)
         return self.c.copy(), self.cv.copy(), self.ca.copy()
 
-    def _admm(self, qu, lo, hi):
+    def _perpendicular(self, Rp, Rv):
+        """Proyector (N,3,3) sobre el plano perpendicular a la trayectoria en cada paso del horizonte. En las paradas (esquinas y final) se usa la
+        dirección del paso en movimiento más cercano; si nunca hubo movimiento, todo cuenta como perpendicular."""
+        n = np.linalg.norm(Rv, axis=1); mov = np.flatnonzero(n > 2.0)
+        if len(mov):
+            k = mov[np.argmin(np.abs(np.arange(len(n))[:, None] - mov[None, :]), axis=1)]
+            T = Rv[k] / n[k, None]; self.dir_ant = T[0].copy()
+        else: T = np.tile(self.dir_ant, (len(n), 1))
+        return np.eye(3) - T[:, :, None] * T[:, None, :]
+
+    def _admm(self, qu, lo, hi, H3=None):
         """ADMM (OSQP) con columnas = ejes. Bloques de restriccion: [jerk | holgura>=0 | Gv u - s | Gv u + s | Ga u]."""
         rho, sigma, alpha, ws = self.rho, 1e-6, 1.6, self.ws * self.esc
         Gv, Ga, Pu, Kinv, Kss = self.Gcv_n, self.Gca_n, self.Pu, self.Kinv, self.Kss
@@ -162,7 +182,8 @@ class MPCEfector:
         z = np.clip(np.stack([xu, xs, Gv @ xu - xs, Gv @ xu + xs, Ga @ xu]), lo, hi); rp = rd = np.nan; it = 0
         for it in range(1, self.maxit + 1):
             rz = rho * z - y
-            xtu = Kinv @ (sigma * xu - qu + rz[0] + Gv.T @ (rz[2] + rz[3]) + Ga.T @ rz[4])
+            rhs = sigma * xu - qu + rz[0] + Gv.T @ (rz[2] + rz[3]) + Ga.T @ rz[4]
+            xtu = Kinv @ rhs if H3 is None else (H3[1] @ rhs.ravel()).reshape(rhs.shape)
             xts = (sigma * xs + rz[1] - rz[2] + rz[3]) / Kss
             gv = Gv @ xtu
             zt = np.stack([xtu, xts, gv - xts, gv + xts, Ga @ xtu])
@@ -171,8 +192,9 @@ class MPCEfector:
             zn = np.clip(zr + y / rho, lo, hi); y = y + rho * (zr - zn); z = zn
             if it % 5 == 0:
                 gv = Gv @ xu; Ax = np.stack([xu, xs, gv - xs, gv + xs, Ga @ xu]); rp = np.max(np.abs(Ax - z))
-                rd = max(np.max(np.abs(Pu @ xu + qu + y[0] + Gv.T @ (y[2] + y[3]) + Ga.T @ y[4])), np.max(np.abs(2 * ws * xs + y[1] - y[2] + y[3])))
-                if rp <= self.eps * (1 + np.max(np.abs(Ax))) and rd <= self.eps * (1 + np.max(np.abs(qu)) + np.max(np.abs(Pu @ xu))): break
+                Px = Pu @ xu if H3 is None else (H3[0] @ xu.ravel()).reshape(xu.shape)
+                rd = max(np.max(np.abs(Px + qu + y[0] + Gv.T @ (y[2] + y[3]) + Ga.T @ y[4])), np.max(np.abs(2 * ws * xs + y[1] - y[2] + y[3])))
+                if rp <= self.eps * (1 + np.max(np.abs(Ax))) and rd <= self.eps * (1 + np.max(np.abs(qu)) + np.max(np.abs(Px))): break
         return xu, xs, y, it, (rp, rd)
 
     def actualizar_pesos(self, **w):

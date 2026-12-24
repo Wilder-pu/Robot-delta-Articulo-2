@@ -19,7 +19,12 @@ from trayectoria import Trayectoria
 DT, SUB = 0.02, 10
 PLANTA = dict(D=2, a=0.41, fn=19.5, zeta=0.15, lat_imu=0.02, ruido=0.6, sesgo=(0.0, 0.0, -0.2), ruido_enc=0.02)
 FIJOS = dict(retardo=2, tau_i=0.0224, fn_hz=19.5, zeta=0.15, retardo_imu=1, vmax=500.0, desfase=4)
-CASOS = [("circulo", 100), ("cuadrado", 300), ("estrella", 450)]
+CASOS = [("circulo", 200), ("cuadrado", 300), ("hexagono", 450), ("estrella", 450)]
+PESO_PERP, PESO_PAR = 0.15, 0.05               # mismo criterio que sintonizar_art2.py
+LAZO = Path(__file__).resolve().parents[2] / "00_base_comun/controlador_art2/lazo_mpc.json"   # identificar_lazo_mpc.py
+if LAZO.exists():
+    _l = json.loads(LAZO.read_text())
+    PLANTA.update(D=_l["D"], a=_l["a"]); FIJOS.update(retardo=_l["D"], tau_i=_l["tau_i"])
 
 
 def referencia(figura, v):
@@ -34,7 +39,7 @@ def simular(par, figura, vel, usar_imu, planta=PLANTA, semilla=1):
     rng = np.random.default_rng(semilla)
     t, rp, rv, ra, dur = referencia(figura, vel)
     mpc = MPCEfector(dt=DT, N=int(q["N"]), fn_hz=q["fn_hz"], zeta=q["zeta"], retardo=q["retardo"], tau_i=q["tau_i"], vmax=q["vmax"], amax=q["amax"],
-                     jmax=q["jmax"], wp=q["wp"], wv=q["wv"], wa=q["wa"], wj=q["wj"], wc=q["wc"], wN=q["wN"])
+                     jmax=q["jmax"], wp=q["wp"], wv=q["wv"], wa=q["wa"], wj=q["wj"], wc=q["wc"], wN=q["wN"], k_perp=q.get("k_perp", 1.0))
     est = EstimadorEfector(dt=DT, fn_hz=q["fn_hz"], zeta=q["zeta"], sigma_a=q["sigma_a"], q_a=q["q_a"], retardo_imu=q["retardo_imu"])
     P0 = rp[0]
     mpc.reiniciar(P0); est.reiniciar(P0 * 1e-3)
@@ -74,28 +79,36 @@ def simular(par, figura, vel, usar_imu, planta=PLANTA, semilla=1):
     err = float(np.sqrt(np.mean(np.sum((P - R)[m] ** 2, axis=1))))
     m2 = (tf >= 0) & (tf <= dur + 0.3)
     acc = np.diff(P, 2, axis=0) / h ** 2 * 1e-3
-    y = acc[m2[1:-1]]
-    W = np.hanning(len(y))[:, None]
+    ti = tf[1:-1]; mi = m2[1:-1]; ti = ti[mi]
+    tr = Trayectoria(dict(figura=figura, velocidad=vel, tamano=100, x=0, y=0, z=-350))
+    tg = np.arange(0, dur + 1e-9, 0.005); v = tr.evaluar(tg)[1]
+    ref_a = np.gradient(v, 0.005, axis=0) * 1e-3
+    y = acc[mi] - np.stack([np.interp(ti, tg, ref_a[:, k], left=0, right=0) for k in range(3)], 1)
     F = np.fft.rfftfreq(len(y), h)
-    Y = np.fft.rfft((y - y.mean(0)) * W, axis=0)
-    Y[(F < 4) | (F > 35)] = 0
-    vib = float(np.sqrt(np.sum(np.fft.irfft(Y, n=len(y), axis=0) ** 2) / np.sum(W ** 2)))
-    return err, vib
+    Y = np.fft.rfft(y - y.mean(0), axis=0)
+    Y[(F < 4) | (F > 45)] = 0
+    y = np.fft.irfft(Y, n=len(y), axis=0)
+    n = np.linalg.norm(v, axis=1); mov = np.flatnonzero(n > 2.0)
+    k = mov[np.argmin(np.abs(np.arange(len(tg))[:, None] - mov[None, :]), axis=1)]
+    T = v[k] / n[k, None]
+    T = np.stack([np.interp(ti, tg, T[:, i]) for i in range(3)], 1); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]
+    par = np.sum(y * T, 1); perp = y - par[:, None] * T
+    return err, float(np.sqrt(np.mean(np.sum(perp ** 2, 1)))), float(np.sqrt(np.mean(par ** 2)))
 
 
 def evaluar(par, planta=PLANTA, casos=CASOS):
     r = {}
     for imu in (False, True):
         v = np.array([simular(par, f, s, imu, planta) for f, s in casos])
-        r["imu" if imu else "sin"] = dict(err=float(v[:, 0].mean()), vib=float(v[:, 1].mean()))
-    J = np.mean([x["err"] + 0.5 * x["vib"] for x in r.values()])     # 1 m/s² de vibración cuesta como 0,5 mm de error
+        r["imu" if imu else "sin"] = dict(err=float(v[:, 0].mean()), perp=float(v[:, 1].mean()), par=float(v[:, 2].mean()))
+    J = np.mean([x["err"] + PESO_PERP * x["perp"] + PESO_PAR * x["par"] for x in r.values()])
     return dict(J=float(J), **r)
 
 
 def azar(rng):
     lg = lambda a, b: float(10 ** rng.uniform(np.log10(a), np.log10(b)))
     return dict(N=int(rng.choice([15, 25, 35])), wp=lg(0.3, 30), wv=lg(0.01, 3), wa=lg(0.05, 10), wj=lg(1e-4, 1), wc=lg(1e-6, 1e-1),
-                wN=lg(1, 10), amax=lg(1000, 12000), jmax=lg(1e4, 6e5), sigma_a=lg(0.3, 8), q_a=lg(0.3, 6))
+                wN=lg(1, 10), amax=lg(1000, 12000), jmax=lg(3e4, 6e5), sigma_a=lg(0.3, 8), q_a=lg(0.3, 6), k_perp=lg(2, 10))
 
 
 def _uno(par):
@@ -115,6 +128,7 @@ if __name__ == "__main__":
         for par, _ in res[:8]:
             for _ in range(12):
                 q = {k: (v if k == "N" else float(v * 10 ** rng.normal(0, 0.15))) for k, v in par.items()}
+                q["k_perp"] = float(np.clip(q["k_perp"], 2, 10))
                 nuevos.append(q)
         res += pool.map(_uno, nuevos)
     res.sort(key=lambda r: r[1]["J"])
@@ -127,5 +141,8 @@ if __name__ == "__main__":
         robustez.append(dict(par=par, nominal=r, peor=max(peor), media=float(np.mean([x[0] for x in peor]))))
         print(f"J nominal {r['J']:.3f}  media perturbada {robustez[-1]['media']:.3f}  peor {max(peor)[0]:.3f} {max(peor)[1]}", flush=True)
     el = min(robustez, key=lambda x: x["nominal"]["J"] + x["media"])
+    # semillas para la sintonía en el robot: los 12 mejores con N común (el N del elegido)
+    sem = [dict(FIJOS, **p) for p, _ in res if p["N"] == el["par"]["N"]][:12]
+    json.dump(sem, open(out / "semillas.json", "w"), indent=0)
     json.dump(dict(planta=PLANTA, fijos=FIJOS, elegido=el, robustez=robustez, todos=[dict(par=p, **r) for p, r in res]), open(out / "sintonia.json", "w"), indent=1)
     print("ELEGIDO", json.dumps(el, indent=1))

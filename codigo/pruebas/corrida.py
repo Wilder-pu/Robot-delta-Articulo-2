@@ -134,13 +134,13 @@ def main():
                 m = modelo.px_a_robot(np.median(xs), np.median(ys), -350.0)[0]; d.append(m - fk[:2])
             d = np.array(d); sesgo = d.mean(0); rms = float(np.sqrt((d ** 2).sum(1).mean()))
             ver = dict(puntos=5, sesgo_mm=sesgo.round(3).tolist(), sesgo_modulo_mm=round(float(np.hypot(*sesgo)), 3), rms_mm=round(rms, 3), diferencias_mm=d.round(3).tolist())
-            (salida / "verificacion_xy.json").write_text(json.dumps(ver, indent=1)); print("Verificación XY:", ver["sesgo_mm"], "RMS", ver["rms_mm"], flush=True)
+            (salida / f"verificacion_xy_{filas[0]['id']}.json").write_text(json.dumps(ver, indent=1)); print("Verificación XY:", ver["sesgo_mm"], "RMS", ver["rms_mm"], flush=True)
             # Decisión 18/12/2026: la relación cámara–robot se traslada ~1 mm entre sesiones (causa sin determinar); la forma del modelo se
             # mantiene y se corrige con una traslación (x, y) medida en estos 5 puntos. Se aborta si la traslación es > 3 mm o si el residuo
             # tras corregir es > 0,7 mm RMS (entonces el desfase no es una traslación y hay que recalibrar).
             resid = float(np.sqrt(((d - sesgo) ** 2).sum(1).mean()))
             ver.update(offset_aplicado_mm=(-sesgo).round(3).tolist(), residuo_rms_tras_corregir_mm=round(resid, 3))
-            (salida / "verificacion_xy.json").write_text(json.dumps(ver, indent=1)); print("  residuo tras corregir (RMS mm):", round(resid, 3), flush=True)
+            (salida / f"verificacion_xy_{filas[0]['id']}.json").write_text(json.dumps(ver, indent=1)); print("  residuo tras corregir (RMS mm):", round(resid, 3), flush=True)
             if np.hypot(*sesgo) > 3.0 or resid > 0.7: raise RuntimeError(f"La calibración XY cambió (sesgo {sesgo.round(2).tolist()} mm, residuo {resid:.2f} mm): recalibrar antes de la sesión.")
             modelo.offset_mm = -sesgo
         for f in filas:
@@ -196,7 +196,7 @@ def main():
                 print("Se detiene la sesión tras una corrida incompleta.", flush=True); break
             time.sleep(3)
     finally:
-        (salida / "sesion.json").write_text(json.dumps(dict(plan=a.plan, ganancias=gan, nota=a.nota, homing_por_corrida=not a.sin_homing_por_corrida, corridas=registro, terminado_utc=datetime.now(timezone.utc).isoformat()), indent=1, default=str))
+        (salida / f"sesion_{filas[0]['id']}.json").write_text(json.dumps(dict(plan=a.plan, ganancias=gan, nota=a.nota, homing_por_corrida=not a.sin_homing_por_corrida, corridas=registro, terminado_utc=datetime.now(timezone.utc).isoformat()), indent=1, default=str))
         if cam is not None: cam.cerrar()
         try: ses.cerrar()
         except Exception: pass

@@ -1,0 +1,56 @@
+{
+ "plan": "../protocolo/plan_identificacion_mpc.csv",
+ "ganancias": {
+  "kpp": 17.79,
+  "kdp": 0.0,
+  "kpv": 0.03715,
+  "kiv": 0.1354,
+  "alfa": 0.9465,
+  "beta": 0.1132,
+  "vmax": 3500.0,
+  "slew": 48240.0
+ },
+ "nota": "",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "I_001",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.0978,
+    "p95": 0.1873,
+    "max": 0.284,
+    "n": 295
+   },
+   "contorno_camara_mm": {
+    "rms": 0.3271,
+    "p95": 0.6082,
+    "max": 0.7099,
+    "n": 113
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 0.2293,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "I_002",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1434,
+    "p95": 0.2827,
+    "max": 0.3941,
+    "n": 125
+   },
+   "contorno_camara_mm": {
+    "rms": 0.4536,
+    "p95": 0.8152,
+    "max": 0.9811,
+    "n": 47
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 0.3102,
+   "deteccion_fraccion": 1.0
+  }
+ ],
+ "terminado_utc": "2026-12-24T03:30:08.626943+00:00"
+}

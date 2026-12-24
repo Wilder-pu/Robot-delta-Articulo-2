@@ -1,0 +1,71 @@
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2]).
+  1 semilla J 0.631  pd_pi: err 0.356 perp 1.45 par 1.14
+  2 semilla J 0.591  pd_pi: err 0.271 perp 1.74 par 1.19
+  3 semilla J 0.613  pd_pi: err 0.328 perp 1.51 par 1.16
+  4 semilla J 0.629  pd_pi: err 0.333 perp 1.56 par 1.23
+  5 semilla J 0.627  pd_pi: err 0.343 perp 1.49 par 1.21
+  6 semilla J 0.598  pd_pi: err 0.313 perp 1.51 par 1.16
+  7 semilla J 0.620  pd_pi: err 0.339 perp 1.48 par 1.17
+  8 semilla J 0.613  pd_pi: err 0.339 perp 1.44 par 1.15
+  9 semilla J 0.617  pd_pi: err 0.335 perp 1.47 par 1.24
+ 10 semilla J 0.628  pd_pi: err 0.309 perp 1.72 par 1.24
+ 11 semilla J 0.582  pd_pi: err 0.303 perp 1.45 par 1.22
+ 12 semilla J 0.601  pd_pi: err 0.303 perp 1.57 par 1.25
+ 13 local   J 0.711  pd_pi: err 0.419 perp 1.54 par 1.25
+ 14 local   J 0.582  pd_pi: err 0.300 perp 1.48 par 1.19
+ 15 local   J 0.619  pd_pi: err 0.330 perp 1.52 par 1.22
+ 16 local   J 0.656  pd_pi: err 0.378 perp 1.45 par 1.22
+Traceback (most recent call last):
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/pruebas/sintonizar_art2.py", line 184, in <module>
+    probar({k: valor(rangos[k], unidad(rangos[k], padre[k]) + rng.normal(0, 0.08)) for k in rangos}, "local")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/pruebas/sintonizar_art2.py", line 170, in probar
+    r = robot.evaluar(g)
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/pruebas/sintonizar_art2.py", line 136, in evaluar
+    r = self.correr(g, modo)
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/pruebas/sintonizar_art2.py", line 124, in correr
+    self.recuperar()
+    ~~~~~~~~~~~~~~^^
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/pruebas/sintonizar_art2.py", line 105, in recuperar
+    raise RuntimeError(f"homing tras un corte: {err}")
+RuntimeError: homing tras un corte: 'NoneType' object has no attribute 'en_homing' and no __dict__ for setting new attributes
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -3]).
+ 17 local   J 0.572  pd_pi: err 0.257 perp 1.71 par 1.19
+ 18 local   J 0.586  pd_pi: err 0.230 perp 1.94 par 1.30
+ 19 local   J 0.625  pd_pi: err 0.251 perp 2.08 par 1.24
+ 20 local   J 0.614  pd_pi: err 0.274 perp 1.85 par 1.26
+ 21 local   J 0.594  pd_pi: err 0.245 perp 1.93 par 1.21
+ 22 local   J 0.643  pd_pi: err 0.278 perp 1.99 par 1.33
+ 23 local   J 0.629  pd_pi: err 0.285 perp 1.85 par 1.31
+ 24 local   J 0.567  pd_pi: err 0.259 perp 1.64 par 1.24
+ 25 local   J 0.600  pd_pi: err 0.258 perp 1.84 par 1.31
+ 26 local   J 0.661  pd_pi: err 0.276 perp 2.15 par 1.26
+ 27 local   J 0.614  pd_pi: err 0.335 perp 1.47 par 1.17
+ 28 local   J 0.617  pd_pi: err 0.331 perp 1.49 par 1.26
+ 29 local   J 0.588  pd_pi: err 0.326 perp 1.37 par 1.12
+ 30 local   J 0.576  pd_pi: err 0.273 perp 1.60 par 1.24
+ 31 local   J 0.599  pd_pi: err 0.263 perp 1.80 par 1.33
+ 32 local   J 0.569  pd_pi: err 0.241 perp 1.74 par 1.33
+ 33 local   J 0.582  pd_pi: err 0.260 perp 1.70 par 1.33
+ 34 local   J 0.621  pd_pi: err 0.305 perp 1.66 par 1.33
+ 35 local   J 0.601  pd_pi: err 0.293 perp 1.62 par 1.28
+ 36 local   J 0.605  pd_pi: err 0.293 perp 1.65 par 1.29
+ 37 local   J 0.583  pd_pi: err 0.259 perp 1.74 par 1.27
+ 38 local   J 0.618  pd_pi: err 0.328 perp 1.49 par 1.30
+ 39 local   J 0.575  pd_pi: err 0.277 perp 1.59 par 1.21
+ 40 local   J 0.578  pd_pi: err 0.277 perp 1.58 par 1.30
+ 41 local   J 0.633  pd_pi: err 0.331 perp 1.61 par 1.22
+ 42 local   J 0.587  pd_pi: err 0.256 perp 1.75 par 1.36
+ 43 repite  J 0.581  pd_pi: err 0.280 perp 1.60 par 1.22
+ 44 repite  J 0.558  pd_pi: err 0.257 perp 1.57 par 1.28
+ 45 repite  J 0.574  pd_pi: err 0.280 perp 1.53 par 1.27
+ 46 repite  J 0.594  pd_pi: err 0.256 perp 1.80 par 1.35
+ 47 repite  J 0.569  pd_pi: err 0.243 perp 1.74 par 1.29
+ 48 repite  J 0.611  pd_pi: err 0.263 perp 1.89 par 1.30
+ 49 repite  J 0.581  pd_pi: err 0.274 perp 1.63 par 1.26
+ 50 repite  J 0.566  pd_pi: err 0.250 perp 1.68 par 1.29
+ 51 repite  J 0.575  pd_pi: err 0.267 perp 1.62 par 1.28
+ 52 repite  J 0.619  pd_pi: err 0.326 perp 1.52 par 1.29
+ 53 repite  J 0.568  pd_pi: err 0.277 perp 1.52 par 1.25
+ 54 repite  J 0.578  pd_pi: err 0.298 perp 1.44 par 1.29
+ELEGIDO J 0.574 {"kpp": 17.79, "kdp": 0.0, "kpv": 0.03715, "kiv": 0.1354, "alfa": 0.9465, "beta": 0.1132, "slew": 48240.0}

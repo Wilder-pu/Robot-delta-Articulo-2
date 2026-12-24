@@ -1,0 +1,18 @@
+# p00123 hexagono 450
+
+- Controlador: PD → PI en cascada
+- ID: `p00123`
+- Estado: completo
+- Entorno: robot físico
+- Trayectoria: hexagono · 450 mm/s
+- Identificador de trayectoria: `d6d62306c43935ae`
+- Duración de referencia: 1.443 s
+- Huecos de cola: 0
+- Parámetros de la pasada: kpp=16.13, kdp=0.0132, kpv=0.048, kiv=0.1101, alfa=0.9478, beta=0.091, slew=48170, vmax=3500.
+- Error temporal por cinemática directa: 0.390 mm RMS, 0.713 mm pico y 0.635 mm P95.
+- Vibración 4–35 Hz: 4.267 m/s² RMS.
+
+La posición se reconstruye con los encoders mediante cinemática directa.
+La medición óptica, al procesarse, se guarda en optica.json y optica.csv.
+
+[Referencia](referencia.csv) · [Seguimiento](seguimiento.csv) · [IMU](imu.csv) · [Resumen](resumen.json)

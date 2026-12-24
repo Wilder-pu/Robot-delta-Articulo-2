@@ -1,0 +1,22 @@
+{
+ "_nota": "Artículo 2. MPC sintonizado desde cero sobre la cascada v2 (pruebas/sintonizar_mpc.py, sintonia_mpc_v2/). Pesos iguales con y sin IMU. sigma_a = ruido medido de la IMU.",
+ "retardo": 2,
+ "cola": 3,
+ "desfase_ref": 5,
+ "tau_i": 0.0224,
+ "fn_hz": 19.5,
+ "zeta": 0.15,
+ "retardo_imu": 1,
+ "vmax": 500.0,
+ "N": 15,
+ "wp": 10.16,
+ "wv": 0.1024,
+ "wa": 0.09508,
+ "wj": 0.06212,
+ "wc": 0.00434,
+ "wN": 1.458,
+ "amax": 10300.0,
+ "jmax": 49440.0,
+ "sigma_a": 0.6,
+ "q_a": 2.418
+}
