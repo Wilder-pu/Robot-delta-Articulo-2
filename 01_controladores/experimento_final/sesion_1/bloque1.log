@@ -1,0 +1,148 @@
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-3, -1, -3]).
+Verificación XY: [-0.061, -0.574] RMS 0.681
+  residuo tras corregir (RMS mm): 0.361
+== S1_001: mpc_sin_imu estrella_R50 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1041, "p95": 0.2054, "max": 0.2989}, "seguimiento_temporal_fk_mm": {"rms": 0.5202, "p95": 0.8248, "max": 1.1045}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.1994, "p95": 0.4063, "max": 0.5447}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.2906, "brecha_contorno_rms_mm": 0.0953}
+== S1_002: mpc_sin_imu hexagono_100 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0809, "p95": 0.1657, "max": 0.2157}, "seguimiento_temporal_fk_mm": {"rms": 0.2122, "p95": 0.3608, "max": 0.4965}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2507, "p95": 0.4854, "max": 0.5488}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.1146, "brecha_contorno_rms_mm": 0.1698}
+== S1_003: mpc_sin_imu cuadrado_100 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.2819, "p95": 0.7069, "max": 0.794}, "seguimiento_temporal_fk_mm": {"rms": 1.1004, "p95": 1.7479, "max": 2.1779}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.5871, "p95": 1.2234, "max": 1.2679}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.8442, "brecha_contorno_rms_mm": 0.3052}
+== S1_004: cerrado estrella_R50 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0691, "p95": 0.1354, "max": 0.2408}, "seguimiento_temporal_fk_mm": {"rms": 0.1131, "p95": 0.1941, "max": 0.2692}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2207, "p95": 0.4344, "max": 0.6158}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 0.6849, "brecha_contorno_rms_mm": 0.1516}
+== S1_005: mpc_sin_imu cuadrado_100 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.137, "p95": 0.3217, "max": 0.3553}, "seguimiento_temporal_fk_mm": {"rms": 0.7537, "p95": 1.3244, "max": 1.4543}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3577, "p95": 0.6138, "max": 0.7971}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.5285, "brecha_contorno_rms_mm": 0.2207}
+== S1_006: cerrado estrella_R50 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1223, "p95": 0.239, "max": 0.3032}, "seguimiento_temporal_fk_mm": {"rms": 0.4037, "p95": 0.6822, "max": 0.7887}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3652, "p95": 0.7835, "max": 0.977}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.8244, "brecha_contorno_rms_mm": 0.2429}
+== S1_007: cerrado hexagono_100 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1763, "p95": 0.301, "max": 0.4132}, "seguimiento_temporal_fk_mm": {"rms": 0.4224, "p95": 0.7068, "max": 0.8527}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4811, "p95": 0.91, "max": 1.1311}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.9539, "brecha_contorno_rms_mm": 0.3048}
+== S1_008: mpc_sin_imu hexagono_100 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.5108, "p95": 1.0612, "max": 1.2742}, "seguimiento_temporal_fk_mm": {"rms": 1.1406, "p95": 1.7066, "max": 1.832}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.7214, "p95": 1.371, "max": 1.7152}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.9821, "brecha_contorno_rms_mm": 0.2106}
+== S1_009: mpc_sin_imu hexagono_100 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.2243, "p95": 0.4659, "max": 0.5799}, "seguimiento_temporal_fk_mm": {"rms": 0.7956, "p95": 1.2827, "max": 1.7672}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.405, "p95": 0.7234, "max": 1.021}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.7977, "brecha_contorno_rms_mm": 0.1807}
+== S1_010: mpc_sin_imu estrella_R50 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.175, "p95": 0.4497, "max": 0.5766}, "seguimiento_temporal_fk_mm": {"rms": 0.7331, "p95": 1.2162, "max": 1.5478}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3213, "p95": 0.7124, "max": 0.8952}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.2943, "brecha_contorno_rms_mm": 0.1463}
+== S1_011: cerrado circulo_R50 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.3281, "p95": 0.6541, "max": 0.7252}, "seguimiento_temporal_fk_mm": {"rms": 0.3226, "p95": 0.6014, "max": 0.8472}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.8065, "p95": 1.4817, "max": 1.8028}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 3.1805, "brecha_contorno_rms_mm": 0.4784}
+== S1_012: mpc_imu cuadrado_100 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0794, "p95": 0.1461, "max": 0.2343}, "seguimiento_temporal_fk_mm": {"rms": 0.2276, "p95": 0.3797, "max": 0.4907}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2278, "p95": 0.3804, "max": 0.4285}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.1132, "brecha_contorno_rms_mm": 0.1484}
+== S1_013: cerrado hexagono_100 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0821, "p95": 0.1607, "max": 0.2211}, "seguimiento_temporal_fk_mm": {"rms": 0.1268, "p95": 0.2144, "max": 0.2835}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2927, "p95": 0.6338, "max": 0.754}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 0.7685, "brecha_contorno_rms_mm": 0.2106}
+== S1_014: mpc_imu cuadrado_100 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.2818, "p95": 0.7073, "max": 0.794}, "seguimiento_temporal_fk_mm": {"rms": 0.9569, "p95": 1.538, "max": 1.6485}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.6317, "p95": 1.3987, "max": 1.7334}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 5.5602, "brecha_contorno_rms_mm": 0.3499}
+== S1_015: cerrado circulo_R50 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1931, "p95": 0.3893, "max": 0.5365}, "seguimiento_temporal_fk_mm": {"rms": 0.2125, "p95": 0.3863, "max": 0.5412}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.472, "p95": 0.8274, "max": 1.1682}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.093, "brecha_contorno_rms_mm": 0.2789}
+== S1_016: mpc_imu hexagono_100 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1305, "p95": 0.258, "max": 0.3382}, "seguimiento_temporal_fk_mm": {"rms": 0.4525, "p95": 0.7504, "max": 0.9073}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3241, "p95": 0.6406, "max": 0.9256}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.9525, "brecha_contorno_rms_mm": 0.1936}
+== S1_017: mpc_imu circulo_R50 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0885, "p95": 0.1645, "max": 0.288}, "seguimiento_temporal_fk_mm": {"rms": 0.2523, "p95": 0.435, "max": 0.6629}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3251, "p95": 0.595, "max": 0.8531}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.2107, "brecha_contorno_rms_mm": 0.2366}
+== S1_018: mpc_sin_imu circulo_R50 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.2816, "p95": 0.5631, "max": 0.7102}, "seguimiento_temporal_fk_mm": {"rms": 0.6199, "p95": 1.0801, "max": 1.2645}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.5724, "p95": 0.9664, "max": 1.2697}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 4.5479, "brecha_contorno_rms_mm": 0.2908}
+== S1_019: mpc_sin_imu cuadrado_100 200 mm/s ==
+AVISO al cerrar: 'S' -> err abortado
+Traceback (most recent call last):
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/pruebas/corrida_art2.py", line 12, in <module>
+    corrida.main()
+    ~~~~~~~~~~~~^^
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/pruebas/corrida.py", line 164, in main
+    info, antes, err = ses.rehoming()
+                       ~~~~~~~~~~~~^^
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/interfaz_articulo1/robot.py", line 78, in rehoming
+    info = self.comp._hacer_homing(hw)
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/PRUEBAS_CONTORLADORES/comparador.py", line 498, in _hacer_homing
+    exito = hw.homing()
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/delta_fisico.py", line 318, in homing
+    self._cmd("H", timeout=120.0)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/delta_fisico.py", line 301, in _cmd
+    r = self.tr.io(c, timeout) if timeout != 1.0 else self.tr.io(c)
+        ~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/enlace.py", line 85, in io
+    l = self._leer()
+  File "/home/wilder/Documents/articulo_2_mpc_imu/codigo/enlace.py", line 72, in _leer
+    return self.s.readline().decode(errors="ignore").strip()
+           ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/serial/serialposix.py", line 565, in read
+    ready, _, _ = select.select([self.fd, self.pipe_abort_read_r], [], [], timeout.time_left())
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2]).
+Verificación XY: [-0.776, -0.73] RMS 1.081
+  residuo tras corregir (RMS mm): 0.182
+== S1_001: ya completa, se omite ==
+== S1_002: ya completa, se omite ==
+== S1_003: ya completa, se omite ==
+== S1_004: ya completa, se omite ==
+== S1_005: ya completa, se omite ==
+== S1_006: ya completa, se omite ==
+== S1_007: ya completa, se omite ==
+== S1_008: ya completa, se omite ==
+== S1_009: ya completa, se omite ==
+== S1_010: ya completa, se omite ==
+== S1_011: ya completa, se omite ==
+== S1_012: ya completa, se omite ==
+== S1_013: ya completa, se omite ==
+== S1_014: ya completa, se omite ==
+== S1_015: ya completa, se omite ==
+== S1_016: ya completa, se omite ==
+== S1_017: ya completa, se omite ==
+== S1_018: ya completa, se omite ==
+== S1_019: mpc_sin_imu cuadrado_100 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1031, "p95": 0.2109, "max": 0.2461}, "seguimiento_temporal_fk_mm": {"rms": 0.4779, "p95": 0.7755, "max": 0.966}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.558, "p95": 1.1318, "max": 1.551}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.1397, "brecha_contorno_rms_mm": 0.4549}
+== S1_020: mpc_imu estrella_R50 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0738, "p95": 0.1477, "max": 0.2049}, "seguimiento_temporal_fk_mm": {"rms": 0.2085, "p95": 0.3532, "max": 0.5217}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3698, "p95": 0.7731, "max": 0.9389}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.0991, "brecha_contorno_rms_mm": 0.296}
+== S1_021: mpc_imu circulo_R50 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.3311, "p95": 0.6431, "max": 0.7891}, "seguimiento_temporal_fk_mm": {"rms": 0.788, "p95": 1.3233, "max": 1.6243}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.5868, "p95": 1.0413, "max": 1.0735}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.7368, "brecha_contorno_rms_mm": 0.2557}
+== S1_022: cerrado cuadrado_100 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0753, "p95": 0.1428, "max": 0.2191}, "seguimiento_temporal_fk_mm": {"rms": 0.1265, "p95": 0.2184, "max": 0.3252}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.433, "p95": 0.8061, "max": 0.9162}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 0.9768, "brecha_contorno_rms_mm": 0.3577}
+== S1_023: mpc_imu estrella_R50 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.396, "p95": 1.0541, "max": 1.2917}, "seguimiento_temporal_fk_mm": {"rms": 1.2066, "p95": 1.8551, "max": 2.3347}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.6296, "p95": 1.4465, "max": 1.7315}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 5.2985, "brecha_contorno_rms_mm": 0.2336}
+== S1_024: mpc_imu hexagono_100 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.2223, "p95": 0.4443, "max": 0.6004}, "seguimiento_temporal_fk_mm": {"rms": 0.7183, "p95": 1.1955, "max": 1.4211}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4113, "p95": 0.7798, "max": 0.8834}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.1013, "brecha_contorno_rms_mm": 0.189}
+== S1_025: mpc_imu estrella_R50 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1054, "p95": 0.2252, "max": 0.2989}, "seguimiento_temporal_fk_mm": {"rms": 0.4642, "p95": 0.7423, "max": 1.0337}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3058, "p95": 0.637, "max": 0.7344}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.4421, "brecha_contorno_rms_mm": 0.2004}
+== S1_026: mpc_imu hexagono_100 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0822, "p95": 0.1702, "max": 0.2451}, "seguimiento_temporal_fk_mm": {"rms": 0.2119, "p95": 0.3627, "max": 0.5026}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3125, "p95": 0.5581, "max": 0.6534}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.367, "brecha_contorno_rms_mm": 0.2303}
+== S1_027: mpc_imu estrella_R50 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1781, "p95": 0.4439, "max": 0.5766}, "seguimiento_temporal_fk_mm": {"rms": 0.7087, "p95": 1.1457, "max": 1.5926}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3841, "p95": 0.6691, "max": 1.0202}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.7587, "brecha_contorno_rms_mm": 0.206}
+== S1_028: cerrado cuadrado_100 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.117, "p95": 0.2283, "max": 0.3291}, "seguimiento_temporal_fk_mm": {"rms": 0.2314, "p95": 0.3968, "max": 0.5137}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.315, "p95": 0.6201, "max": 0.8463}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.0868, "brecha_contorno_rms_mm": 0.198}
+== S1_029: mpc_sin_imu circulo_R50 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0818, "p95": 0.1549, "max": 0.2736}, "seguimiento_temporal_fk_mm": {"rms": 0.1198, "p95": 0.2149, "max": 0.3114}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.56, "p95": 0.8873, "max": 0.9535}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.4449, "brecha_contorno_rms_mm": 0.4782}
+== S1_030: cerrado hexagono_100 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1115, "p95": 0.2157, "max": 0.3231}, "seguimiento_temporal_fk_mm": {"rms": 0.217, "p95": 0.3692, "max": 0.5323}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4684, "p95": 0.8805, "max": 1.0899}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 1.3509, "brecha_contorno_rms_mm": 0.3569}
+== S1_031: mpc_sin_imu estrella_R50 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0712, "p95": 0.1408, "max": 0.2575}, "seguimiento_temporal_fk_mm": {"rms": 0.2452, "p95": 0.4181, "max": 0.5705}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2552, "p95": 0.5372, "max": 0.6497}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.155, "brecha_contorno_rms_mm": 0.184}
+== S1_032: mpc_sin_imu circulo_R50 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.6952, "p95": 1.3355, "max": 1.4412}, "seguimiento_temporal_fk_mm": {"rms": 1.235, "p95": 2.036, "max": 2.2919}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.0568, "p95": 1.857, "max": 2.2276}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 6.8362, "brecha_contorno_rms_mm": 0.3616}
+== S1_033: cerrado estrella_R50 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.102, "p95": 0.1894, "max": 0.2897}, "seguimiento_temporal_fk_mm": {"rms": 0.249, "p95": 0.4277, "max": 0.5045}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3497, "p95": 0.7546, "max": 0.9085}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 1.8297, "brecha_contorno_rms_mm": 0.2477}
+== S1_034: cerrado cuadrado_100 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0981, "p95": 0.1957, "max": 0.2907}, "seguimiento_temporal_fk_mm": {"rms": 0.1827, "p95": 0.3158, "max": 0.4348}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4159, "p95": 0.9139, "max": 1.0782}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 1.4325, "brecha_contorno_rms_mm": 0.3178}
+== S1_035: cerrado estrella_R50 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0875, "p95": 0.1592, "max": 0.2292}, "seguimiento_temporal_fk_mm": {"rms": 0.2142, "p95": 0.3464, "max": 0.4955}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3957, "p95": 0.714, "max": 1.1851}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.185, "error_camara_vs_fk_alineado_mm_rms": 1.3969, "brecha_contorno_rms_mm": 0.3082}
+== S1_036: mpc_imu cuadrado_100 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1027, "p95": 0.2111, "max": 0.3001}, "seguimiento_temporal_fk_mm": {"rms": 0.4532, "p95": 0.7509, "max": 1.0337}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3398, "p95": 0.6945, "max": 0.8556}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.2717, "brecha_contorno_rms_mm": 0.2371}
+== S1_037: mpc_imu circulo_R50 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.6806, "p95": 1.3886, "max": 1.5545}, "seguimiento_temporal_fk_mm": {"rms": 1.3104, "p95": 2.1879, "max": 2.5666}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.2457, "p95": 2.26, "max": 2.3465}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 5.802, "brecha_contorno_rms_mm": 0.5651}
+== S1_038: cerrado circulo_R50 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0869, "p95": 0.176, "max": 0.2764}, "seguimiento_temporal_fk_mm": {"rms": 0.123, "p95": 0.2213, "max": 0.2888}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3024, "p95": 0.6213, "max": 0.7743}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 0.7877, "brecha_contorno_rms_mm": 0.2155}
+== S1_039: cerrado hexagono_100 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1279, "p95": 0.2308, "max": 0.2775}, "seguimiento_temporal_fk_mm": {"rms": 0.2427, "p95": 0.4131, "max": 0.4769}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.5356, "p95": 0.9172, "max": 1.0231}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.6184, "brecha_contorno_rms_mm": 0.4077}
+== S1_040: mpc_imu hexagono_100 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.5119, "p95": 1.042, "max": 1.2742}, "seguimiento_temporal_fk_mm": {"rms": 1.0265, "p95": 1.5384, "max": 1.8156}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.7859, "p95": 1.4483, "max": 2.1543}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 4.5283, "brecha_contorno_rms_mm": 0.274}
+== S1_041: mpc_sin_imu cuadrado_100 100 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.0797, "p95": 0.146, "max": 0.242}, "seguimiento_temporal_fk_mm": {"rms": 0.2169, "p95": 0.3624, "max": 0.5772}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4689, "p95": 1.0096, "max": 1.1364}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.3145, "brecha_contorno_rms_mm": 0.3892}
+== S1_042: cerrado circulo_R50 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1335, "p95": 0.2697, "max": 0.3407}, "seguimiento_temporal_fk_mm": {"rms": 0.3029, "p95": 0.548, "max": 0.6524}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4638, "p95": 0.7885, "max": 0.8888}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 1.3594, "brecha_contorno_rms_mm": 0.3303}
+== S1_043: mpc_sin_imu circulo_R50 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1513, "p95": 0.3146, "max": 0.4377}, "seguimiento_temporal_fk_mm": {"rms": 0.4107, "p95": 0.6868, "max": 0.7635}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3124, "p95": 0.5975, "max": 0.7682}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.7086, "brecha_contorno_rms_mm": 0.1611}
+== S1_044: mpc_imu circulo_R50 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1656, "p95": 0.3122, "max": 0.4746}, "seguimiento_temporal_fk_mm": {"rms": 0.4794, "p95": 0.8111, "max": 0.8866}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4461, "p95": 0.7323, "max": 0.8588}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.812, "brecha_contorno_rms_mm": 0.2805}
+== S1_045: mpc_imu cuadrado_100 300 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1575, "p95": 0.3498, "max": 0.4522}, "seguimiento_temporal_fk_mm": {"rms": 0.6655, "p95": 1.0716, "max": 1.2282}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3188, "p95": 0.6459, "max": 0.7924}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 3.7745, "brecha_contorno_rms_mm": 0.1613}
+== S1_046: mpc_sin_imu estrella_R50 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.3895, "p95": 1.0537, "max": 1.2917}, "seguimiento_temporal_fk_mm": {"rms": 1.2849, "p95": 1.9789, "max": 2.5423}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.7369, "p95": 1.801, "max": 1.9862}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 5.1954, "brecha_contorno_rms_mm": 0.3474}
+== S1_047: mpc_sin_imu hexagono_100 200 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1134, "p95": 0.2154, "max": 0.298}, "seguimiento_temporal_fk_mm": {"rms": 0.502, "p95": 0.8397, "max": 0.9951}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.364, "p95": 0.5687, "max": 0.6638}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 2.6922, "brecha_contorno_rms_mm": 0.2506}
+== S1_048: cerrado cuadrado_100 450 mm/s ==
+   {"contorno_fk_mm": {"rms": 0.1533, "p95": 0.3003, "max": 0.3866}, "seguimiento_temporal_fk_mm": {"rms": 0.4802, "p95": 0.8017, "max": 0.9342}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.4475, "p95": 0.9188, "max": 1.2614}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.8508, "brecha_contorno_rms_mm": 0.2942}

@@ -1,0 +1,242 @@
+{
+  "id": "S1_010",
+  "nombre": "S1_010 mpc_sin_imu estrella_R50 300",
+  "controlador": "mpc_sin_imu",
+  "etiqueta": "MPC del efector sin IMU + cascada",
+  "simulacion": false,
+  "parametros": {
+    "kpp": 17.79,
+    "kdp": 0.0,
+    "kpv": 0.0372,
+    "kiv": 0.1354,
+    "alfa": 0.9465,
+    "beta": 0.1132,
+    "slew": 48240.0,
+    "vmax": 3500.0
+  },
+  "comparacion": "bf7a4b988489c834",
+  "trayectoria": {
+    "figura": "estrella",
+    "velocidad_mm_s": 300.0,
+    "dt_s": 0.02,
+    "vertices_mm": [
+      [
+        0.0,
+        50.0,
+        -350.0
+      ],
+      [
+        -29.38926261,
+        -40.45084972,
+        -350.0
+      ],
+      [
+        47.55282581,
+        15.45084972,
+        -350.0
+      ],
+      [
+        -47.55282581,
+        15.45084972,
+        -350.0
+      ],
+      [
+        29.38926261,
+        -40.45084972,
+        -350.0
+      ],
+      [
+        0.0,
+        50.0,
+        -350.0
+      ]
+    ],
+    "diametro_mm": null,
+    "duracion_s": 2.972051613422355,
+    "parametrizacion": "quintica_v1"
+  },
+  "estado": "completo",
+  "creado_utc": "2026-12-24T04:17:26.654855+00:00",
+  "eventos": [],
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "configuracion": {
+    "robot": {
+      "pasos_rev": 25000,
+      "reduccion": 1.0,
+      "signo": [
+        -1,
+        -1,
+        -1
+      ],
+      "home_deg": 0.0,
+      "vmax": 90.0,
+      "amax": 400.0,
+      "espejo_y": true,
+      "lapiz_mm": 0.0,
+      "ventosa": {
+        "topologia": "venteo",
+        "viaje": 30.0,
+        "t_vacio": 0.8,
+        "t_soltar": 0.4,
+        "asentar": 0.1,
+        "vel": 0.08,
+        "vel_z": 0.03
+      },
+      "arranque": {
+        "homing_auto": false,
+        "espera_potencia_s": 20,
+        "reintentos": 3,
+        "pausa_s": 5,
+        "espera_reconexion_s": 3
+      },
+      "encoder": {
+        "cpr": 8000,
+        "montaje": "motor",
+        "signo": [
+          1,
+          1,
+          1
+        ],
+        "busca_z_pasos": 0,
+        "ventana_cuentas": 200,
+        "parar_si_error": true,
+        "refinar_con_Z": false,
+        "tol_z_cuentas": 60,
+        "cero_espera_s": 1.2,
+        "cero_tol_cuentas": 8
+      },
+      "imu": {
+        "activa": true,
+        "bus": 1,
+        "direccion": "0x28",
+        "ejes": [
+          "-z",
+          "y",
+          "x"
+        ],
+        "hz": 100
+      },
+      "lazo": {
+        "kpp": 20.0,
+        "kdp": 0.0,
+        "kpv": 0.4,
+        "kiv": 4.0,
+        "alfa": 0.4,
+        "beta": 0.06,
+        "slew": 40000,
+        "vmax": 2500
+      },
+      "cascada": {
+        "N": 25,
+        "fn_hz": 6.0,
+        "zeta": 0.15,
+        "wp": 1.0,
+        "wv": 2.0,
+        "wa": 0.3,
+        "wj": 0.001,
+        "wc": 0.0001,
+        "wN": 4.0,
+        "vmax": 400.0,
+        "amax": 3000.0,
+        "jmax": 60000.0,
+        "sigma_a": 0.1,
+        "usar_imu": true,
+        "retardo": 3,
+        "cola": 3
+      },
+      "simulacion": {},
+      "geometria": {}
+    },
+    "signo_encoders": [
+      -1,
+      -1,
+      -1
+    ],
+    "H7_aproximacion": {
+      "kpp": 17.79,
+      "kdp": 0.0,
+      "kpv": 0.03715,
+      "kiv": 0.1354,
+      "alfa": 0.9465,
+      "beta": 0.1132,
+      "vmax": 3500.0,
+      "slew": 48240.0,
+      "nota": "v3 (24/12/2026): sintonizada en el robot con J = error + 0,15 vib_perp + 0,05 vib_par (sesion_2026-12-24/1_sintonia_cascada)."
+    }
+  },
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "homing": {
+    "finales": [
+      1,
+      1,
+      1
+    ],
+    "cuentas": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2]).",
+    "reutilizado": true
+  },
+  "ganancias": {
+    "kpp": 17.79,
+    "kdp": 0.0,
+    "kpv": 0.0372,
+    "kiv": 0.1354,
+    "alfa": 0.9465,
+    "beta": 0.1132,
+    "slew": 48240.0,
+    "vmax": 3500.0
+  },
+  "mpc": {
+    "N": 15,
+    "fn_hz": 19.5,
+    "zeta": 0.15,
+    "retardo": 2,
+    "tau_i": 0.0224,
+    "wp": 0.8388,
+    "wv": 0.02996,
+    "wa": 0.1255,
+    "wj": 0.0156,
+    "wc": 0.1,
+    "wN": 1.153,
+    "vmax": 500.0,
+    "amax": 5263.0,
+    "jmax": 577100.0,
+    "sigma_a": 3.833,
+    "q_a": 1.322,
+    "retardo_imu": 1,
+    "usar_imu": false,
+    "cola": 3,
+    "k_perp": 9.69,
+    "desfase_ref": 5
+  },
+  "inicio_referencia_unix_s": 1798085851.3822353,
+  "inicio_referencia_utc": "2026-12-24T04:17:31.382235+00:00",
+  "huecos_cola": 0,
+  "mpc_computo_ms": {
+    "media": 9.284,
+    "p99": 14.08,
+    "max": 15.029,
+    "ciclos": 174
+  },
+  "seguimiento_fk": {
+    "rms_mm": 0.7357685246495849,
+    "pico_mm": 1.5479121794806288,
+    "p95_mm": 1.2170526201233407,
+    "muestras": 148
+  },
+  "vibracion": {
+    "muestras": 243,
+    "max_hueco_s": 0.021288633346557617,
+    "pico_m_s2": 6.705766175464218,
+    "rms_4_35_m_s2": 1.5417635328048873,
+    "calidad": "válida"
+  }
+}
