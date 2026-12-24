@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Datos pesados / crudos (se guardan aparte o con Git LFS)
+*.avi
+*.mp4
+*.mov
+archivo_previo/
+resultados/Prueba*/
+**/_banco/
+**/_intentos_fallidos/
+# Temporales y estado en vivo
+*.tmp
+.calib_cli_estado.json
+**/vivo/
+# Sistema / editor
+.DS_Store
+.idea/
+.vscode/
+# Secretos y estado local del servidor (token de acceso, claves)
+codigo/datos/token.txt
+**/token.txt
+*.pem
+*.key
+.env
+
+# Intento preliminar de la sesión 1 (interrumpido y repetido completo; solo queda en la Raspberry)
+01_figuras_abierto_vs_cerrado/sesion_1_preliminar_interrumpida/

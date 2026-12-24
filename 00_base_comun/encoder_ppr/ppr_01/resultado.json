@@ -1,0 +1,27 @@
+{
+ "esperado_cuentas_por_vuelta": 8000,
+ "creado_utc": "2026-12-17T19:34:14.948354+00:00",
+ "motores": {
+  "M1": {
+   "n": 10,
+   "grados_por_cuenta": 0.0,
+   "cuentas_por_vuelta": Infinity,
+   "sigma_cuentas_por_vuelta": Infinity,
+   "rango_grados": 75.85979246175866,
+   "rms_residuo_grados": 25.896179729602604,
+   "max_residuo_grados": 40.74702485032087,
+   "residuos_grados": [
+    -40.747,
+    -32.023,
+    -23.971,
+    -15.433,
+    -4.101,
+    9.558,
+    21.589,
+    35.113,
+    33.659,
+    16.356
+   ]
+  }
+ }
+}

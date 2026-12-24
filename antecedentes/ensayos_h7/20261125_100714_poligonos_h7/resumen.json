@@ -1,0 +1,126 @@
+{
+  "perfil": "H7",
+  "pasadas": [],
+  "eventos": [
+    "Iniciando homing 1/3",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 4028 pasos, final ACTIVADO",
+    "M2: 3994 pasos, final ACTIVADO",
+    "M3: 4037 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 400 pasos, liberado",
+    "M2: 388 pasos, liberado",
+    "M3: 402 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 395 pasos, final ACTIVADO",
+    "M2: 388 pasos, final ACTIVADO",
+    "M3: 392 pasos, final ACTIVADO"
+  ],
+  "estado": "incompleto",
+  "metodo": {
+    "dt_s": 0.02,
+    "centro_mm": [
+      1.3877787807814457e-14,
+      0.0,
+      -338.137628892919
+    ],
+    "velocidad_pico_mm_s": 90.0,
+    "ciclos": 1,
+    "perimetros_mm": {
+      "cruz": 800.0
+    },
+    "vertices_mm": {
+      "cruz": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -100,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          100
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -100
+        ]
+      ]
+    },
+    "secuencia": [
+      "cruz"
+    ],
+    "margenes_articulares": {
+      "cruz": [
+        -1892.56699088111,
+        -888.7777854513238,
+        549.5519761522387
+      ]
+    },
+    "control": "PD PI H7 en STM32, referencias directas",
+    "aceleracion_articular_pico_cuentas_s2": {
+      "cruz": 869.8795383296292
+    }
+  },
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "ganancias_iniciales": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "homings": [
+    {
+      "numero": 1,
+      "finales_iniciales": [
+        0,
+        0,
+        0
+      ],
+      "valido": false
+    }
+  ],
+  "error": "'H' -> err final_no_activado",
+  "estado_final": "st 0 0 0 23 0 0 0 1 0 0 1292 1291 1291 0 0 24",
+  "errores_imu": 0
+}

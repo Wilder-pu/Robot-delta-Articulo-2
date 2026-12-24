@@ -1,0 +1,32 @@
+{
+  "perfil": "H7",
+  "pasadas": [],
+  "eventos": [
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 5559 pasos, NO alcanzo el final",
+    "M2: 5049 pasos, NO alcanzo el final",
+    "M3: 11719 pasos, NO alcanzo el final"
+  ],
+  "estado": "incompleto",
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "error": "'H' -> err aproximacion_rapida",
+  "estado_final": "st 0 0 0 23 0 0 0 1 0 0 1472 1704 1621 0 0 0",
+  "errores_imu": 0
+}

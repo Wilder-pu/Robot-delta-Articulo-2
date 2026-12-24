@@ -1,0 +1,165 @@
+{
+  "perfil": "H7",
+  "pasadas": [],
+  "eventos": [
+    "Iniciando homing 1/3",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 11719 pasos, NO alcanzo el final",
+    "M2: 11719 pasos, NO alcanzo el final",
+    "M3: 11719 pasos, NO alcanzo el final"
+  ],
+  "estado": "incompleto",
+  "perfiles_mpc": {
+    "candidato": {
+      "N": 25,
+      "fn_hz": 6.0,
+      "zeta": 0.15,
+      "wp": 12.0,
+      "wv": 2.0,
+      "wa": 0.3,
+      "wj": 0.012,
+      "wc": 0.04,
+      "wN": 4.0,
+      "vmax": 400.0,
+      "amax": 1600.0,
+      "jmax": 22000.0,
+      "sigma_a": 1.5,
+      "usar_imu": true,
+      "retardo": 3,
+      "cola": 3
+    }
+  },
+  "metodo": {
+    "dt_s": 0.02,
+    "centro_mm": [
+      1.3877787807814457e-14,
+      0.0,
+      -338.137628892919
+    ],
+    "velocidad_pico_mm_s": 385.0,
+    "ciclos": 1,
+    "perimetros_mm": {
+      "zigzag": 1475.127113166862
+    },
+    "vertices_mm": {
+      "zigzag": [
+        [
+          -90,
+          -80
+        ],
+        [
+          90,
+          -40
+        ],
+        [
+          -90,
+          0
+        ],
+        [
+          90,
+          40
+        ],
+        [
+          -90,
+          80
+        ],
+        [
+          90,
+          40
+        ],
+        [
+          -90,
+          0
+        ],
+        [
+          90,
+          -40
+        ],
+        [
+          -90,
+          -80
+        ]
+      ]
+    },
+    "secuencia": [
+      "zigzag"
+    ],
+    "perfiles_mpc": {
+      "candidato": {
+        "N": 25,
+        "fn_hz": 6.0,
+        "zeta": 0.15,
+        "wp": 12.0,
+        "wv": 2.0,
+        "wa": 0.3,
+        "wj": 0.012,
+        "wc": 0.04,
+        "wN": 4.0,
+        "vmax": 400.0,
+        "amax": 1600.0,
+        "jmax": 22000.0,
+        "sigma_a": 1.5,
+        "usar_imu": true,
+        "retardo": 3,
+        "cola": 3
+      }
+    },
+    "retardo_referencia_ms": 10.0,
+    "jerk_continuo": false,
+    "curva_s": true,
+    "cruz_de_punta_a_punta": false,
+    "margenes_articulares": {
+      "zigzag": [
+        -2010.3648769885342,
+        -917.305906762645,
+        2246.130755134129
+      ]
+    },
+    "control": "MPC cartesiano con PD PI H7",
+    "aceleracion_articular_pico_cuentas_s2": {
+      "zigzag": 10572.999022815624
+    }
+  },
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "ganancias_iniciales": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "homings": [
+    {
+      "numero": 1,
+      "finales_iniciales": [
+        0,
+        0,
+        0
+      ],
+      "valido": false
+    }
+  ],
+  "error": "'H' -> err aproximacion_rapida",
+  "estado_final": "st 0 0 0 23 0 0 0 1 0 0 0 0 0 0 0 24",
+  "errores_imu": 0
+}

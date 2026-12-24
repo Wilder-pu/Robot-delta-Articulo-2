@@ -1,0 +1,63 @@
+{
+  "perfil": "H7",
+  "pasadas": [],
+  "eventos": [
+    "Iniciando homing 1/3",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 1801 pasos, final ACTIVADO",
+    "M2: 1791 pasos, final ACTIVADO",
+    "M3: 1808 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 400 pasos, liberado",
+    "M2: 389 pasos, liberado",
+    "M3: 403 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 394 pasos, final ACTIVADO",
+    "M2: 387 pasos, final ACTIVADO",
+    "M3: 392 pasos, final ACTIVADO"
+  ],
+  "estado": "incompleto",
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "ganancias_iniciales": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "homings": [
+    {
+      "numero": 1,
+      "finales_iniciales": [
+        0,
+        0,
+        0
+      ],
+      "valido": false
+    }
+  ],
+  "error": "'H' -> err final_no_activado",
+  "estado_final": "st 0 0 0 23 0 0 0 1 0 0 576 577 576 0 0 0",
+  "errores_imu": 0
+}

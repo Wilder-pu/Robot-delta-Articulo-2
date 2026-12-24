@@ -1,0 +1,10 @@
+motor,condicion,vaivenes,cambio_desfase_cuentas
+1,lejos,200,1.0
+1,pegado,200,0.0
+1,lejos2,200,0.0
+2,lejos,200,2.0
+2,pegado,200,0.0
+2,lejos2,200,0.0
+3,lejos,200,0.0
+3,pegado,200,0.0
+3,lejos2,200,0.0

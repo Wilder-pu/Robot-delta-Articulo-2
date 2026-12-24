@@ -1,0 +1,15 @@
+id,sesion,orden,modo,figura,v_mm_s,carga_g,replica,z_mm,tipo,ilc,ilc_de
+F1_0,0,0,cerrado,cuadrado_100,300,0,1,-350,ilc,,
+F1_imu1,0,0,cerrado,cuadrado_100,300,0,1,-350,ilc,imu,F1_0
+F1_enc1,0,0,cerrado,cuadrado_100,300,0,1,-350,ilc,enc,F1_0
+F1_enc2,0,0,cerrado,cuadrado_100,300,0,1,-350,ilc,enc,F1_enc1
+F1_imu2,0,0,cerrado,cuadrado_100,300,0,1,-350,ilc,imu,F1_imu1
+F1_imu3,0,0,cerrado,cuadrado_100,300,0,1,-350,ilc,imu,F1_imu2
+F1_enc3,0,0,cerrado,cuadrado_100,300,0,1,-350,ilc,enc,F1_enc2
+F2_0,0,0,cerrado,estrella_R50,300,0,1,-350,ilc,,
+F2_imu1,0,0,cerrado,estrella_R50,300,0,1,-350,ilc,imu,F2_0
+F2_enc1,0,0,cerrado,estrella_R50,300,0,1,-350,ilc,enc,F2_0
+F2_enc2,0,0,cerrado,estrella_R50,300,0,1,-350,ilc,enc,F2_enc1
+F2_imu2,0,0,cerrado,estrella_R50,300,0,1,-350,ilc,imu,F2_imu1
+F2_imu3,0,0,cerrado,estrella_R50,300,0,1,-350,ilc,imu,F2_imu2
+F2_enc3,0,0,cerrado,estrella_R50,300,0,1,-350,ilc,enc,F2_enc2

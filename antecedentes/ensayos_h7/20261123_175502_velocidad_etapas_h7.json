@@ -1,0 +1,25 @@
+{
+  "perfil": "H7",
+  "etapas": [],
+  "estado": "incompleto",
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "error": "'C' -> err tiempo",
+  "estado_final": "st -261 -265 -265 23 0 1 0 1 0 0 -81 -81 -81 0 0 1",
+  "errores_imu": 0
+}

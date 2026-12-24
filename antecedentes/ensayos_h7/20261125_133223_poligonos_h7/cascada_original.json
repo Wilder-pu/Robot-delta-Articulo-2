@@ -1,0 +1,30 @@
+{
+  "params": {
+    "N": 25,
+    "fn_hz": 6.0,
+    "zeta": 0.15,
+    "wp": 3.0,
+    "wv": 2.0,
+    "wa": 0.3,
+    "wj": 0.006,
+    "wc": 0.04,
+    "wN": 4.0,
+    "vmax": 400.0,
+    "amax": 1600.0,
+    "jmax": 15000.0,
+    "sigma_a": 0.1,
+    "usar_imu": true,
+    "retardo": 3,
+    "cola": 3
+  },
+  "ganancias": {
+    "kpp": 7,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000,
+    "vmax": 2500
+  }
+}

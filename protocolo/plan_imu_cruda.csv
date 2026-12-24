@@ -1,0 +1,5 @@
+id,sesion,orden,modo,figura,v_mm_s,carga_g,replica,z_mm,tipo
+R_001,0,1,cerrado,cuadrado_100,300,0,1,-350,diagnostico
+R_002,0,2,cerrado,estrella_R50,300,0,1,-350,diagnostico
+R_003,0,3,cerrado,circulo_R50,300,0,1,-350,diagnostico
+R_004,0,4,cerrado,hexagono_100,300,0,1,-350,diagnostico

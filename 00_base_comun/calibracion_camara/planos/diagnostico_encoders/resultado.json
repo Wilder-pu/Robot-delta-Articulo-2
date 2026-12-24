@@ -1,0 +1,90 @@
+[
+ {
+  "motor": 1,
+  "rep": 1,
+  "sentido": "bajar",
+  "dc": [
+   -317.0,
+   0.0,
+   0.0
+  ],
+  "esperado": -320.0
+ },
+ {
+  "motor": 1,
+  "rep": 1,
+  "sentido": "subir",
+  "dc": [
+   317.0,
+   0.0,
+   0.0
+  ],
+  "esperado": 320.0
+ },
+ {
+  "motor": 1,
+  "rep": 2,
+  "sentido": "bajar",
+  "dc": [
+   -318.0,
+   0.0,
+   0.0
+  ],
+  "esperado": -320.0
+ },
+ {
+  "motor": 1,
+  "rep": 2,
+  "sentido": "subir",
+  "dc": [
+   317.0,
+   0.0,
+   0.0
+  ],
+  "esperado": 320.0
+ },
+ {
+  "motor": 2,
+  "rep": 1,
+  "sentido": "bajar",
+  "dc": [
+   0.0,
+   -318.0,
+   0.0
+  ],
+  "esperado": -320.0
+ },
+ {
+  "motor": 2,
+  "rep": 1,
+  "sentido": "subir",
+  "dc": [
+   0.0,
+   317.0,
+   0.0
+  ],
+  "esperado": 320.0
+ },
+ {
+  "motor": 2,
+  "rep": 2,
+  "sentido": "bajar",
+  "dc": [
+   0.0,
+   -318.0,
+   0.0
+  ],
+  "esperado": -320.0
+ },
+ {
+  "motor": 2,
+  "rep": 2,
+  "sentido": "subir",
+  "dc": [
+   0.0,
+   318.0,
+   0.0
+  ],
+  "esperado": 320.0
+ }
+]

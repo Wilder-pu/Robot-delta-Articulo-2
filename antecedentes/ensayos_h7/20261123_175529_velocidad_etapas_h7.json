@@ -1,0 +1,67 @@
+{
+  "perfil": "H7",
+  "etapas": [
+    {
+      "vel_ref_cuentas_s": 80,
+      "duracion_s": 1.2,
+      "error_rms_cuentas": [
+        0.5087470190691683,
+        0.5739440431835514,
+        0.5313689313240572
+      ],
+      "error_max_cuentas": 1.0,
+      "error_final_cuentas": 1.0,
+      "aceleracion_rms_m_s2": 1.3031282873659575,
+      "aceleracion_pico_m_s2": 2.983839808032596,
+      "muestras_imu": 120
+    },
+    {
+      "vel_ref_cuentas_s": 160,
+      "duracion_s": 0.7,
+      "error_rms_cuentas": [
+        0.848528137423857,
+        0.9695359714832658,
+        0.9591663046625439
+      ],
+      "error_max_cuentas": 2.0,
+      "error_final_cuentas": 1.0,
+      "aceleracion_rms_m_s2": 1.177258922849418,
+      "aceleracion_pico_m_s2": 2.2626091133909982,
+      "muestras_imu": 70
+    },
+    {
+      "vel_ref_cuentas_s": 320,
+      "duracion_s": 0.45,
+      "error_rms_cuentas": [
+        0.9519716382329886,
+        0.9519716382329886,
+        1.14564392373896
+      ],
+      "error_max_cuentas": 2.0,
+      "error_final_cuentas": 1.0,
+      "aceleracion_rms_m_s2": 1.1691809487453562,
+      "aceleracion_pico_m_s2": 2.7086897201414564,
+      "muestras_imu": 44
+    }
+  ],
+  "estado": "completo",
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "estado_final": "st -249 -256 -253 23 0 1 0 1 0 0 -79 -80 -80 0 0 7",
+  "errores_imu": 0
+}

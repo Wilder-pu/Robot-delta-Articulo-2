@@ -1,0 +1,37 @@
+{
+ "plan": "../protocolo/plan_validacion_mpc.csv",
+ "ganancias": {
+  "kpp": 8,
+  "kdp": 0,
+  "kpv": 0.027,
+  "kiv": 0.0,
+  "alfa": 0.8807,
+  "beta": 0.0737,
+  "vmax": 3500.0,
+  "slew": 60000.0
+ },
+ "nota": "",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "M_003",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2292,
+    "p95": 0.4308,
+    "max": 0.5244,
+    "n": 125
+   },
+   "contorno_camara_mm": {
+    "rms": 0.4128,
+    "p95": 0.6858,
+    "max": 0.7818,
+    "n": 47
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 0.1836,
+   "deteccion_fraccion": 1.0
+  }
+ ],
+ "terminado_utc": "2026-12-23T18:31:39.983604+00:00"
+}

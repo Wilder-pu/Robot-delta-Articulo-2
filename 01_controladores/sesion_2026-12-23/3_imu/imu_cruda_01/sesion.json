@@ -1,0 +1,94 @@
+{
+ "plan": "../protocolo/plan_imu_cruda.csv",
+ "ganancias": {
+  "kpp": 8,
+  "kdp": 0,
+  "kpv": 0.027,
+  "kiv": 0.0,
+  "alfa": 0.8807,
+  "beta": 0.0737,
+  "vmax": 3500.0,
+  "slew": 60000.0
+ },
+ "nota": "IMU sin fusi\u00f3n",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "R_001",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2004,
+    "p95": 0.3548,
+    "max": 0.5575,
+    "n": 125
+   },
+   "contorno_camara_mm": {
+    "rms": 0.3822,
+    "p95": 0.6951,
+    "max": 0.7132,
+    "n": 49
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 0.1818,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "R_002",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1432,
+    "p95": 0.2741,
+    "max": 0.4329,
+    "n": 149
+   },
+   "contorno_camara_mm": {
+    "rms": 0.3662,
+    "p95": 0.7312,
+    "max": 0.8804,
+    "n": 57
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 0.223,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "R_003",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.3428,
+    "p95": 0.6453,
+    "max": 0.8526,
+    "n": 98
+   },
+   "contorno_camara_mm": {
+    "rms": 0.4321,
+    "p95": 1.0479,
+    "max": 1.2972,
+    "n": 38
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 0.0893,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "R_004",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2292,
+    "p95": 0.4376,
+    "max": 0.5028,
+    "n": 109
+   },
+   "contorno_camara_mm": {
+    "rms": 0.4017,
+    "p95": 0.8325,
+    "max": 0.9222,
+    "n": 42
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 0.1725,
+   "deteccion_fraccion": 1.0
+  }
+ ],
+ "terminado_utc": "2026-12-23T19:58:39.847144+00:00"
+}

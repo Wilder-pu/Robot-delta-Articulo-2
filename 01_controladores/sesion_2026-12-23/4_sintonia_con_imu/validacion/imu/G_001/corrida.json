@@ -1,0 +1,55 @@
+{
+ "id": "G_001",
+ "sesion": "0",
+ "orden": "1",
+ "modo": "cerrado",
+ "figura": "circulo_R50",
+ "v_mm_s": "100",
+ "carga_g": "0",
+ "replica": "1",
+ "z_mm": "-350",
+ "tipo": "comparacion",
+ "creado_utc": "2026-12-24T03:06:25.113774+00:00",
+ "estado": "completo",
+ "error": null,
+ "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+ "ganancias_pedidas": {
+  "kpp": 10.26,
+  "kdp": 0.02063,
+  "kpv": 0.02694,
+  "kiv": 0.03462,
+  "alfa": 0.6322,
+  "beta": 0.02374,
+  "vmax": 3500.0,
+  "slew": 38480.0
+ },
+ "ganancias_leidas": {
+  "kpp": 10.26,
+  "kdp": 0.0206,
+  "kpv": 0.0269,
+  "kiv": 0.0346,
+  "alfa": 0.6322,
+  "beta": 0.0237,
+  "slew": 38480.0,
+  "vmax": 3500.0
+ },
+ "huecos_cola": 0,
+ "excluida": false,
+ "motivo_exclusion": "",
+ "homing": {
+  "finales": [
+   1,
+   1,
+   1
+  ],
+  "cuentas": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -3]).",
+  "reutilizado": true
+ },
+ "homing_previo_corrida": null,
+ "observaciones": ""
+}

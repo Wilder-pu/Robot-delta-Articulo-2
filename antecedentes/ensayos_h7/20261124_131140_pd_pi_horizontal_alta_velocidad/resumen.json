@@ -1,0 +1,471 @@
+{
+  "perfil": "H7",
+  "pasadas": [
+    {
+      "pasada": 1,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "x",
+      "velocidad_ref_pico_mm_s": 255,
+      "velocidad_fk_pico_mm_s": 261.35203193187084,
+      "error_tramo_rms_mm": 0.25051261823910603,
+      "error_tramo_pico_mm": 0.46589893871109206,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6852941176470588,
+        2.420588235294118,
+        3.3705882352941177
+      ],
+      "recorrido_enc_mm": 100.21375817987581,
+      "vibracion_rms_m_s2": 2.0225139642705448,
+      "aceleracion_pico_m_s2": 7.590131122858262,
+      "error_fk_rms_mm": 0.1727213383481388,
+      "error_fk_pico_mm": 0.46589893871109206,
+      "error_articular_pico_cuentas": 3.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 514,
+      "ciclos": 228,
+      "precision_aceptable": true
+    },
+    {
+      "pasada": 2,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "y",
+      "velocidad_ref_pico_mm_s": 255,
+      "velocidad_fk_pico_mm_s": 276.2699070023234,
+      "error_tramo_rms_mm": 0.28456494723457576,
+      "error_tramo_pico_mm": 0.9245591864252565,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6852941176470588,
+        2.420588235294118,
+        3.3705882352941177
+      ],
+      "recorrido_enc_mm": 100.42673598659215,
+      "vibracion_rms_m_s2": 1.505170082362995,
+      "aceleracion_pico_m_s2": 4.71165630914663,
+      "error_fk_rms_mm": 0.1870011262288718,
+      "error_fk_pico_mm": 0.9245591864252565,
+      "error_articular_pico_cuentas": 4.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 520,
+      "ciclos": 228,
+      "precision_aceptable": true
+    },
+    {
+      "pasada": 3,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "x",
+      "velocidad_ref_pico_mm_s": 270,
+      "velocidad_fk_pico_mm_s": 268.99635346331115,
+      "error_tramo_rms_mm": 0.24107199927904194,
+      "error_tramo_pico_mm": 0.5334866877889145,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6444444444444444,
+        2.3388888888888886,
+        3.2888888888888888
+      ],
+      "recorrido_enc_mm": 100.23194496377907,
+      "vibracion_rms_m_s2": 2.060783653090561,
+      "aceleracion_pico_m_s2": 6.500044651990576,
+      "error_fk_rms_mm": 0.1655237990888593,
+      "error_fk_pico_mm": 0.5334866877889145,
+      "error_articular_pico_cuentas": 3.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 514,
+      "ciclos": 224,
+      "precision_aceptable": true
+    },
+    {
+      "pasada": 4,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "y",
+      "velocidad_ref_pico_mm_s": 270,
+      "velocidad_fk_pico_mm_s": 272.4638639947208,
+      "error_tramo_rms_mm": 0.2644083992973115,
+      "error_tramo_pico_mm": 0.8467967934145691,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6444444444444444,
+        2.3388888888888886,
+        3.2888888888888888
+      ],
+      "recorrido_enc_mm": 100.37934098125096,
+      "vibracion_rms_m_s2": 1.61980360213125,
+      "aceleracion_pico_m_s2": 6.096898651777791,
+      "error_fk_rms_mm": 0.17046828200955164,
+      "error_fk_pico_mm": 0.8467967934145691,
+      "error_articular_pico_cuentas": 4.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 512,
+      "ciclos": 224,
+      "precision_aceptable": true
+    },
+    {
+      "pasada": 5,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "x",
+      "velocidad_ref_pico_mm_s": 285,
+      "velocidad_fk_pico_mm_s": 287.46376746908413,
+      "error_tramo_rms_mm": 0.47501369750131606,
+      "error_tramo_pico_mm": 1.2527808134915588,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6078947368421053,
+        2.265789473684211,
+        3.2157894736842105
+      ],
+      "recorrido_enc_mm": 100.2658645869329,
+      "vibracion_rms_m_s2": 2.5620727932335576,
+      "aceleracion_pico_m_s2": 9.696818274462911,
+      "error_fk_rms_mm": 0.29047599265816604,
+      "error_fk_pico_mm": 1.2527808134915588,
+      "error_articular_pico_cuentas": 3.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 507,
+      "ciclos": 221,
+      "precision_aceptable": true
+    },
+    {
+      "pasada": 6,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "y",
+      "velocidad_ref_pico_mm_s": 285,
+      "velocidad_fk_pico_mm_s": 287.4043446253745,
+      "error_tramo_rms_mm": 0.5583298637863401,
+      "error_tramo_pico_mm": 0.9268664017534456,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6078947368421053,
+        2.265789473684211,
+        3.2157894736842105
+      ],
+      "recorrido_enc_mm": 100.52088283875744,
+      "vibracion_rms_m_s2": 1.888768642125268,
+      "aceleracion_pico_m_s2": 7.154773977904026,
+      "error_fk_rms_mm": 0.3363189445115339,
+      "error_fk_pico_mm": 0.9268664017534456,
+      "error_articular_pico_cuentas": 4.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 505,
+      "ciclos": 221,
+      "precision_aceptable": false
+    },
+    {
+      "pasada": 7,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "x",
+      "velocidad_ref_pico_mm_s": 290,
+      "velocidad_fk_pico_mm_s": 337.5923676432968,
+      "error_tramo_rms_mm": 0.3982732627231839,
+      "error_tramo_pico_mm": 1.6837502172974583,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.596551724137931,
+        2.2431034482758623,
+        3.193103448275862
+      ],
+      "recorrido_enc_mm": 100.39899839050774,
+      "vibracion_rms_m_s2": 2.457910693564251,
+      "aceleracion_pico_m_s2": 11.211735983222928,
+      "error_fk_rms_mm": 0.2386256203621266,
+      "error_fk_pico_mm": 1.6837502172974583,
+      "error_articular_pico_cuentas": 4.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 505,
+      "ciclos": 220,
+      "precision_aceptable": false
+    },
+    {
+      "pasada": 8,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "y",
+      "velocidad_ref_pico_mm_s": 290,
+      "velocidad_fk_pico_mm_s": 293.53928162105944,
+      "error_tramo_rms_mm": 0.6539319855166603,
+      "error_tramo_pico_mm": 1.0901089978169014,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.596551724137931,
+        2.2431034482758623,
+        3.193103448275862
+      ],
+      "recorrido_enc_mm": 100.51307331265866,
+      "vibracion_rms_m_s2": 2.028615316601386,
+      "aceleracion_pico_m_s2": 11.44317577921399,
+      "error_fk_rms_mm": 0.389930306539146,
+      "error_fk_pico_mm": 1.0901089978169014,
+      "error_articular_pico_cuentas": 4.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 503,
+      "ciclos": 220,
+      "precision_aceptable": false
+    },
+    {
+      "pasada": 9,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "y",
+      "velocidad_ref_pico_mm_s": 270,
+      "velocidad_fk_pico_mm_s": 272.7931853583532,
+      "error_tramo_rms_mm": 0.23913641777174757,
+      "error_tramo_pico_mm": 0.4799879370098184,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6444444444444444,
+        2.3388888888888886,
+        3.2888888888888888
+      ],
+      "recorrido_enc_mm": 100.4578973813311,
+      "vibracion_rms_m_s2": 1.593313951303099,
+      "aceleracion_pico_m_s2": 5.582394344901344,
+      "error_fk_rms_mm": 0.16649119579110214,
+      "error_fk_pico_mm": 0.4799879370098184,
+      "error_articular_pico_cuentas": 4.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 512,
+      "ciclos": 224,
+      "precision_aceptable": true
+    },
+    {
+      "pasada": 10,
+      "perfil": "PD_PI_H7_directo",
+      "eje": "x",
+      "velocidad_ref_pico_mm_s": 270,
+      "velocidad_fk_pico_mm_s": 274.5019409004739,
+      "error_tramo_rms_mm": 0.3566853138833849,
+      "error_tramo_pico_mm": 1.3187899683961133,
+      "tiempos_s": [
+        0.0,
+        0.95,
+        1.6444444444444444,
+        2.3388888888888886,
+        3.2888888888888888
+      ],
+      "recorrido_enc_mm": 100.17983855672196,
+      "vibracion_rms_m_s2": 1.9661623866028117,
+      "aceleracion_pico_m_s2": 6.054214827762111,
+      "error_fk_rms_mm": 0.22767963240660977,
+      "error_fk_pico_mm": 1.3187899683961133,
+      "error_articular_pico_cuentas": 3.0,
+      "huecos_cola_firmware": 0,
+      "muestras_imu": 513,
+      "ciclos": 224,
+      "precision_aceptable": true
+    }
+  ],
+  "eventos": [
+    "Iniciando homing 1/3",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 1564 pasos, final ACTIVADO",
+    "M2: 1549 pasos, final ACTIVADO",
+    "M3: 1584 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 399 pasos, liberado",
+    "M2: 387 pasos, liberado",
+    "M3: 401 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 395 pasos, final ACTIVADO",
+    "M2: 385 pasos, final ACTIVADO",
+    "M3: 397 pasos, final ACTIVADO",
+    "HOMING COMPLETADO",
+    "Homing 1/3 correcto: finales [1, 1, 1], encoders [0. 0. 0.]",
+    "Iniciando homing 2/3",
+    "hay finales activados al inicio",
+    "retrocediendo para liberar los finales...",
+    "M1: 398 pasos, liberado",
+    "M2: 387 pasos, liberado",
+    "M3: 400 pasos, liberado",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 397 pasos, final ACTIVADO",
+    "M2: 385 pasos, final ACTIVADO",
+    "M3: 401 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 398 pasos, liberado",
+    "M2: 389 pasos, liberado",
+    "M3: 402 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 395 pasos, final ACTIVADO",
+    "M2: 387 pasos, final ACTIVADO",
+    "M3: 396 pasos, final ACTIVADO",
+    "HOMING COMPLETADO",
+    "Homing 2/3 correcto: finales [1, 1, 1], encoders [0. 0. 0.]",
+    "Iniciando homing 3/3",
+    "hay finales activados al inicio",
+    "retrocediendo para liberar los finales...",
+    "M1: 398 pasos, liberado",
+    "M2: 387 pasos, liberado",
+    "M3: 402 pasos, liberado",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 397 pasos, final ACTIVADO",
+    "M2: 385 pasos, final ACTIVADO",
+    "M3: 399 pasos, NO alcanzo el final",
+    "retrocediendo para liberar los finales...",
+    "M1: 398 pasos, liberado",
+    "M2: 389 pasos, liberado",
+    "M3: 401 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 394 pasos, final ACTIVADO",
+    "M2: 387 pasos, final ACTIVADO",
+    "M3: 393 pasos, final ACTIVADO",
+    "HOMING COMPLETADO",
+    "Homing 3/3 correcto: finales [1, 1, 1], encoders [0. 0. 0.]"
+  ],
+  "estado": "completo",
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "homings": [
+    {
+      "numero": 1,
+      "finales_iniciales": [
+        0,
+        0,
+        0
+      ],
+      "valido": true,
+      "finales": [
+        1,
+        1,
+        1
+      ],
+      "encoders": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-1, -1, 0])."
+    },
+    {
+      "numero": 2,
+      "finales_iniciales": [
+        1,
+        1,
+        1
+      ],
+      "valido": true,
+      "finales": [
+        1,
+        1,
+        1
+      ],
+      "encoders": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-1, -1, 0])."
+    },
+    {
+      "numero": 3,
+      "finales_iniciales": [
+        1,
+        1,
+        1
+      ],
+      "valido": true,
+      "finales": [
+        1,
+        1,
+        1
+      ],
+      "encoders": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [0, -1, -1])."
+    }
+  ],
+  "metodo": {
+    "control": "PD y PI en STM32; IK y trayectoria quintica sin MPC",
+    "dt_s": 0.02,
+    "recorrido_horizontal_mm": 100,
+    "banda_hz": [
+      4,
+      35
+    ],
+    "centro_mm": [
+      1.3877787807814457e-14,
+      0.0,
+      -249.0209947244547
+    ],
+    "orden": [
+      [
+        "x",
+        255
+      ],
+      [
+        "y",
+        255
+      ],
+      [
+        "x",
+        270
+      ],
+      [
+        "y",
+        270
+      ],
+      [
+        "x",
+        285
+      ],
+      [
+        "y",
+        285
+      ],
+      [
+        "x",
+        290
+      ],
+      [
+        "y",
+        290
+      ]
+    ],
+    "posiciones_mm": [
+      0,
+      -50,
+      50,
+      -50,
+      0
+    ],
+    "techo_quintico_mm_s": 291,
+    "tolerancia_rms_mm": 0.55,
+    "tolerancia_pico_mm": 1.5,
+    "tolerancia_recorrido_mm": 1.0,
+    "techo_articular_estimado_x_mm_s": 292.45
+  },
+  "velocidad_validada_mm_s": 270,
+  "estado_final": "st -1561 -1551 -1579 23 0 1 0 1 0 0 -500 -500 -500 0 0 0",
+  "errores_imu": 0
+}

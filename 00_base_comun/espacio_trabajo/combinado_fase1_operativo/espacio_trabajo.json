@@ -1,0 +1,188 @@
+{
+  "prueba": "espacio_trabajo_fase1_manual",
+  "sesiones": [
+    "fase1_20261214_183736",
+    "fase1_20261214_184619"
+  ],
+  "muestras_totales": 25236,
+  "muestras_distintas": 22060,
+  "excluidas_por_velocidad": 195,
+  "vmax_mm_s": 500.0,
+  "cuentas_max": -115.0,
+  "excluidas_por_cuentas": 2994,
+  "margen_mm": 10.0,
+  "rotula_obs_deg": 34.0,
+  "rango_articular": {
+    "M1": {
+      "cuentas": [
+        -3363,
+        19
+      ],
+      "theta_geom_deg": [
+        -35.63,
+        116.56
+      ]
+    },
+    "M2": {
+      "cuentas": [
+        -3605,
+        32
+      ],
+      "theta_geom_deg": [
+        -36.21,
+        127.45
+      ]
+    },
+    "M3": {
+      "cuentas": [
+        -3073,
+        21
+      ],
+      "theta_geom_deg": [
+        -35.72,
+        103.51
+      ]
+    }
+  },
+  "rotulas_max_abs_deg": {
+    "psi": [
+      67.16,
+      74.39,
+      69.99
+    ],
+    "beta": [
+      38.89,
+      35.42,
+      34.34
+    ],
+    "beta_p99_5": [
+      37.77,
+      34.92,
+      33.58
+    ]
+  },
+  "z_rango_mm": [
+    -455.99,
+    -217.99
+  ],
+  "r_xy_max_mm": 221.6,
+  "cortes_completos": 11,
+  "z_cortes_completos_mm": [
+    -405.0,
+    -265.0
+  ],
+  "figuras_en_z_mm": {
+    "-255.94": {
+      "círculo Ø100": {
+        "radio_necesario_mm": 50.0,
+        "radio_util_en_z_mm": null,
+        "cabe": null
+      },
+      "hexágono 100 entre caras": {
+        "radio_necesario_mm": 57.74,
+        "radio_util_en_z_mm": null,
+        "cabe": null
+      },
+      "cuadrado 100": {
+        "radio_necesario_mm": 70.71,
+        "radio_util_en_z_mm": null,
+        "cabe": null
+      }
+    }
+  },
+  "cubo_iso9283": {
+    "centro_mm": [
+      0,
+      0,
+      -387.0
+    ],
+    "lado_mm": 45.0,
+    "esquinas_plano_diagonal_mm": [
+      [
+        -22.5,
+        -22.5,
+        -409.5
+      ],
+      [
+        22.5,
+        22.5,
+        -409.5
+      ],
+      [
+        22.5,
+        22.5,
+        -364.5
+      ],
+      [
+        -22.5,
+        -22.5,
+        -364.5
+      ]
+    ],
+    "puntos_mm": {
+      "P1": [
+        0.0,
+        0.0,
+        -387.0
+      ],
+      "P2": [
+        -18.0,
+        -18.0,
+        -405.0
+      ],
+      "P3": [
+        18.0,
+        18.0,
+        -405.0
+      ],
+      "P4": [
+        18.0,
+        18.0,
+        -369.0
+      ],
+      "P5": [
+        -18.0,
+        -18.0,
+        -369.0
+      ]
+    }
+  },
+  "cierre_en_finales": [
+    {
+      "sesion": 0,
+      "carpeta": "fase1_20261214_183736",
+      "finales": [
+        1,
+        1,
+        1
+      ],
+      "cuentas": [
+        10.0,
+        -4.0,
+        1.0
+      ],
+      "nota": "Si los tres finales están activos, las cuentas deben estar cerca de 0."
+    },
+    {
+      "sesion": 1,
+      "carpeta": "fase1_20261214_184619",
+      "finales": [
+        1,
+        1,
+        1
+      ],
+      "cuentas": [
+        17.0,
+        31.0,
+        21.0
+      ],
+      "nota": "Si los tres finales están activos, las cuentas deben estar cerca de 0."
+    }
+  ],
+  "geometria_mm": {
+    "Rb": 86.0,
+    "Re": 25.5,
+    "L1": 137.746,
+    "L2": 340.0
+  }
+}

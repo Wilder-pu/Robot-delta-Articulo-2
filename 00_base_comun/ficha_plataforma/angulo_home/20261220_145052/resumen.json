@@ -1,0 +1,15 @@
+{
+ "supuesto_deg": 34.77,
+ "grados_por_cuenta": 0.045,
+ "resultado": {
+  "M1": {
+   "n": 1,
+   "media": 33.975,
+   "desv": null,
+   "valores": [
+    33.975
+   ],
+   "diferencia_con_supuesto": -0.795
+  }
+ }
+}

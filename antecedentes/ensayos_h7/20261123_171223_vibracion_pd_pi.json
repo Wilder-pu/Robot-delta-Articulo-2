@@ -1,0 +1,108 @@
+{
+  "ganancias": {
+    "A": {
+      "kpp": 20.0,
+      "kdp": 0.0,
+      "kpv": 0.4,
+      "kiv": 4.0,
+      "alfa": 0.4,
+      "beta": 0.06,
+      "slew": 40000.0,
+      "vmax": 2500.0
+    },
+    "B": {
+      "kpp": 16,
+      "kdp": 0.05,
+      "kpv": 0.3,
+      "kiv": 3,
+      "alfa": 0.4,
+      "beta": 0.06,
+      "slew": 40000.0,
+      "vmax": 2500.0
+    },
+    "C": {
+      "kpp": 12,
+      "kdp": 0.1,
+      "kpv": 0.25,
+      "kiv": 2,
+      "alfa": 0.4,
+      "beta": 0.06,
+      "slew": 40000.0,
+      "vmax": 2500.0
+    }
+  },
+  "resultados": [
+    {
+      "pasada": 1,
+      "perfil": "A",
+      "reposo": 0.4950936284764067,
+      "movimiento": 2.885077413118667,
+      "asentamiento": 0.8121672676029331,
+      "error_final": [
+        -1.0,
+        -1.0,
+        -2.0
+      ]
+    },
+    {
+      "pasada": 2,
+      "perfil": "B",
+      "reposo": 0.7699289577616886,
+      "movimiento": 2.6656938736706057,
+      "asentamiento": 0.46095849528455385,
+      "error_final": [
+        -1.0,
+        -2.0,
+        -2.0
+      ]
+    },
+    {
+      "pasada": 3,
+      "perfil": "C",
+      "reposo": 0.6976868426777502,
+      "movimiento": 2.451865779520007,
+      "asentamiento": 0.4785987732657816,
+      "error_final": [
+        0.0,
+        -2.0,
+        -2.0
+      ]
+    },
+    {
+      "pasada": 4,
+      "perfil": "C",
+      "reposo": 0.8045180917791719,
+      "movimiento": 3.4018462215161565,
+      "asentamiento": 0.6020747390046692,
+      "error_final": [
+        0.0,
+        -2.0,
+        -2.0
+      ]
+    },
+    {
+      "pasada": 5,
+      "perfil": "B",
+      "reposo": 0.8126958840796477,
+      "movimiento": 2.7221866031453006,
+      "asentamiento": 0.7634299262954022,
+      "error_final": [
+        -1.0,
+        -1.0,
+        -2.0
+      ]
+    },
+    {
+      "pasada": 6,
+      "perfil": "A",
+      "reposo": 0.7828180386479691,
+      "movimiento": 3.27946805780869,
+      "asentamiento": 0.830098958709141,
+      "error_final": [
+        -1.0,
+        -1.0,
+        -2.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Dependencias (en Raspberry Pi OS es mejor con apt:  sudo apt install python3-numpy python3-serial)
+# Con pip en Bookworm hay que usar un entorno virtual:
+#   python3 -m venv --system-site-packages venv && ./venv/bin/pip install -r requirements.txt
+numpy>=1.21
+pyserial>=3.4

@@ -1,0 +1,20 @@
+{
+  "quintico_alta_velocidad": {
+    "N": 25,
+    "fn_hz": 6.0,
+    "zeta": 0.15,
+    "wp": 3.0,
+    "wv": 2.0,
+    "wa": 0.3,
+    "wj": 0.006,
+    "wc": 0.04,
+    "wN": 4.0,
+    "vmax": 400.0,
+    "amax": 1500,
+    "jmax": 25000,
+    "sigma_a": 0.1,
+    "usar_imu": true,
+    "retardo": 3,
+    "cola": 3
+  }
+}

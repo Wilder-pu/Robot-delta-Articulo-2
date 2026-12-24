@@ -1,0 +1,132 @@
+{
+ "plan": "../protocolo/plan_validacion_mpc.csv",
+ "ganancias": {
+  "kpp": 8,
+  "kdp": 0,
+  "kpv": 0.027,
+  "kiv": 0.0,
+  "alfa": 0.8807,
+  "beta": 0.0737,
+  "vmax": 3500.0,
+  "slew": 60000.0
+ },
+ "nota": "MPC v2 sobre cascada v2",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "M_001",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.138,
+    "p95": 0.3011,
+    "max": 0.362,
+    "n": 295
+   },
+   "contorno_camara_mm": {
+    "rms": 0.2434,
+    "p95": 0.4845,
+    "max": 0.5419,
+    "n": 109
+   },
+   "latencia_camara_s": 0.185,
+   "brecha_contorno_rms_mm": 0.1054,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "M_002",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1325,
+    "p95": 0.285,
+    "max": 0.3562,
+    "n": 295
+   },
+   "contorno_camara_mm": {
+    "rms": 0.1913,
+    "p95": 0.3652,
+    "max": 0.5199,
+    "n": 110
+   },
+   "latencia_camara_s": 0.185,
+   "brecha_contorno_rms_mm": 0.0588,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "M_003",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2287,
+    "p95": 0.4291,
+    "max": 0.5438,
+    "n": 125
+   },
+   "contorno_camara_mm": {
+    "rms": 0.4283,
+    "p95": 0.7779,
+    "max": 0.8968,
+    "n": 46
+   },
+   "latencia_camara_s": 0.185,
+   "brecha_contorno_rms_mm": 0.1996,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "M_004",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2283,
+    "p95": 0.4502,
+    "max": 0.5438,
+    "n": 125
+   },
+   "contorno_camara_mm": {
+    "rms": 0.491,
+    "p95": 1.0184,
+    "max": 1.2317,
+    "n": 47
+   },
+   "latencia_camara_s": 0.185,
+   "brecha_contorno_rms_mm": 0.2627,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "M_005",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.6098,
+    "p95": 1.5796,
+    "max": 1.7769,
+    "n": 99
+   },
+   "contorno_camara_mm": {
+    "rms": 0.8577,
+    "p95": 1.7786,
+    "max": 3.317,
+    "n": 36
+   },
+   "latencia_camara_s": 0.19,
+   "brecha_contorno_rms_mm": 0.2479,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "M_006",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.6119,
+    "p95": 1.5354,
+    "max": 1.8046,
+    "n": 99
+   },
+   "contorno_camara_mm": {
+    "rms": 0.7502,
+    "p95": 1.6114,
+    "max": 2.2359,
+    "n": 37
+   },
+   "latencia_camara_s": 0.19,
+   "brecha_contorno_rms_mm": 0.1383,
+   "deteccion_fraccion": 1.0
+  }
+ ],
+ "terminado_utc": "2026-12-23T18:30:44.105128+00:00"
+}

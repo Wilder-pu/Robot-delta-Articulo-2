@@ -1,0 +1,49 @@
+{
+ "creado_utc": "2026-12-18T00:42:54.337831+00:00",
+ "fases": [
+  "escalones",
+  "histeresis",
+  "mapa",
+  "limite"
+ ],
+ "z": -350.0,
+ "args": {
+  "puerto": "/dev/delta_stm32",
+  "salida": "../../00_base_comun/identificacion/ident_01",
+  "fases": "escalones,histeresis,mapa,limite",
+  "z": -350.0,
+  "sin_camara": false,
+  "velocidades": "500,1000,2000,3500,5000",
+  "recorrido": 400,
+  "n_hist": 6,
+  "tol_perdida": 15.0
+ },
+ "cero": {
+  "finales": [
+   1,
+   1,
+   1
+  ],
+  "cuentas": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-3, -1, -2])."
+ },
+ "pasos_inicio": [
+  -4306.0,
+  -4274.0,
+  -4326.0
+ ],
+ "cuentas_inicio": [
+  -1382.0,
+  -1383.0,
+  -1382.0
+ ],
+ "dur_escalones_s": 128.1,
+ "dur_histeresis_s": 169.2,
+ "dur_mapa_s": 97.6,
+ "dur_limite_s": 142.2,
+ "terminado_utc": "2026-12-18T00:52:41.775474+00:00"
+}

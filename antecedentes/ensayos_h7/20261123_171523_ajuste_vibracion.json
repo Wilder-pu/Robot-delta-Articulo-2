@@ -1,0 +1,249 @@
+{
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "originales": {
+    "kpp": 20.0,
+    "kdp": 0.0,
+    "kpv": 0.4,
+    "kiv": 4.0,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "perfiles": {
+    "original": [
+      20,
+      0,
+      0.4,
+      4
+    ],
+    "B": [
+      16,
+      0.05,
+      0.3,
+      3
+    ],
+    "C": [
+      12,
+      0.1,
+      0.25,
+      2
+    ],
+    "D": [
+      14,
+      0.2,
+      0.28,
+      2.5
+    ],
+    "E": [
+      10,
+      0.35,
+      0.2,
+      1.5
+    ]
+  },
+  "banda_hz": [
+    4,
+    35
+  ],
+  "calibracion_imu": [
+    0,
+    3,
+    0,
+    0
+  ],
+  "errores_imu": 0,
+  "eventos": [
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 253 pasos, final ACTIVADO",
+    "M2: 258 pasos, final ACTIVADO",
+    "M3: 263 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 395 pasos, liberado",
+    "M2: 397 pasos, liberado",
+    "M3: 401 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 392 pasos, final ACTIVADO",
+    "M2: 394 pasos, final ACTIVADO",
+    "M3: 394 pasos, final ACTIVADO",
+    "HOMING COMPLETADO"
+  ],
+  "resultados": [
+    {
+      "pasada": 1,
+      "perfil": "original",
+      "error_cuentas": 2.0,
+      "reposo": 0.4022664427285951,
+      "movimiento": 1.8537040049870945,
+      "asentamiento": 0.5858171574549025,
+      "total": 1.1148875568778327
+    },
+    {
+      "pasada": 2,
+      "perfil": "B",
+      "error_cuentas": 2.0,
+      "reposo": 0.4390675125726333,
+      "movimiento": 1.1735275368550604,
+      "asentamiento": 0.48964580570493854,
+      "total": 0.7554052213318333
+    },
+    {
+      "pasada": 3,
+      "perfil": "C",
+      "error_cuentas": 2.0,
+      "reposo": 0.26679094538923653,
+      "movimiento": 1.2218042744162239,
+      "asentamiento": 0.34390050301575736,
+      "total": 0.7198146938649397
+    },
+    {
+      "pasada": 4,
+      "perfil": "D",
+      "error_cuentas": 2.0,
+      "reposo": 0.32232039877198637,
+      "movimiento": 1.3516017975919143,
+      "asentamiento": 0.701951971053232,
+      "total": 0.9385284896631273
+    },
+    {
+      "pasada": 5,
+      "perfil": "E",
+      "error_cuentas": 1.0,
+      "reposo": 0.4585262762655057,
+      "movimiento": 2.0674176493654537,
+      "asentamiento": 0.546929224957376,
+      "total": 1.2064492100066435
+    },
+    {
+      "pasada": 6,
+      "perfil": "C",
+      "error_cuentas": 2.0,
+      "reposo": 0.6163064803040164,
+      "movimiento": 1.5231258672555883,
+      "asentamiento": 0.3091764720735866,
+      "total": 0.8617805253661567
+    },
+    {
+      "pasada": 7,
+      "perfil": "E",
+      "error_cuentas": 2.0,
+      "reposo": 0.3929041475191158,
+      "movimiento": 1.3526579633813955,
+      "asentamiento": 0.6173608691783086,
+      "total": 0.8958406952872099
+    },
+    {
+      "pasada": 8,
+      "perfil": "original",
+      "error_cuentas": 2.0,
+      "reposo": 0.3893987525513114,
+      "movimiento": 2.044710311491639,
+      "asentamiento": 0.529544776353585,
+      "total": 1.1895738982211246
+    },
+    {
+      "pasada": 9,
+      "perfil": "B",
+      "error_cuentas": 2.0,
+      "reposo": 0.28681736573734223,
+      "movimiento": 1.395132918659514,
+      "asentamiento": 0.3368117489404806,
+      "total": 0.8041548673368842
+    },
+    {
+      "pasada": 10,
+      "perfil": "D",
+      "error_cuentas": 2.0,
+      "reposo": 0.31689472753199205,
+      "movimiento": 2.4181559279143747,
+      "asentamiento": 0.40670812370257337,
+      "total": 1.3484718481226334
+    },
+    {
+      "pasada": 11,
+      "perfil": "E",
+      "error_cuentas": 2.0,
+      "reposo": 0.2898159913648837,
+      "movimiento": 1.787767925745302,
+      "asentamiento": 0.36931322132757494,
+      "total": 1.0131599933208542
+    },
+    {
+      "pasada": 12,
+      "perfil": "D",
+      "error_cuentas": 2.0,
+      "reposo": 0.4811662697849307,
+      "movimiento": 1.5042940967622964,
+      "asentamiento": 0.4601374633401124,
+      "total": 0.8991283111431887
+    },
+    {
+      "pasada": 13,
+      "perfil": "B",
+      "error_cuentas": 2.0,
+      "reposo": 0.4781420822342483,
+      "movimiento": 1.6647726699858676,
+      "asentamiento": 0.5374051131798184,
+      "total": 1.005501726004673
+    },
+    {
+      "pasada": 14,
+      "perfil": "C",
+      "error_cuentas": 2.0,
+      "reposo": 0.30874666276624546,
+      "movimiento": 1.465688424499842,
+      "asentamiento": 0.3602878943787178,
+      "total": 0.8467517424090661
+    },
+    {
+      "pasada": 15,
+      "perfil": "original",
+      "error_cuentas": 2.0,
+      "reposo": 0.5060965981463037,
+      "movimiento": 1.6190831676134558,
+      "asentamiento": 0.5072448727711185,
+      "total": 0.9721343148457933
+    }
+  ],
+  "resumen": {
+    "original": {
+      "movimiento": 1.8391658280307297,
+      "asentamiento": 0.5408689355265354,
+      "total": 1.0921985899815836,
+      "error_max": 2.0
+    },
+    "B": {
+      "movimiento": 1.411144375166814,
+      "asentamiento": 0.4546208892750792,
+      "total": 0.8550206048911302,
+      "error_max": 2.0
+    },
+    "C": {
+      "movimiento": 1.403539522057218,
+      "asentamiento": 0.33778828982268727,
+      "total": 0.8094489872133875,
+      "error_max": 2.0
+    },
+    "D": {
+      "movimiento": 1.7580172740895286,
+      "asentamiento": 0.5229325193653059,
+      "total": 1.0620428829763164,
+      "error_max": 2.0
+    },
+    "E": {
+      "movimiento": 1.7359478461640505,
+      "asentamiento": 0.5112011051544199,
+      "total": 1.0384832995382358,
+      "error_max": 2.0
+    }
+  },
+  "seleccion": "C",
+  "ganancias_aplicadas": {
+    "kpp": 12,
+    "kdp": 0.1,
+    "kpv": 0.25,
+    "kiv": 2
+  }
+}

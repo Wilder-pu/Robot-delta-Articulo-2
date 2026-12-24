@@ -1,0 +1,3 @@
+id,sesion,orden,modo,figura,v_mm_s,carga_g,replica,z_mm,tipo
+I_001,0,1,mpc_sin_imu,circulo_R50,100,0,1,-350,identificacion
+I_002,0,2,mpc_sin_imu,cuadrado_100,300,0,1,-350,identificacion

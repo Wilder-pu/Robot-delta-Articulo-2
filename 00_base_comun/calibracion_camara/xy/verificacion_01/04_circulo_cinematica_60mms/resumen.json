@@ -1,0 +1,173 @@
+{
+  "id": "04_circulo_cinematica_60mms",
+  "nombre": "04_circulo_cinematica_60mms",
+  "controlador": "cinematica",
+  "etiqueta": "Solo cinemática",
+  "simulacion": false,
+  "parametros": {},
+  "comparacion": "c1931413bacc395e",
+  "trayectoria": {
+    "figura": "circulo",
+    "velocidad_mm_s": 60.0,
+    "dt_s": 0.02,
+    "vertices_mm": [
+      [
+        50.0,
+        0.0,
+        -350.0
+      ],
+      [
+        -50.0,
+        0.0,
+        -350.0
+      ]
+    ],
+    "diametro_mm": 100.0,
+    "duracion_s": 9.817477042468104,
+    "parametrizacion": "quintica_v1"
+  },
+  "estado": "completo",
+  "creado_utc": "2026-12-17T00:36:19.118746+00:00",
+  "eventos": [],
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "configuracion": {
+    "robot": {
+      "pasos_rev": 25000,
+      "reduccion": 1.0,
+      "signo": [
+        -1,
+        -1,
+        -1
+      ],
+      "home_deg": 0.0,
+      "vmax": 90.0,
+      "amax": 400.0,
+      "espejo_y": true,
+      "lapiz_mm": 0.0,
+      "ventosa": {
+        "topologia": "venteo",
+        "viaje": 30.0,
+        "t_vacio": 0.8,
+        "t_soltar": 0.4,
+        "asentar": 0.1,
+        "vel": 0.08,
+        "vel_z": 0.03
+      },
+      "arranque": {
+        "homing_auto": false,
+        "espera_potencia_s": 20,
+        "reintentos": 3,
+        "pausa_s": 5,
+        "espera_reconexion_s": 3
+      },
+      "encoder": {
+        "cpr": 8000,
+        "montaje": "motor",
+        "signo": [
+          1,
+          1,
+          1
+        ],
+        "busca_z_pasos": 0,
+        "ventana_cuentas": 200,
+        "parar_si_error": true,
+        "refinar_con_Z": false,
+        "tol_z_cuentas": 60,
+        "cero_espera_s": 1.2,
+        "cero_tol_cuentas": 8
+      },
+      "imu": {
+        "activa": true,
+        "bus": 1,
+        "direccion": "0x28",
+        "ejes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "hz": 100
+      },
+      "lazo": {
+        "kpp": 20.0,
+        "kdp": 0.0,
+        "kpv": 0.4,
+        "kiv": 4.0,
+        "alfa": 0.4,
+        "beta": 0.06,
+        "slew": 40000,
+        "vmax": 2500
+      },
+      "cascada": {
+        "N": 25,
+        "fn_hz": 6.0,
+        "zeta": 0.15,
+        "wp": 1.0,
+        "wv": 2.0,
+        "wa": 0.3,
+        "wj": 0.001,
+        "wc": 0.0001,
+        "wN": 4.0,
+        "vmax": 400.0,
+        "amax": 3000.0,
+        "jmax": 60000.0,
+        "sigma_a": 0.1,
+        "usar_imu": true,
+        "retardo": 3,
+        "cola": 3
+      },
+      "simulacion": {},
+      "geometria": {}
+    },
+    "signo_encoders": [
+      -1,
+      -1,
+      -1
+    ],
+    "H7_aproximacion": {
+      "kpp": 7,
+      "kdp": 0.01,
+      "kpv": 0.12,
+      "kiv": 0.6,
+      "alfa": 0.4,
+      "beta": 0.06,
+      "slew": 40000,
+      "vmax": 2500
+    }
+  },
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "homing": {
+    "finales": [
+      1,
+      1,
+      1
+    ],
+    "cuentas": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -1, 0]).",
+    "reutilizado": true
+  },
+  "inicio_referencia_unix_s": 1797467780.7016196,
+  "inicio_referencia_utc": "2026-12-17T00:36:20.701620+00:00",
+  "huecos_cola": 0,
+  "seguimiento_fk": {
+    "rms_mm": 2.7509892222319596,
+    "pico_mm": 3.74817390149428,
+    "p95_mm": 3.5065810494121132,
+    "muestras": 491
+  },
+  "vibracion": {
+    "muestras": 974,
+    "max_hueco_s": 0.013240814208984375,
+    "pico_m_s2": 2.908350047707463,
+    "rms_4_35_m_s2": 0.7775314773811933,
+    "calidad": "válida"
+  }
+}

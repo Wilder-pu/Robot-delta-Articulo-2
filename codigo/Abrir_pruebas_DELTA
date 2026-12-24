@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -u
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit 1
+
+servicio=delta-rpi5.service
+restaurar=0
+servidor=
+entrada=PRUEBAS_CONTORLADORES/interfaz_tk.py
+titulo='Banco de ensayos DELTA'
+if [[ ${1:-} == --paper ]]; then
+    entrada=PRUEBAS_CONTORLADORES/interfaz_paper.py
+    titulo='Banco de pruebas Paper'
+fi
+
+cerrar() {
+    trap '' INT TERM HUP
+    if [[ -n $servidor ]]; then
+        kill -TERM "$servidor" 2>/dev/null
+        wait "$servidor" 2>/dev/null
+        servidor=
+    fi
+    if (( restaurar )); then
+        if ! sudo -n systemctl start "$servicio"; then
+            printf '\nPara volver al visor habitual se necesitan permisos de administrador.\n'
+            sudo systemctl start "$servicio" || {
+                printf 'No se pudo restaurar el visor. Ejecuta sudo systemctl start %s.\n' "$servicio"
+                return 1
+            }
+        fi
+        restaurar=0
+        printf '\nEl visor habitual volvió a iniciarse.\n'
+    fi
+}
+
+trap cerrar EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+
+ejecutar() {
+    printf '%s\n\n1. Simulación\n2. Robot físico\n' "$titulo"
+    if [[ $entrada == PRUEBAS_CONTORLADORES/interfaz_tk.py ]]; then
+        printf '3. Archivar un video en una pasada física\n'
+    fi
+    printf '\n'
+    read -r -p 'Selecciona una opción: ' modo || return 1
+    case "$modo" in
+        1) puerto=sim ;;
+        2)
+            puerto=/dev/delta_stm32
+            if [[ ! -c $puerto || ! -r $puerto || ! -w $puerto ]]; then
+                printf 'Comprueba la conexión y los permisos de la STM32 en %s.\n' "$puerto"
+                return 1
+            fi
+            if [[ ! -r datos/encoder.json ]]; then
+                printf 'Falta la calibración de encoders en datos/encoder.json.\n'
+                return 1
+            fi
+            printf '\nDeja libre el recorrido y mantén accesible el paro físico.\n'
+            read -r -p 'Escribe SI para abrir el banco físico: ' confirmar || return 1
+            [[ $confirmar == SI ]] || return 0
+            ;;
+        3)
+            [[ $entrada == PRUEBAS_CONTORLADORES/interfaz_tk.py ]] || return 1
+            read -r -p 'ID de la pasada física (aparece en Resultados): ' id || return 1
+            [[ -n $id ]] || return 0
+            video=$(zenity --file-selection --title='Selecciona la grabación de la pasada') || return 0
+            /usr/bin/python3 PRUEBAS_CONTORLADORES/servidor_pruebas.py --adjuntar-video "$id" "$video" || return 1
+            read -r -p 'Video guardado. Presiona Enter para cerrar. '
+            return 0
+            ;;
+        *) printf 'Selecciona una opción del 1 al 3 al abrir el lanzador.\n'; return 1 ;;
+    esac
+
+    exec 9>"${XDG_RUNTIME_DIR:-/tmp}/delta-ensayos-$UID.lock" || return 1
+    if ! flock -n 9; then
+        printf 'Ya hay un lanzador DELTA abierto. Usa esa ventana.\n'
+        return 1
+    fi
+
+    export OPENBLAS_NUM_THREADS=1
+    if [[ $puerto != sim ]] && systemctl is-active --quiet "$servicio"; then
+        printf '\nSe pausará el visor habitual durante esta sesión.\n'
+        restaurar=1
+        sudo systemctl stop "$servicio" || return 1
+    fi
+
+    printf '\nDeja esta terminal abierta. Para terminar la sesión, cierra la ventana de Tkinter.\n\n'
+    /usr/bin/python3 "$entrada" --puerto "$puerto" 9>&- &
+    servidor=$!
+    wait "$servidor"
+    estado=$?
+    servidor=
+    return "$estado"
+}
+
+if ! ejecutar; then
+    cerrar
+    read -r -p 'Presiona Enter para cerrar. '
+    exit 1
+fi

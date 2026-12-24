@@ -1,0 +1,116 @@
+{
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "originales": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "perfiles": {
+    "fabrica": [
+      20,
+      0,
+      0.4,
+      4
+    ],
+    "H7": [
+      7,
+      0.01,
+      0.12,
+      0.6
+    ]
+  },
+  "banda_hz": [
+    4,
+    35
+  ],
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "errores_imu": 0,
+  "eventos": [
+    "hay finales activados al inicio",
+    "retrocediendo para liberar los finales...",
+    "M1: 399 pasos, liberado",
+    "M2: 400 pasos, liberado",
+    "M3: 402 pasos, liberado",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 399 pasos, final ACTIVADO",
+    "M2: 400 pasos, final ACTIVADO",
+    "M3: 403 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 400 pasos, liberado",
+    "M2: 400 pasos, liberado",
+    "M3: 403 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 395 pasos, final ACTIVADO",
+    "M2: 396 pasos, final ACTIVADO",
+    "M3: 392 pasos, final ACTIVADO",
+    "HOMING COMPLETADO"
+  ],
+  "resultados": [
+    {
+      "pasada": 1,
+      "perfil": "H7",
+      "error_cuentas": 2.0,
+      "reposo": 0.34077667207829854,
+      "movimiento": 1.2706728610130287,
+      "asentamiento": 0.34534401660764635,
+      "total": 0.7444948185655458
+    },
+    {
+      "pasada": 2,
+      "perfil": "fabrica",
+      "error_cuentas": 2.0,
+      "reposo": 0.22490565501151566,
+      "movimiento": 1.5126120662747389,
+      "asentamiento": 0.29697741251391385,
+      "total": 0.853309620529318
+    },
+    {
+      "pasada": 3,
+      "perfil": "fabrica",
+      "error_cuentas": 2.0,
+      "reposo": 0.43005400036593033,
+      "movimiento": 1.8913069941155447,
+      "asentamiento": 0.2868161984788443,
+      "total": 1.048296905136486
+    },
+    {
+      "pasada": 4,
+      "perfil": "H7",
+      "error_cuentas": 2.0,
+      "reposo": 0.25663087296176995,
+      "movimiento": 1.2705462837621848,
+      "asentamiento": 0.27963285820274747,
+      "total": 0.7246088929646398
+    },
+    {
+      "pasada": 5,
+      "perfil": "H7",
+      "error_cuentas": 1.0,
+      "reposo": 0.22998765232997134,
+      "movimiento": 1.3472208196685058,
+      "asentamiento": 0.42233943471113783,
+      "total": 0.8090006890383099
+    },
+    {
+      "pasada": 6,
+      "perfil": "fabrica",
+      "error_cuentas": 1.0,
+      "reposo": 0.6487104569842829,
+      "movimiento": 1.9035573058173438,
+      "asentamiento": 0.3857481843769365,
+      "total": 1.0768620361768588
+    }
+  ]
+}

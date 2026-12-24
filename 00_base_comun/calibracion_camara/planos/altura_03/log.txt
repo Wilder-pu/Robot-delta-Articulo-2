@@ -1,0 +1,49 @@
+[23:54:50] conectando 
+[23:54:54] homing 
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+[23:54:58] esperando_LISTO {'homing': 'Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, 0, 0]).', 'mensaje': 'Homing hecho. Con LISTO se deshabilitan los drivers.'}
+[23:55:30] libre {'mensaje': 'Drivers deshabilitados: baja el efector a mano.'}
+[23:55:30] libre {'cuentas': [0, 0, 0], 'xyz_rel_mm': [0.0, 0.0, 0.0]}
+[23:55:31] libre {'cuentas': [-39, -37, -49], 'xyz_rel_mm': [0.67, 0.11, -2.24]}
+[23:55:31] libre {'cuentas': [-40, -45, -63], 'xyz_rel_mm': [1.26, -0.26, -2.66]}
+[23:55:32] libre {'cuentas': [-166, -198, -235], 'xyz_rel_mm': [3.67, -1.91, -11.86]}
+[23:55:32] libre {'cuentas': [-284, -317, -349], 'xyz_rel_mm': [3.66, -2.15, -20.22]}
+[23:55:33] libre {'cuentas': [-415, -457, -467], 'xyz_rel_mm': [2.55, -2.99, -30.69]}
+[23:55:33] libre {'cuentas': [-543, -591, -584], 'xyz_rel_mm': [1.51, -3.71, -42.1]}
+[23:55:34] libre {'cuentas': [-665, -709, -670], 'xyz_rel_mm': [-1.62, -3.64, -52.82]}
+[23:55:35] libre {'cuentas': [-770, -817, -796], 'xyz_rel_mm': [0.25, -4.14, -64.79]}
+[23:55:35] libre {'cuentas': [-837, -844, -836], 'xyz_rel_mm': [-0.47, -0.63, -69.77]}
+[23:55:36] libre {'cuentas': [-876, -886, -913], 'xyz_rel_mm': [3.43, -0.93, -75.73]}
+[23:55:36] libre {'cuentas': [-929, -936, -979], 'xyz_rel_mm': [5.14, -0.67, -82.26]}
+[23:55:37] libre {'cuentas': [-987, -971, -985], 'xyz_rel_mm': [0.67, 1.56, -86.2]}
+[23:55:37] libre {'cuentas': [-1009, -998, -1065], 'xyz_rel_mm': [7.07, 1.09, -91.29]}
+[23:55:38] libre {'cuentas': [-1042, -1033, -1104], 'xyz_rel_mm': [7.78, 0.91, -95.62]}
+[23:55:38] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:39] libre {'cuentas': [-1056, -1048, -1120], 'xyz_rel_mm': [8.01, 0.81, -97.45]}
+[23:55:39] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:40] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:40] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:41] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:41] marca {'etiqueta': 'toque1', 'dz_mm': -97.49}
+[23:55:41] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:42] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:42] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:43] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:43] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:44] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:44] marca {'etiqueta': 'toque2', 'dz_mm': -97.49}
+[23:55:44] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:45] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:45] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:46] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:46] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:47] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:47] marca {'etiqueta': 'toque3', 'dz_mm': -97.49}
+[23:55:47] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:48] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:48] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:49] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:49] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:50] libre {'cuentas': [-1056, -1048, -1121], 'xyz_rel_mm': [8.13, 0.81, -97.49]}
+[23:55:50] completo 

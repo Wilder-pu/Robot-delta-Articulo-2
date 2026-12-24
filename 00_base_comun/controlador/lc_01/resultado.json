@@ -1,0 +1,132 @@
+{
+ "creado_utc": "2026-12-18T01:22:16.251992+00:00",
+ "ganancias": {
+  "kpp": 60.0,
+  "kdp": 0.0,
+  "kpv": 0.0,
+  "kiv": 0.0,
+  "alfa": 0.4,
+  "beta": 0.1,
+  "slew": 40000.0,
+  "vmax": 2500.0
+ },
+ "args": {
+  "puerto": "/dev/delta_stm32",
+  "salida": "../../00_base_comun/controlador/lc_01",
+  "z": -350.0,
+  "kpp": 60.0,
+  "kdp": 0.0,
+  "kpv": 0.0,
+  "kiv": 0.0,
+  "alfa": 0.4,
+  "beta": 0.1,
+  "slew": 40000.0,
+  "vmax": 2500.0,
+  "motores": "1,2,3",
+  "amp_seno": 100.0,
+  "f_seno": 2.0
+ },
+ "ganancias_leidas": {
+  "kpp": 60.0,
+  "kdp": 0.0,
+  "kpv": 0.0,
+  "kiv": 0.0,
+  "alfa": 0.4,
+  "beta": 0.1,
+  "slew": 40000.0,
+  "vmax": 2500.0
+ },
+ "resultado": {
+  "M1_escalon+150": {
+   "sobreimpulso_cuentas": 16.0,
+   "t_asent_s": 2.254,
+   "error_final": -1.0,
+   "error_seg_max": 17.0
+  },
+  "M1_escalon-150": {
+   "sobreimpulso_cuentas": 0.0,
+   "t_asent_s": 2.321,
+   "error_final": -1.0,
+   "error_seg_max": 17.0
+  },
+  "M1_escalon+50": {
+   "sobreimpulso_cuentas": 17.0,
+   "t_asent_s": 2.252,
+   "error_final": 0.0,
+   "error_seg_max": 20.0
+  },
+  "M1_escalon-50": {
+   "sobreimpulso_cuentas": 0.0,
+   "t_asent_s": 2.207,
+   "error_final": -2.0,
+   "error_seg_max": 18.0
+  },
+  "M1_seno": {
+   "rms": 5.81,
+   "max": 24.0,
+   "err_seg_max": 24.0,
+   "u_max_sps": 6187.0
+  },
+  "M2_escalon+150": {
+   "sobreimpulso_cuentas": 17.0,
+   "t_asent_s": 2.318,
+   "error_final": -1.0,
+   "error_seg_max": 19.0
+  },
+  "M2_escalon-150": {
+   "sobreimpulso_cuentas": 0.0,
+   "t_asent_s": 2.271,
+   "error_final": -1.0,
+   "error_seg_max": 26.0
+  },
+  "M2_escalon+50": {
+   "sobreimpulso_cuentas": 23.0,
+   "t_asent_s": 2.197,
+   "error_final": -2.0,
+   "error_seg_max": 24.0
+  },
+  "M2_escalon-50": {
+   "sobreimpulso_cuentas": 0.0,
+   "t_asent_s": 2.268,
+   "error_final": -1.0,
+   "error_seg_max": 21.0
+  },
+  "M2_seno": {
+   "rms": 7.38,
+   "max": 28.0,
+   "err_seg_max": 28.0,
+   "u_max_sps": 6068.0
+  },
+  "M3_escalon+150": {
+   "sobreimpulso_cuentas": 17.0,
+   "t_asent_s": 2.299,
+   "error_final": -2.0,
+   "error_seg_max": 19.0
+  },
+  "M3_escalon-150": {
+   "sobreimpulso_cuentas": 0.0,
+   "t_asent_s": 2.272,
+   "error_final": -1.0,
+   "error_seg_max": 22.0
+  },
+  "M3_escalon+50": {
+   "sobreimpulso_cuentas": 9.0,
+   "t_asent_s": 2.035,
+   "error_final": -2.0,
+   "error_seg_max": 9.0
+  },
+  "M3_escalon-50": {
+   "sobreimpulso_cuentas": 0.0,
+   "t_asent_s": 2.216,
+   "error_final": 1.0,
+   "error_seg_max": 23.0
+  },
+  "M3_seno": {
+   "rms": 5.87,
+   "max": 31.0,
+   "err_seg_max": 31.0,
+   "u_max_sps": 6266.0
+  }
+ },
+ "terminado_utc": "2026-12-18T01:24:02.223042+00:00"
+}

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de ensayos Delta</title>
+<style>
+:root{color-scheme:dark;--fondo:#10171a;--panel:#172125;--borde:#34434a;--texto:#eef4f5;--suave:#bac8cc;--verde:#83edcc;--naranja:#ffc58e}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:28px 24px 54px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--borde);padding-bottom:16px;margin-bottom:20px}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px}p{margin:6px 0 12px}small,.suave{color:var(--suave)}
+.panel{border:1px solid var(--borde);border-radius:15px;padding:18px;background:var(--panel);min-width:0}.rejilla{display:grid;grid-template-columns:1fr 1.08fr;gap:16px}.pila{display:grid;gap:16px}
+.campo{display:grid;gap:4px}.campos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.extremos{justify-content:space-between}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--borde);background:var(--fondo);border-radius:8px;padding:8px;width:100%;min-width:0}
+button{width:auto;cursor:pointer;padding:8px 13px}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.primario{background:var(--verde);color:#0d201a;font-weight:700;border:0}.paro{color:#fff;background:#9f3340;border-color:#d26371;font-weight:700}
+.check{display:flex;align-items:flex-start;gap:9px}.check input{width:auto;margin-top:6px;accent-color:var(--verde)}
+#estado{border-left:3px solid var(--verde);padding-left:10px;min-height:25px}output{display:block}.error{color:#ffaeb5}.dato{font-variant-numeric:tabular-nums}a{color:var(--verde)}
+.reloj{font:600 14px ui-monospace,monospace;color:var(--suave);white-space:nowrap}
+canvas{display:block;width:100%;height:290px;background:var(--fondo);border-radius:8px}.clave{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.tabla{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--borde)}tr[data-mismo=true]{background:#203630}th{color:var(--suave);font-size:13px}td button{padding:4px 8px}
+video{background:#070909;max-height:450px;width:100%;display:block;object-fit:contain;cursor:crosshair;border-radius:8px}[hidden]{display:none!important}
+details summary{cursor:pointer;font-weight:650}.leyenda{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;color:var(--suave);font-size:13px}.leyenda span::before{content:"";display:inline-block;width:14px;height:3px;vertical-align:middle;background:var(--muestra);margin-right:6px}
+.ajustes{margin:0 0 14px}.ajustes .campos{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:8px 0}
+#vibracion,#excesoPerpendicular{height:180px}.encabezado-vibracion{margin-top:16px}.nombre-pasada{white-space:normal;overflow-wrap:anywhere;max-width:280px}
+@media(max-width:760px){main{padding:16px}.rejilla{grid-template-columns:1fr}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Banco de ensayos Delta</h1><div><div id="entorno">Conectando…</div><time class="reloj" id="reloj" title="Reloj aproximado de la Raspberry Pi en UTC"></time></div></header>
+<div class="pila">
+<div class="rejilla">
+<form id="config" class="panel pila">
+<div>
+<h2>Preparar pasada</h2>
+<label class="campo">Nombre de la pasada<input name="nombre" id="nombrePasada" type="text" maxlength="80" autocomplete="off"></label>
+<label class="campo">Controlador
+<select name="controlador" id="controlador">
+<option value="pd_pi">PD → PI en cascada</option>
+<option value="pd">PD de posición</option>
+<option value="pi">PI de velocidad</option>
+<option value="mpc">MPC articular</option>
+<option value="cinematica">Solo cinemática</option>
+</select>
+</label>
+<p id="controlInfo" class="suave"></p>
+<details id="ajustes" class="ajustes" open hidden>
+<summary>Parámetros de la pasada</summary>
+<div id="camposAjustes" class="campos"></div>
+<button id="restaurarAjustes" type="button">Restaurar valores iniciales</button>
+</details>
+<div class="campos">
+<label class="campo">Trayectoria
+<select name="figura" id="figura">
+<option value="cuadrado">Cuadrado</option>
+<option value="circulo">Círculo</option>
+<option value="hexagono">Hexágono</option>
+</select>
+</label>
+<label class="campo">Velocidad pico (mm/s)<input name="velocidad" type="number" min="5" max="300" step="any" value="90" required></label>
+<label class="campo"><span id="tamanoEtiqueta">Lado (mm)</span><input name="tamano" type="number" min="1" max="400" step="any" value="100" required></label>
+</div>
+<div class="campos" style="margin-top:10px">
+<label class="campo">Ubicar trayectoria
+<select name="anclaje" id="anclaje">
+<option value="centro">Por el centro</option>
+<option value="inicio">Por el punto de inicio</option>
+</select>
+</label>
+<label class="campo"><span id="etiquetaX">Centro X (mm)</span><input name="x" type="number" step="any" value="0" required></label>
+<label class="campo"><span id="etiquetaY">Centro Y (mm)</span><input name="y" type="number" step="any" value="0" required></label>
+<label class="campo">Plano Z (mm)<input name="z" type="number" step="any" value="-255.94"></label>
+</div>
+</div>
+<label class="check"><input id="confirmado" type="checkbox"><span id="textoConfirmacion">El celular está grabando y el recorrido desde el homing está despejado.</span></label>
+<div class="fila">
+<button type="button" id="prev">Previsualizar</button><button type="submit" class="primario" id="inicio" disabled>Iniciar pasada</button><button type="button" id="home" disabled>Home</button><button type="button" class="paro" id="paro" disabled>Parar</button>
+</div>
+<output id="estado" aria-live="polite"></output>
+</form>
+<section class="panel" id="mandoManual">
+<h2>Movimiento manual</h2>
+<div class="fila">
+<button type="button" id="activarManual" disabled>Hacer Home y activar</button>
+<label>Paso <select id="pasoManual"><option value="1">1 mm</option><option value="10">10 mm</option><option value="20">20 mm</option></select></label>
+<output id="velocidadManual" class="dato"></output>
+<button type="button" id="terminarManual" disabled>Terminar</button>
+<button type="button" id="paroManual" class="paro" disabled>Parar</button>
+</div>
+<div class="fila">
+<button type="button" data-eje="x" data-sentido="-1" disabled>← X−</button>
+<button type="button" data-eje="x" data-sentido="1" disabled>X+ →</button>
+<button type="button" data-eje="y" data-sentido="-1" disabled>↓ Y−</button>
+<button type="button" data-eje="y" data-sentido="1" disabled>↑ Y+</button>
+<button type="button" data-eje="z" data-sentido="1" disabled>↑ Subir Z</button>
+<button type="button" data-eje="z" data-sentido="-1" disabled>↓ Bajar Z</button>
+</div>
+<div class="fila">
+<output id="posicionManual" class="dato"></output>
+<button type="button" id="usarInicioManual" disabled>Usar posición como inicio</button>
+</div>
+<output id="estadoManual" aria-live="polite"></output>
+</section>
+<section class="panel">
+<div class="fila extremos"><h2>Trayectoria XY</h2><small id="meta" class="dato"></small></div>
+<canvas id="tray" aria-label="Trayectoria en el plano XY"></canvas>
+<output id="puntoInicio" class="dato"></output>
+<div class="leyenda"><span style="--muestra:#83edcc">Referencia</span><span style="--muestra:#ffc58e">Encoders → FK</span><span style="--muestra:#b5afff">Video XY</span></div>
+<output id="posicionEstimada" class="dato" aria-live="off"></output>
+<div class="fila extremos encabezado-vibracion"><h3>Vibración del efector</h3><small id="ventanaVibracion"></small></div>
+<canvas id="vibracion" aria-label="Vibración medida por la IMU. Aceleración X, Y y Z en metros por segundo cuadrado"></canvas>
+<div class="leyenda"><span style="--muestra:#83edcc">aX</span><span style="--muestra:#ffc58e">aY</span><span style="--muestra:#b5afff">aZ</span></div>
+<output id="imu" class="dato" aria-live="off"></output>
+<div class="fila extremos encabezado-vibracion"><h3>Exceso de aceleración perpendicular</h3><small>IMU respecto a la referencia</small></div>
+<canvas id="excesoPerpendicular" aria-label="Magnitud de la diferencia de aceleración perpendicular a la trayectoria en metros por segundo cuadrado"></canvas>
+<small id="idPasada" class="clave"></small>
+</section>
+</div>
+<section class="panel">
+<h2>Cámara en vivo</h2>
+<div class="fila">
+<label>Fuente <select id="fuenteCamara">
+<option value="celular">Celular</option>
+<option value="usb">Cámara USB</option>
+</select></label>
+<button type="button" id="abrirCamara">Activar cámara</button>
+<button type="button" id="cerrarCamara" disabled>Cerrar cámara</button>
+<a id="rescateCamara" hidden download>Descargar grabación</a>
+</div>
+<p id="estadoCamara" aria-live="polite">Con la cámara activa, el banco graba y procesa la trayectoria automáticamente.</p>
+<output id="estadoGrabacion" aria-live="polite"></output>
+<div id="vistaCamara" hidden style="position:relative;width:min(100%,640px)">
+<video id="videoEnVivo" muted playsinline autoplay style="display:block;width:100%;height:auto;max-height:none"></video>
+<canvas id="trayCamara" aria-label="Seguimiento del punto negro en la imagen de la cámara" style="position:absolute;inset:0;width:100%;height:100%;background:transparent;pointer-events:none"></canvas>
+</div>
+</section>
+<section class="panel">
+<h2>Resultados</h2>
+<p class="suave" id="agrupacion">Previsualiza una trayectoria para identificar las pasadas comparables.</p>
+<div class="tabla"><table><thead><tr><th>Pasada</th><th>Control</th><th>Trayectoria</th><th>FK RMS (mm)</th><th>FK pico (mm)</th><th>IMU 4–35 Hz (m/s²)</th><th>Estado</th><th></th></tr></thead><tbody id="historial"></tbody></table></div>
+<output id="detalle" class="pila"></output>
+</section>
+<details id="compararIMU" class="panel" hidden>
+<summary>Comparar IMU, encoders y video</summary>
+<p id="avisoIMU" class="suave"></p>
+<div id="datosPosicionIMU" hidden>
+<canvas id="trayIMU" aria-label="Comparación de recorridos XY relativos al inicio"></canvas>
+<div class="leyenda"><span style="--muestra:#83edcc">Referencia</span><span style="--muestra:#ffc58e">Encoders → FK</span><span id="claveVideoIMU" style="--muestra:#b5afff"></span><span id="claveEsquinasIMU" style="--muestra:#ff78a8" hidden>Cuadrado de 4 fotogramas</span><span style="--muestra:#70ccff">IMU → Kalman</span></div>
+<label class="check"><input id="curvaIMU" type="checkbox"> Mostrar la curva IMU</label>
+<label class="campo">Muestra de la IMU<input id="muestraIMU" type="range" min="0" step="1" value="0"></label>
+<output id="posMuestraIMU" class="dato"></output>
+<ul id="diferenciasIMU"></ul>
+<a id="descargarIMU" download>Descargar posición XYZ por muestra (CSV)</a>
+</div>
+</details>
+<details id="optica" class="panel">
+<summary>Seguimiento del efector por video</summary>
+<div class="pila" style="margin-top:12px">
+<small>Abre una pasada en Resultados y carga su video. Pausa al comenzar el recorrido. Mantén visibles el cuadrado de 10 × 10 mm y el punto negro. El visor usa el cuadrado para corregir la medición del punto en cada fotograma procesado.</small>
+<label class="campo">Video de la pasada<input id="videoArchivo" type="file" accept="video/*"></label>
+<video id="video" controls playsinline preload="metadata"></video>
+<div class="fila">
+<button id="retroceder">−0,03 s</button><button id="avanzar">+0,03 s</button><output class="dato" id="pixel">Haz clic sobre el video para marcar un píxel.</output>
+</div>
+<div class="fila">
+<button id="seguirVideo" class="primario" disabled>Seguir punto negro</button>
+<button id="detenerVideo" disabled>Detener seguimiento</button>
+<button id="guardarVideo" disabled>Guardar trayectoria del video</button>
+</div>
+<output id="estadoVideo" aria-live="polite"></output>
+<section id="resultadoVideo" hidden>
+<h3>Comparación de trayectorias XY</h3>
+<small id="resumenVideo"></small>
+<small id="fotogramasEsquinas"></small>
+<canvas id="trayVideo" aria-label="Trayectoria XY en milímetros, relativa al primer centro"></canvas>
+<div class="leyenda"><span style="--muestra:#b5afff">Video</span><span id="claveEsquinasVideo" style="--muestra:#ff78a8" hidden>Cuadrado de 4 fotogramas</span><span id="leyendaEncVideo" style="--muestra:#ffc58e" hidden>Encoders → FK</span><span id="leyendaRefVideo" style="--muestra:#83edcc" hidden>Trayectoria programada</span></div>
+<div id="archivosVideo" class="fila"></div>
+<details id="comparacionCentrada" hidden>
+<summary>Comparar con los centros alineados</summary>
+<p id="errorContorno"></p>
+<p class="suave" id="resumenCentrado"></p>
+<canvas id="trayCentrada" aria-label="Video, encoders y referencia con sus centros en X cero e Y cero"></canvas>
+<div class="leyenda"><span style="--muestra:#b5afff">Video</span><span id="claveEsquinasCentradas" style="--muestra:#ff78a8" hidden>Cuadrado de 4 fotogramas</span><span id="leyendaEncCentrada" style="--muestra:#ffc58e" hidden>Encoders → FK</span><span style="--muestra:#83edcc">Trayectoria programada</span></div>
+</details>
+<details>
+<summary>Ver datos medidos</summary>
+<div class="tabla" style="max-height:240px">
+<table><thead><tr><th>Tiempo del video (s)</th><th>X relativa (mm)</th><th>Y relativa (mm)</th><th>X ref. (mm)</th><th>Y ref. (mm)</th><th>Error XY (mm)</th></tr></thead><tbody id="filasVideo"></tbody></table>
+</div>
+</details>
+</section>
+<details>
+<summary>Medición manual con referencias fijas</summary>
+<div class="pila" style="margin-top:12px">
+<div class="campos">
+<label class="campo">Marca X (mm)<input type="number" step="any" id="marcaX"></label>
+<label class="campo">Marca Y (mm)<input type="number" step="any" id="marcaY"></label>
+<label class="campo">Tiempo del video cuando t = 0 (s)<input type="number" min="0" step="any" id="videoT0"></label>
+</div>
+<label class="campo">Cómo sincronizaste el video<input id="sync" placeholder="Ej. reloj UTC filmado, incertidumbre estimada ±0,04 s"></label>
+<div class="fila">
+<button id="calib">Añadir marca fija</button><button id="muestra">Añadir posición del efector</button><button id="deshacer">Deshacer última marca</button><button id="guardarOptica" class="primario" disabled>Calcular error óptico XY</button>
+</div>
+<output id="conteo" class="dato"></output>
+<output id="optEstado"></output>
+</div>
+</details>
+</div>
+</details>
+</div>
+</main>
+<script>
+for (const nombre of ["seguimiento_video.js", "camara_vivo.js", "interfaz.js"]) {
+  const js = document.createElement("script");
+  js.async = false;
+  js.src = "/" + nombre + location.search;
+  document.head.append(js);
+}
+</script>
+</body>
+</html>

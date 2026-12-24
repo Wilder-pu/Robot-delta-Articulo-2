@@ -1,0 +1,215 @@
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-3, -1, -2]).
+== escalones ==
+  escalón   0  M1    +500 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón   1  M1    -500 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón   2  M1    -500 sps  Δ= -128.0 cuentas (esperado -128.0, dif +0.0)
+  escalón   3  M1    +500 sps  Δ= +125.0 cuentas (esperado +128.0, dif -3.0)
+  escalón   4  M1   +1000 sps  Δ= +129.0 cuentas (esperado +128.0, dif +1.0)
+  escalón   5  M1   -1000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón   6  M1   -1000 sps  Δ= -128.0 cuentas (esperado -128.0, dif +0.0)
+  escalón   7  M1   +1000 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón   8  M1   +2000 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón   9  M1   -2000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  10  M1   -2000 sps  Δ= -128.0 cuentas (esperado -128.0, dif +0.0)
+  escalón  11  M1   +2000 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón  12  M1   +3500 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  13  M1   -3500 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  14  M1   -3500 sps  Δ= -128.0 cuentas (esperado -128.0, dif +0.0)
+  escalón  15  M1   +3500 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón  16  M1   +5000 sps  Δ= +129.0 cuentas (esperado +128.0, dif +1.0)
+  escalón  17  M1   -5000 sps  Δ= -127.0 cuentas (esperado -128.0, dif +1.0)
+  escalón  18  M1   -5000 sps  Δ= -128.0 cuentas (esperado -128.0, dif +0.0)
+  escalón  19  M1   +5000 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón  20  M2    +500 sps  Δ= +127.0 cuentas (esperado +128.0, dif -1.0)
+  escalón  21  M2    -500 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  22  M2    -500 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  23  M2    +500 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón  24  M2   +1000 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  25  M2   -1000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  26  M2   -1000 sps  Δ= -128.0 cuentas (esperado -128.0, dif +0.0)
+  escalón  27  M2   +1000 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón  28  M2   +2000 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  29  M2   -2000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  30  M2   -2000 sps  Δ= -128.0 cuentas (esperado -128.0, dif +0.0)
+  escalón  31  M2   +2000 sps  Δ= +126.0 cuentas (esperado +128.0, dif -2.0)
+  escalón  32  M2   +3500 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  33  M2   -3500 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  34  M2   -3500 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  35  M2   +3500 sps  Δ= +127.0 cuentas (esperado +128.0, dif -1.0)
+  escalón  36  M2   +5000 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  37  M2   -5000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  38  M2   -5000 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  39  M2   +5000 sps  Δ= +127.0 cuentas (esperado +128.0, dif -1.0)
+  escalón  40  M3    +500 sps  Δ= +125.0 cuentas (esperado +128.0, dif -3.0)
+  escalón  41  M3    -500 sps  Δ= -125.0 cuentas (esperado -128.0, dif +3.0)
+  escalón  42  M3    -500 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  43  M3    +500 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  44  M3   +1000 sps  Δ= +127.0 cuentas (esperado +128.0, dif -1.0)
+  escalón  45  M3   -1000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  46  M3   -1000 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  47  M3   +1000 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  48  M3   +2000 sps  Δ= +127.0 cuentas (esperado +128.0, dif -1.0)
+  escalón  49  M3   -2000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  50  M3   -2000 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  51  M3   +2000 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  52  M3   +3500 sps  Δ= +127.0 cuentas (esperado +128.0, dif -1.0)
+  escalón  53  M3   -3500 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  54  M3   -3500 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  55  M3   +3500 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+  escalón  56  M3   +5000 sps  Δ= +127.0 cuentas (esperado +128.0, dif -1.0)
+  escalón  57  M3   -5000 sps  Δ= -126.0 cuentas (esperado -128.0, dif +2.0)
+  escalón  58  M3   -5000 sps  Δ= -129.0 cuentas (esperado -128.0, dif -1.0)
+  escalón  59  M3   +5000 sps  Δ= +128.0 cuentas (esperado +128.0, dif +0.0)
+== histeresis ==
+  hist M1 A=300 rep 0 llega desde abajo  cuentas [0.0, 0.0, 0.0]
+  hist M1 A=300 rep 0 llega desde arriba cuentas [2.0, 0.0, 0.0]
+  hist M1 A=300 rep 1 llega desde abajo  cuentas [0.0, 0.0, 0.0]
+  hist M1 A=300 rep 1 llega desde arriba cuentas [2.0, 0.0, 0.0]
+  hist M1 A=300 rep 2 llega desde abajo  cuentas [0.0, 0.0, 0.0]
+  hist M1 A=300 rep 2 llega desde arriba cuentas [2.0, 0.0, 0.0]
+  hist M1 A=300 rep 3 llega desde abajo  cuentas [0.0, 0.0, 0.0]
+  hist M1 A=300 rep 3 llega desde arriba cuentas [2.0, 0.0, 0.0]
+  hist M1 A=300 rep 4 llega desde abajo  cuentas [0.0, 0.0, 0.0]
+  hist M1 A=300 rep 4 llega desde arriba cuentas [2.0, 0.0, 0.0]
+  hist M1 A=300 rep 5 llega desde abajo  cuentas [0.0, 0.0, 0.0]
+  hist M1 A=300 rep 5 llega desde arriba cuentas [2.0, 0.0, 0.0]
+  hist M1 A= 40 rep 0 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 0 llega desde arriba cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 1 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 1 llega desde arriba cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 2 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 2 llega desde arriba cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 3 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 3 llega desde arriba cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 4 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 4 llega desde arriba cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 5 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M1 A= 40 rep 5 llega desde arriba cuentas [1.0, 0.0, 0.0]
+  hist M2 A=300 rep 0 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M2 A=300 rep 0 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A=300 rep 1 llega desde abajo  cuentas [1.0, 1.0, 0.0]
+  hist M2 A=300 rep 1 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A=300 rep 2 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M2 A=300 rep 2 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A=300 rep 3 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M2 A=300 rep 3 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A=300 rep 4 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M2 A=300 rep 4 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A=300 rep 5 llega desde abajo  cuentas [1.0, 0.0, 0.0]
+  hist M2 A=300 rep 5 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A= 40 rep 0 llega desde abajo  cuentas [1.0, 1.0, 0.0]
+  hist M2 A= 40 rep 0 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A= 40 rep 1 llega desde abajo  cuentas [1.0, 1.0, 0.0]
+  hist M2 A= 40 rep 1 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A= 40 rep 2 llega desde abajo  cuentas [1.0, 1.0, 0.0]
+  hist M2 A= 40 rep 2 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A= 40 rep 3 llega desde abajo  cuentas [1.0, 1.0, 0.0]
+  hist M2 A= 40 rep 3 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A= 40 rep 4 llega desde abajo  cuentas [1.0, 1.0, 0.0]
+  hist M2 A= 40 rep 4 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M2 A= 40 rep 5 llega desde abajo  cuentas [1.0, 1.0, 0.0]
+  hist M2 A= 40 rep 5 llega desde arriba cuentas [1.0, 2.0, 0.0]
+  hist M3 A=300 rep 0 llega desde abajo  cuentas [1.0, 2.0, 0.0]
+  hist M3 A=300 rep 0 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A=300 rep 1 llega desde abajo  cuentas [1.0, 2.0, 0.0]
+  hist M3 A=300 rep 1 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A=300 rep 2 llega desde abajo  cuentas [1.0, 2.0, 0.0]
+  hist M3 A=300 rep 2 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A=300 rep 3 llega desde abajo  cuentas [1.0, 2.0, 0.0]
+  hist M3 A=300 rep 3 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A=300 rep 4 llega desde abajo  cuentas [1.0, 2.0, 0.0]
+  hist M3 A=300 rep 4 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A=300 rep 5 llega desde abajo  cuentas [1.0, 2.0, 0.0]
+  hist M3 A=300 rep 5 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A= 40 rep 0 llega desde abajo  cuentas [1.0, 2.0, 1.0]
+  hist M3 A= 40 rep 0 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A= 40 rep 1 llega desde abajo  cuentas [1.0, 2.0, 1.0]
+  hist M3 A= 40 rep 1 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A= 40 rep 2 llega desde abajo  cuentas [1.0, 2.0, 1.0]
+  hist M3 A= 40 rep 2 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A= 40 rep 3 llega desde abajo  cuentas [1.0, 2.0, 1.0]
+  hist M3 A= 40 rep 3 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A= 40 rep 4 llega desde abajo  cuentas [1.0, 2.0, 1.0]
+  hist M3 A= 40 rep 4 llega desde arriba cuentas [1.0, 2.0, 2.0]
+  hist M3 A= 40 rep 5 llega desde abajo  cuentas [1.0, 2.0, 1.0]
+  hist M3 A= 40 rep 5 llega desde arriba cuentas [1.0, 2.0, 2.0]
+== mapa ==
+  mapa  0 (  +0,  +0,-300) err abs [cuentas] [1.3, 3.3, -0.7]
+  mapa  1 ( +50, +50,-300) err abs [cuentas] [3.1, 6.6, 0.1]
+  mapa  2 ( -50, +50,-300) err abs [cuentas] [1.2, 7.9, -2.5]
+  mapa  3 ( -50, -50,-300) err abs [cuentas] [1.9, 3.2, -2.5]
+  mapa  4 ( +50, -50,-300) err abs [cuentas] [1.6, 1.1, 0.1]
+  mapa  5 (  +0,  +0,-350) err abs [cuentas] [0.1, 1.1, 0.1]
+  mapa  6 ( +50, +50,-350) err abs [cuentas] [-0.2, 0.6, -1.0]
+  mapa  7 ( -50, +50,-350) err abs [cuentas] [-0.2, 2.5, -3.4]
+  mapa  8 ( -50, -50,-350) err abs [cuentas] [-1.5, -6.2, -3.4]
+  mapa  9 ( +50, -50,-350) err abs [cuentas] [-0.4, -6.2, -1.0]
+  mapa 10 (  +0,  +0,-400) err abs [cuentas] [0.6, -8.4, 0.6]
+  mapa 11 ( +50, +50,-400) err abs [cuentas] [0.0, -8.5, -0.8]
+  mapa 12 ( -50, +50,-400) err abs [cuentas] [0.3, -9.5, -1.8]
+  mapa 13 ( -50, -50,-400) err abs [cuentas] [-2.5, -21.7, -1.8]
+  mapa 14 ( +50, -50,-400) err abs [cuentas] [-2.5, -20.0, -0.8]
+  mapa 15 ( +50, -50,-400) err abs [cuentas] [-2.5, -20.0, -0.8]
+  mapa 16 ( -50, -50,-400) err abs [cuentas] [-0.5, -21.7, -1.8]
+  mapa 17 ( -50, +50,-400) err abs [cuentas] [0.3, -16.5, -1.8]
+  mapa 18 ( +50, +50,-400) err abs [cuentas] [-1.0, -10.5, -0.8]
+  mapa 19 (  +0,  +0,-400) err abs [cuentas] [-0.4, -11.4, -1.4]
+  mapa 20 ( +50, -50,-350) err abs [cuentas] [1.6, -8.2, -2.0]
+  mapa 21 ( -50, -50,-350) err abs [cuentas] [1.5, -10.2, -3.4]
+  mapa 22 ( -50, +50,-350) err abs [cuentas] [0.8, -3.5, -3.4]
+  mapa 23 ( +50, +50,-350) err abs [cuentas] [-0.2, -2.4, -1.0]
+  mapa 24 (  +0,  +0,-350) err abs [cuentas] [0.1, -1.9, -0.9]
+  mapa 25 ( +50, -50,-300) err abs [cuentas] [2.6, -1.9, -1.9]
+  mapa 26 ( -50, -50,-300) err abs [cuentas] [4.9, 0.2, -2.5]
+  mapa 27 ( -50, +50,-300) err abs [cuentas] [2.2, 1.9, -2.5]
+  mapa 28 ( +50, +50,-300) err abs [cuentas] [2.1, 4.6, 0.1]
+  mapa 29 (  +0,  +0,-300) err abs [cuentas] [2.3, 4.3, -0.7]
+== limite ==
+  límite M1 v= 3000 a=   20000  pérdida   +1.0 cuentas, error seg. máx    6.0  ok
+  límite M1 v= 5000 a=   20000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M1 v= 7000 a=   20000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M1 v= 3000 a=   50000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M1 v= 5000 a=   50000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M1 v= 7000 a=   50000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M1 v= 3000 a=  100000  pérdida   +0.0 cuentas, error seg. máx    7.0  ok
+  límite M1 v= 5000 a=  100000  pérdida   +0.0 cuentas, error seg. máx    8.0  ok
+  límite M1 v= 7000 a=  100000  pérdida   +0.0 cuentas, error seg. máx    7.0  ok
+  límite M1 v= 3000 a=  200000  pérdida   +0.0 cuentas, error seg. máx    7.0  ok
+  límite M1 v= 5000 a=  200000  pérdida   -1.0 cuentas, error seg. máx    9.0  ok
+  límite M1 v= 7000 a=  200000  pérdida   +0.0 cuentas, error seg. máx   10.0  ok
+  límite M1 v= 3000 a=  400000  pérdida   +0.0 cuentas, error seg. máx    8.0  ok
+  límite M1 v= 5000 a=  400000  pérdida   +0.0 cuentas, error seg. máx   11.0  ok
+  límite M1 v= 7000 a=  400000  pérdida   +0.0 cuentas, error seg. máx   18.0  ok
+  límite M2 v= 3000 a=   20000  pérdida   +1.0 cuentas, error seg. máx   21.0  ok
+  límite M2 v= 5000 a=   20000  pérdida   +0.0 cuentas, error seg. máx   21.0  ok
+  límite M2 v= 7000 a=   20000  pérdida   +0.0 cuentas, error seg. máx   21.0  ok
+  límite M2 v= 3000 a=   50000  pérdida   +0.0 cuentas, error seg. máx   21.0  ok
+  límite M2 v= 5000 a=   50000  pérdida   +0.0 cuentas, error seg. máx   21.0  ok
+  límite M2 v= 7000 a=   50000  pérdida   +0.0 cuentas, error seg. máx   21.0  ok
+  límite M2 v= 3000 a=  100000  pérdida   +0.0 cuentas, error seg. máx   21.0  ok
+  límite M2 v= 5000 a=  100000  pérdida   +0.0 cuentas, error seg. máx   22.0  ok
+  límite M2 v= 7000 a=  100000  pérdida   -1.0 cuentas, error seg. máx   22.0  ok
+  límite M2 v= 3000 a=  200000  pérdida   +0.0 cuentas, error seg. máx   24.0  ok
+  límite M2 v= 5000 a=  200000  pérdida   +0.0 cuentas, error seg. máx   25.0  ok
+  límite M2 v= 7000 a=  200000  pérdida   +0.0 cuentas, error seg. máx   25.0  ok
+  límite M2 v= 3000 a=  400000  pérdida   +0.0 cuentas, error seg. máx   27.0  ok
+  límite M2 v= 5000 a=  400000  pérdida   +0.0 cuentas, error seg. máx   28.0  ok
+  límite M2 v= 7000 a=  400000  pérdida   +2.0 cuentas, error seg. máx   33.0  ok
+  límite M3 v= 3000 a=   20000  pérdida   +1.0 cuentas, error seg. máx    6.0  ok
+  límite M3 v= 5000 a=   20000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M3 v= 7000 a=   20000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M3 v= 3000 a=   50000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M3 v= 5000 a=   50000  pérdida   +0.0 cuentas, error seg. máx    7.0  ok
+  límite M3 v= 7000 a=   50000  pérdida   +0.0 cuentas, error seg. máx    7.0  ok
+  límite M3 v= 3000 a=  100000  pérdida   +0.0 cuentas, error seg. máx    6.0  ok
+  límite M3 v= 5000 a=  100000  pérdida   +0.0 cuentas, error seg. máx    7.0  ok
+  límite M3 v= 7000 a=  100000  pérdida   +0.0 cuentas, error seg. máx    8.0  ok
+  límite M3 v= 3000 a=  200000  pérdida   -1.0 cuentas, error seg. máx    7.0  ok
+  límite M3 v= 5000 a=  200000  pérdida   +1.0 cuentas, error seg. máx    7.0  ok
+  límite M3 v= 7000 a=  200000  pérdida   -1.0 cuentas, error seg. máx    9.0  ok
+  límite M3 v= 3000 a=  400000  pérdida   +0.0 cuentas, error seg. máx    9.0  ok
+  límite M3 v= 5000 a=  400000  pérdida   +0.0 cuentas, error seg. máx   10.0  ok
+  límite M3 v= 7000 a=  400000  pérdida   +0.0 cuentas, error seg. máx   16.0  ok

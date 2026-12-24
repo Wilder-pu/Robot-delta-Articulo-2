@@ -1,0 +1,38 @@
+{
+ "error_seguimiento_stm32": {
+  "e_inicio_cuentas": [
+   1.0,
+   -1.0,
+   0.0
+  ],
+  "e_fin_cuentas": [
+   1.0,
+   1.0,
+   0.0
+  ],
+  "e_max_abs_cuentas": [
+   4.0,
+   5.0,
+   4.0
+  ],
+  "variacion_en_corrida_cuentas": [
+   0.0,
+   2.0,
+   0.0
+  ],
+  "nota": "e = error de seguimiento de la STM32 (en lazo abierto: pasos mandados \u00d7 cuentas/paso \u2212 encoder); variacion = cuentas ganadas/perdidas durante la corrida"
+ },
+ "contorno_fk_mm": {
+  "rms": 0.0937,
+  "p95": 0.1832,
+  "max": 0.2837,
+  "n": 295
+ },
+ "seguimiento_temporal_fk_mm": {
+  "rms": 0.1346,
+  "p95": 0.2446,
+  "max": 0.4059,
+  "n": 295
+ },
+ "deteccion_fraccion": 0.0
+}

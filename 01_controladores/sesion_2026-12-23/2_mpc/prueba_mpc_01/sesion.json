@@ -1,0 +1,46 @@
+{
+ "plan": "../protocolo/plan_prueba_mpc.csv",
+ "ganancias": {
+  "kpp": 28.8458,
+  "kdp": 0.2916,
+  "kpv": 0.054,
+  "kiv": 0.0,
+  "alfa": 0.8807,
+  "beta": 0.0737,
+  "vmax": 3500.0,
+  "slew": 60000.0
+ },
+ "nota": "primera conexi\u00f3n del MPC, sin sintonizar",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "M_001",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1807,
+    "p95": 0.3967,
+    "max": 0.6569,
+    "n": 294
+   },
+   "contorno_camara_mm": {
+    "rms": 0.3302,
+    "p95": 0.6127,
+    "max": 0.7558,
+    "n": 102
+   },
+   "latencia_camara_s": 0.2,
+   "brecha_contorno_rms_mm": 0.1495,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "M_002",
+   "estado": "incompleto",
+   "contorno_fk_mm": null,
+   "contorno_camara_mm": null,
+   "latencia_camara_s": null,
+   "brecha_contorno_rms_mm": null,
+   "deteccion_fraccion": null
+  }
+ ],
+ "terminado_utc": "2026-12-23T15:56:34.589147+00:00"
+}

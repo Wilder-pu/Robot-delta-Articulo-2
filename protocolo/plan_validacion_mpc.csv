@@ -1,0 +1,7 @@
+id,sesion,orden,modo,figura,v_mm_s,carga_g,replica,z_mm,tipo
+M_001,0,1,mpc_sin_imu,circulo_R50,100,0,1,-350,entrenamiento
+M_002,0,2,mpc_imu,circulo_R50,100,0,1,-350,entrenamiento
+M_003,0,3,mpc_sin_imu,cuadrado_100,300,0,1,-350,entrenamiento
+M_004,0,4,mpc_imu,cuadrado_100,300,0,1,-350,entrenamiento
+M_005,0,5,mpc_sin_imu,estrella_R50,450,0,1,-350,entrenamiento
+M_006,0,6,mpc_imu,estrella_R50,450,0,1,-350,entrenamiento

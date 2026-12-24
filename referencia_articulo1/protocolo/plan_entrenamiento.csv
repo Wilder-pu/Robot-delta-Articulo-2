@@ -1,0 +1,7 @@
+id,sesion,orden,modo,figura,v_mm_s,carga_g,replica,z_mm,tipo
+E_001,0,1,cerrado,circulo_R50,90,0,1,-350,entrenamiento
+E_002,0,2,cerrado,circulo_R50,300,0,1,-350,entrenamiento
+E_003,0,3,cerrado,cuadrado_100,300,0,1,-350,entrenamiento
+E_004,0,4,cerrado,hexagono_100,300,0,1,-350,entrenamiento
+E_005,0,5,abierto,circulo_R50,300,0,1,-350,entrenamiento
+E_006,0,6,abierto,cuadrado_100,300,0,1,-350,entrenamiento

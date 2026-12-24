@@ -1,0 +1,44 @@
+{
+ "creado_utc": "2026-12-17T20:38:07.605648+00:00",
+ "camara": {
+  "ancho": 1920,
+  "alto": 1080,
+  "fps_solicitado": 30.0
+ },
+ "segundos": 30.0,
+ "z_cmd": -350.0,
+ "sin_robot": false,
+ "repeticiones": [
+  {
+   "n": 1,
+   "cuadros": 892,
+   "fps": 29.58,
+   "muestras_enc": 23632,
+   "hz_enc": 783.6
+  },
+  {
+   "n": 2,
+   "cuadros": 900,
+   "fps": 29.85,
+   "muestras_enc": 23978,
+   "hz_enc": 795.4
+  },
+  {
+   "n": 3,
+   "cuadros": 898,
+   "fps": 29.75,
+   "muestras_enc": 23804,
+   "hz_enc": 788.6
+  }
+ ],
+ "fk_mm": [
+  -0.134,
+  0.0,
+  -350.075
+ ],
+ "cuentas_inicio": [
+  -1382.0,
+  -1382.0,
+  -1381.0
+ ]
+}

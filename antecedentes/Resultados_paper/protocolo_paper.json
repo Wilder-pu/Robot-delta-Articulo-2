@@ -1,0 +1,614 @@
+{
+  "semilla": 20261209,
+  "criterios": "cuando los angulos de las medidas sean 90",
+  "base": {
+    "x": "0",
+    "y": "0",
+    "z": "-255.94",
+    "anclaje": "Centro"
+  },
+  "tamanos": {
+    "Cuadrado": 100.0,
+    "Círculo": 100.0,
+    "Hexágono": 100.0
+  },
+  "parametros": {
+    "pd_pi": {
+      "kpp": 7.0,
+      "kdp": 0.01,
+      "kpv": 0.12,
+      "kiv": 0.6,
+      "alfa": 0.4,
+      "beta": 0.06,
+      "slew": 40000.0,
+      "vmax": 2500.0
+    },
+    "mpc": {
+      "horizonte": 25,
+      "jerk_deg_s3": 5000,
+      "wq": 1.0,
+      "wj": 0.002,
+      "wa": 0.001,
+      "w_lateral": 1.0,
+      "wN": 5.0
+    }
+  },
+  "corridas": [
+    {
+      "id": "S1-001",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-002",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-003",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-004",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-005",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-006",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-007",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-008",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-009",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-010",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-011",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-012",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-013",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-014",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-015",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-016",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-017",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-018",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-019",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-020",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-021",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-022",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-023",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-024",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-025",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-026",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-027",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-028",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-029",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-030",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-031",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-032",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-033",
+      "sesion": 1,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-034",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 1
+    },
+    {
+      "id": "S1-035",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 2
+    },
+    {
+      "id": "S1-036",
+      "sesion": 1,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 1
+    },
+    {
+      "id": "S2-001",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-002",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-003",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-004",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-005",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-006",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-007",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-008",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-009",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-010",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-011",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 150.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-012",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-013",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-014",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-015",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-016",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-017",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-018",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-019",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 150.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-020",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-021",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-022",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-023",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-024",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 300.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-025",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-026",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 300.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-027",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-028",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-029",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 300.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-030",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-031",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-032",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Cuadrado",
+      "velocidad": 150.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-033",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Cuadrado",
+      "velocidad": 90.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-034",
+      "sesion": 2,
+      "controlador": "mpc",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 3
+    },
+    {
+      "id": "S2-035",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Hexágono",
+      "velocidad": 90.0,
+      "replica": 4
+    },
+    {
+      "id": "S2-036",
+      "sesion": 2,
+      "controlador": "pd_pi",
+      "figura": "Círculo",
+      "velocidad": 90.0,
+      "replica": 3
+    }
+  ]
+}

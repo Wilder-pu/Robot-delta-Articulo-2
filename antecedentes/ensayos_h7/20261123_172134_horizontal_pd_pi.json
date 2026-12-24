@@ -1,0 +1,179 @@
+{
+  "perfiles": {
+    "actual": [
+      12,
+      0.1,
+      0.25,
+      2
+    ],
+    "H1": [
+      9,
+      0.18,
+      0.2,
+      1.5
+    ],
+    "H2": [
+      7,
+      0.3,
+      0.16,
+      1
+    ],
+    "H3": [
+      10,
+      0.05,
+      0.2,
+      1.2
+    ]
+  },
+  "claves": [
+    "kpp",
+    "kdp",
+    "kpv",
+    "kiv"
+  ],
+  "resultados": [
+    {
+      "pasada": 1,
+      "perfil": "actual",
+      "total": 5.670922399757028,
+      "movimiento": 6.40003204144667,
+      "asentamiento": 1.0705791123546533,
+      "error_mm": 0.11596840282825785
+    },
+    {
+      "pasada": 2,
+      "perfil": "H1",
+      "total": 6.213112350886925,
+      "movimiento": 7.021306569325219,
+      "asentamiento": 0.9550737557503466,
+      "error_mm": 0.11596840282825785
+    },
+    {
+      "pasada": 3,
+      "perfil": "H2",
+      "total": 7.235660490019509,
+      "movimiento": 8.139300708397938,
+      "asentamiento": 1.843087128666471,
+      "error_mm": 0.05490600090683283
+    },
+    {
+      "pasada": 4,
+      "perfil": "H3",
+      "total": 1.8742941311772532,
+      "movimiento": 2.110414936119227,
+      "asentamiento": 0.4444347707071113,
+      "error_mm": 0.07853483499153921
+    },
+    {
+      "pasada": 5,
+      "perfil": "H2",
+      "total": 7.171037634491598,
+      "movimiento": 8.078530755676292,
+      "asentamiento": 1.6304015447974813,
+      "error_mm": 0.07853483499153921
+    },
+    {
+      "pasada": 6,
+      "perfil": "H3",
+      "total": 1.9000735052483446,
+      "movimiento": 2.141959853313785,
+      "asentamiento": 0.4062093601971068,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 7,
+      "perfil": "H1",
+      "total": 6.763752945390848,
+      "movimiento": 7.63344045538514,
+      "asentamiento": 1.2753532720582608,
+      "error_mm": 0.10625244255635725
+    },
+    {
+      "pasada": 8,
+      "perfil": "actual",
+      "total": 6.61500803478105,
+      "movimiento": 7.486508620116277,
+      "asentamiento": 0.6727143280033152,
+      "error_mm": 0.10625244255635725
+    },
+    {
+      "pasada": 9,
+      "perfil": "H3",
+      "total": 1.8743872959917698,
+      "movimiento": 2.113084088537175,
+      "asentamiento": 0.39922137513822303,
+      "error_mm": 0.07853483499153921
+    },
+    {
+      "pasada": 10,
+      "perfil": "H1",
+      "total": 7.272424603999922,
+      "movimiento": 8.235735157058881,
+      "asentamiento": 0.495334387683922,
+      "error_mm": 0.11596840282825785
+    },
+    {
+      "pasada": 11,
+      "perfil": "actual",
+      "total": 5.819019747464184,
+      "movimiento": 6.573148558625368,
+      "asentamiento": 0.964346854532353,
+      "error_mm": 0.1690370867768073
+    },
+    {
+      "pasada": 12,
+      "perfil": "H2",
+      "total": 6.763076538107428,
+      "movimiento": 7.585466488340777,
+      "asentamiento": 2.03909489892881,
+      "error_mm": 0.10625244255634968
+    }
+  ],
+  "banda": [
+    4,
+    35
+  ],
+  "calibracion": [
+    0,
+    3,
+    0,
+    0
+  ],
+  "errores": 0,
+  "resumen": {
+    "actual": {
+      "total": 6.034983394000754,
+      "movimiento": 6.8198964067294385,
+      "asentamiento": 0.9025467649634406,
+      "error_max_mm": 0.1690370867768073
+    },
+    "H1": {
+      "total": 6.749763300092565,
+      "movimiento": 7.630160727256413,
+      "asentamiento": 0.9085871384975098,
+      "error_max_mm": 0.11596840282825785
+    },
+    "H2": {
+      "total": 7.056591554206178,
+      "movimiento": 7.934432650805002,
+      "asentamiento": 1.8375278574642542,
+      "error_max_mm": 0.10625244255634968
+    },
+    "H3": {
+      "total": 1.8829183108057892,
+      "movimiento": 2.1218196259900624,
+      "asentamiento": 0.4166218353474804,
+      "error_max_mm": 0.10625244255634968
+    }
+  },
+  "seleccion": "H3",
+  "ganancias_aplicadas": {
+    "kpp": 10,
+    "kdp": 0.05,
+    "kpv": 0.2,
+    "kiv": 1.2
+  },
+  "distancia_mm": 100,
+  "altura_nominal_mm": -243.624,
+  "duracion_s": 2.2
+}

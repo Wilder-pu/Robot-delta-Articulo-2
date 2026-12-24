@@ -1,0 +1,123 @@
+{
+  "perfil": "H7",
+  "pasadas": [],
+  "eventos": [
+    "Iniciando homing 1/3",
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 1794 pasos, final ACTIVADO",
+    "M2: 1799 pasos, final ACTIVADO",
+    "M3: 1809 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 398 pasos, liberado",
+    "M2: 397 pasos, liberado",
+    "M3: 399 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 394 pasos, final ACTIVADO",
+    "M2: 392 pasos, final ACTIVADO",
+    "M3: 392 pasos, final ACTIVADO"
+  ],
+  "estado": "incompleto",
+  "metodo": {
+    "dt_s": 0.02,
+    "centro_mm": [
+      1.3877787807814457e-14,
+      0.0,
+      -255.943628892919
+    ],
+    "velocidad_pico_mm_s": 275.0,
+    "ciclos": 1,
+    "perimetros_mm": {
+      "hexagono": 346.41016151377545
+    },
+    "vertices_mm": {
+      "hexagono": [
+        [
+          50.0,
+          28.867513459481284
+        ],
+        [
+          3.5352507957496895e-15,
+          57.735026918962575
+        ],
+        [
+          -49.999999999999986,
+          28.867513459481305
+        ],
+        [
+          -50.00000000000001,
+          -28.86751345948127
+        ],
+        [
+          -1.0605752387249068e-14,
+          -57.735026918962575
+        ],
+        [
+          50.00000000000001,
+          -28.86751345948127
+        ]
+      ]
+    },
+    "secuencia": [
+      "hexagono"
+    ],
+    "perfiles_mpc": null,
+    "retardo_referencia_ms": 0.0,
+    "jerk_continuo": false,
+    "curva_s": false,
+    "cruz_de_punta_a_punta": false,
+    "margenes_articulares": {
+      "hexagono": [
+        -990.9872100927048,
+        -246.9007940361201,
+        1813.776444434436
+      ]
+    },
+    "control": "PD PI H7 en STM32, referencias directas",
+    "aceleracion_articular_pico_cuentas_s2": {
+      "hexagono": 15429.53650994903
+    }
+  },
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "ganancias_iniciales": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "homings": [
+    {
+      "numero": 1,
+      "finales_iniciales": [
+        0,
+        0,
+        0
+      ],
+      "valido": false
+    }
+  ],
+  "error": "'H' -> err final_no_activado",
+  "estado_final": "st 0 0 0 23 0 0 0 1 0 0 577 576 578 0 0 1",
+  "errores_imu": 0
+}

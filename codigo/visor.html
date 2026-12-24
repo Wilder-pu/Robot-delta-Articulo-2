@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#E2E7E3">
+<title>Delta · pick &amp; place</title>
+<style>
+/* Mesa de trabajo: el visor es un tablero con reglas en mm que muestra la punta del robot, su alcance y los puntos del pick & place.
+   El PARO es una placa amarilla con seta roja (como los paros de emergencia de máquina). Todo lo demás es esmalte gris verdoso. */
+:root{
+  --esmalte:#E2E7E3; --panel:#EDF0EC; --tablero:#F7F8F5; --tinta:#1B2226; --tenue:#5B6770; --linea:#C3CCC6; --tecla:#FBFCFA; --tecla-b:#B4BFB8;
+  --azul:#2431A8; --azulf:#E1E5FA; --verde:#1B7536; --verdef:#DDEFE2; --rojo:#C8201B; --rojof:#FADEDC; --amarillo:#F2C200; --ambar:#A85C08; --ambarf:#FAEBD0; --teal:#0F8A8A;
+  --fuente:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --esmalte:#101517; --panel:#192024; --tablero:#151B1E; --tinta:#E7EDE9; --tenue:#93A1A9; --linea:#2B363B; --tecla:#212A2F; --tecla-b:#394650;
+  --azul:#93A0FF; --azulf:#202859; --verde:#5FCB80; --verdef:#17301F; --rojo:#FF6A62; --rojof:#3C1B19; --amarillo:#F2C200; --ambar:#FFB35C; --ambarf:#38280F; --teal:#3CC4C4;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--esmalte);color:var(--tinta);font:15px/1.35 var(--fuente);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- franja de estado */
+.franja{display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--linea);background:var(--panel);min-height:46px}
+.franja h1{font-size:16px;font-weight:700;margin:0;letter-spacing:.01em}
+.modo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.modo i{width:12px;height:12px;border-radius:50%;background:var(--tenue);display:block}
+.modo.m-dib i{background:var(--azul);animation:pulso 1.1s ease-in-out infinite}
+.modo.m-ok i{background:var(--verde)}.modo.m-warn i{background:var(--ambar)}.modo.m-bad i{background:var(--rojo)}
+@keyframes pulso{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.modo.m-dib i{animation:none}}
+.chip{font-size:13px;padding:3px 10px;border-radius:6px;background:var(--esmalte);color:var(--tenue);border:1px solid var(--linea);white-space:nowrap}
+.chip.ok{background:var(--verdef);color:var(--verde);border-color:transparent}.chip.bad{background:var(--rojof);color:var(--rojo);border-color:transparent}.chip.warn{background:var(--ambarf);color:var(--ambar);border-color:transparent}
+.franja .esp{flex:1}
+.franja button{border:1px solid var(--linea);background:var(--tecla);border-radius:8px;padding:6px 10px;font-size:13px}
+
+/* ---------- cuerpo */
+.cuerpo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);min-height:0}
+.tablero{position:relative;min-height:0;background:var(--tablero);border-right:1px solid var(--linea);overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.sobre{position:absolute;pointer-events:none}.sobre>*{pointer-events:auto}
+.vistas{left:30px;top:30px;display:flex;gap:0;border:1px solid var(--tecla-b);border-radius:8px;overflow:hidden;background:var(--tecla)}
+.vistas button{border:0;background:transparent;padding:8px 12px;font-size:14px;border-right:1px solid var(--tecla-b)}
+.vistas button:last-child{border-right:0}.vistas button[aria-pressed=true]{background:var(--tinta);color:var(--tablero);font-weight:600}
+.zoom{right:12px;top:30px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:42px;height:42px;border:1px solid var(--tecla-b);background:var(--tecla);border-radius:8px;font-size:20px;line-height:1}
+.zoom button.txt{font-size:12px}
+.lecturas{left:30px;bottom:12px;display:flex;gap:18px;align-items:baseline;background:color-mix(in srgb,var(--tablero) 88%,transparent);padding:6px 10px;border-radius:8px}
+.lectura b{display:block;font-size:12px;font-weight:500;color:var(--tenue)}
+.lectura span{font-size:28px;font-weight:600;letter-spacing:-.01em}
+.lectura small{font-size:13px;color:var(--tenue);margin-left:2px}
+.leyenda{right:12px;bottom:10px;font-size:12px;color:var(--tenue);text-align:right;max-width:calc(100% - 410px);min-width:180px;line-height:1.6}
+.leyenda span{white-space:nowrap;margin-left:10px;display:inline-block}
+.leyenda i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 4px 0 0;border-radius:2px}
+.aviso{left:284px;top:30px;max-width:min(520px,calc(100% - 284px - 70px));padding:9px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--tinta);color:var(--tablero);box-shadow:0 2px 10px rgba(0,0,0,.25);display:none}
+.aviso.bad{background:var(--rojo);color:#fff}.aviso.warn{background:var(--ambar);color:#fff}
+.ocupado{left:0;right:0;top:0;padding:8px 14px 8px 30px;background:var(--ambarf);color:var(--ambar);font-weight:600;display:none;border-bottom:1px solid var(--ambar)}
+.sinconex{inset:0;display:none;background:color-mix(in srgb,var(--esmalte) 80%,transparent);align-items:center;justify-content:center;text-align:center;padding:30px}
+.sinconex div{background:var(--rojo);color:#fff;padding:16px 22px;border-radius:10px;font-weight:600;max-width:420px}
+
+/* ---------- controles */
+.ctrl{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--panel)}
+.pestanas{display:flex;overflow-x:auto;border-bottom:1px solid var(--linea);scrollbar-width:none}
+.pestanas button{flex:1 0 auto;border:0;background:transparent;padding:13px 14px;font-size:15px;border-bottom:3px solid transparent;color:var(--tenue)}
+.pestanas button[aria-selected=true]{color:var(--tinta);font-weight:700;border-bottom-color:var(--tinta)}
+.hoja{overflow-y:auto;padding:14px 16px 24px;-webkit-overflow-scrolling:touch}
+.hoja[hidden]{display:none}
+.hoja h3{font-size:15px;font-weight:700;margin:20px 0 8px}.hoja h3:first-child{margin-top:0}
+#movBloq{margin-top:20px}
+.hoja p{margin:6px 0;color:var(--tenue);font-size:13.5px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fila>*{flex:1 1 auto}
+.fila.sin>*{flex:0 0 auto}
+.btn{min-height:46px;border:1px solid var(--tecla-b);background:var(--tecla);border-radius:8px;padding:8px 14px;font-weight:500}
+.btn:active{transform:translateY(1px);background:var(--esmalte)}
+.btn.pri{background:var(--azul);border-color:var(--azul);color:var(--tablero);font-weight:700}
+.btn.ok{background:var(--verde);border-color:var(--verde);color:var(--tablero);font-weight:700}
+.btn.mal{background:var(--rojof);border-color:transparent;color:var(--rojo);font-weight:600}
+.btn.sel{background:var(--tinta);color:var(--tablero);border-color:var(--tinta);font-weight:600}
+.btn.chico{min-height:38px;padding:5px 10px;font-size:14px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.mando{display:grid;grid-template-columns:auto auto;gap:16px;justify-content:center;align-items:center;margin:4px 0 12px}
+.cruz{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:6px}
+.tecla{border:1px solid var(--tecla-b);background:var(--tecla);border-radius:10px;display:flex;align-items:center;justify-content:center;touch-action:none;box-shadow:0 2px 0 var(--tecla-b)}
+.tecla:active,.tecla.on{transform:translateY(2px);box-shadow:none;background:var(--esmalte)}
+.tecla svg{width:28px;height:28px;fill:var(--tinta)}
+.tecla.centro{border-radius:50%;font-size:13px;font-weight:700;line-height:1.1;text-align:center;box-shadow:none;background:var(--esmalte)}
+.cruz .vacio{visibility:hidden}
+.zcol{display:grid;grid-template-rows:64px 64px;gap:6px}.zcol .tecla{width:78px;flex-direction:column;font-size:12px;gap:2px;grid-row:auto}
+.zcol .tecla svg{width:24px;height:24px}
+.pasos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.pasos .btn{padding:6px 0;min-height:42px;font-size:14px}
+.bloqueado .cruz,.bloqueado .zcol{opacity:.4;pointer-events:none}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:14px}.kv dt{color:var(--tenue)}.kv dd{margin:0;text-align:right}
+.campo{display:flex;align-items:center;gap:8px;margin:6px 0}.campo label{flex:1;color:var(--tenue);font-size:14px}
+.campo input,.campo select{width:110px;min-height:42px;border:1px solid var(--tecla-b);border-radius:8px;background:var(--tecla);padding:4px 10px;text-align:right}
+.campo select{text-align:left;width:150px}
+.campo input[type=range]{width:100%;padding:0;min-height:30px;accent-color:var(--azul)}
+.nota{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:var(--ambarf);color:var(--ambar);font-size:14px}.nota:empty{display:none}.nota.bad{background:var(--rojof);color:var(--rojo)}.nota.ok{background:var(--verdef);color:var(--verde)}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.lista li{display:flex;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--linea)}
+.lista .nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.lista .nom small{display:block;color:var(--tenue);font-weight:400;font-size:12.5px;white-space:normal}
+.lista li.act .nom{color:var(--azul)}.lista li.act .nom::after{content:" (cargada)";font-weight:400;font-size:12.5px;color:var(--tenue)}
+.lista .vacia{color:var(--tenue);justify-content:center;padding:18px}
+.lamparas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.lampara{border:1px solid var(--linea);border-radius:8px;padding:10px 6px;text-align:center;background:var(--tecla);font-size:14px}.lampara b{display:block;font-size:13px;color:var(--tenue);font-weight:500}
+.lampara.on{background:var(--verde);color:var(--tablero);border-color:var(--verde)}.lampara.on b{color:inherit;opacity:.85}
+.registro{font-size:13px;line-height:1.45}.registro div{padding:3px 0;border-bottom:1px solid var(--linea);word-break:break-word}.registro time{color:var(--tenue);margin-right:8px;font-size:12px}
+.conm{display:flex;border:1px solid var(--tecla-b);border-radius:8px;overflow:hidden}.conm button{flex:1;border:0;background:var(--tecla);padding:9px 6px;border-right:1px solid var(--tecla-b)}.conm button:last-child{border-right:0}.conm button[aria-pressed=true]{background:var(--tinta);color:var(--tablero);font-weight:600}
+
+/* ---------- ventosa / pick & place */
+.lamparas.cuatro{grid-template-columns:repeat(4,1fr)}
+.lampara.on.azul{background:var(--azul);border-color:var(--azul)}
+.lampara.warn{background:var(--ambarf);color:var(--ambar);border-color:var(--ambar)}.lampara.warn b{color:inherit;opacity:.85}
+.ppest{padding:10px 12px;border:1px solid var(--linea);border-left:5px solid var(--tenue);border-radius:8px;background:var(--tecla);margin:6px 0}
+.ppest b{display:block;font-size:16px}.ppest span{display:block;color:var(--tenue);font-size:13.5px;margin-top:2px}
+.ppest.corriendo{border-left-color:var(--azul)}.ppest.pausa{border-left-color:var(--ambar)}.ppest.error{border-left-color:var(--rojo)}.ppest.fin{border-left-color:var(--verde)}
+.punto{border:1px solid var(--linea);border-radius:10px;padding:10px 12px 6px;background:var(--tecla);margin:8px 0}
+.punto h4{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.punto h4 span:last-child{font-weight:400;font-size:13.5px;color:var(--tenue);text-align:right}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.cols2 .campo input{width:84px}
+.leyenda i.sq{height:9px;width:9px;border-radius:0}.leyenda i.ci{height:9px;width:9px;border-radius:50%}
+
+/* ---------- control en cascada / encoders */
+.spgrid{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px 8px;align-items:center;margin:6px 0}
+.spgrid>b{text-align:center;font-size:13px;color:var(--tenue);font-weight:600}.spgrid>span{font-size:14px;color:var(--tenue)}
+.spgrid input,.cas input,.cas select{width:100%;min-height:42px;border:1px solid var(--tecla-b);border-radius:8px;background:var(--tecla);padding:4px 8px;text-align:right}
+.cas{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}.cas label{display:block;font-size:13px;color:var(--tenue);margin-bottom:2px}.cas select{text-align:left}
+.graf{width:100%;height:170px;display:block;border:1px solid var(--linea);border-radius:8px;background:var(--tecla);margin:8px 0}
+.res{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.res th{font-weight:600;color:var(--tenue);text-align:right;padding:4px 6px;border-bottom:1px solid var(--linea);font-size:12.5px}
+.res td{padding:6px;text-align:right;border-bottom:1px solid var(--linea)}.res th:first-child,.res td:first-child{text-align:left}
+.res tr.mejor td{font-weight:700;color:var(--verde)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+details.det{border:1px solid var(--linea);border-radius:10px;background:var(--tecla);padding:2px 12px;margin:10px 0}details.det summary{cursor:pointer;padding:10px 0;font-weight:600}
+.barraP{height:8px;background:var(--esmalte);border-radius:4px;overflow:hidden;border:1px solid var(--linea);margin:6px 0}.barraP i{display:block;height:100%;width:0;background:var(--azul)}
+.ppest.listo{border-left-color:var(--verde)}.ppest.moviendo,.ppest.frenando{border-left-color:var(--azul)}
+
+/* ---------- barra inferior */
+.barra{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--linea)}
+.paro{width:92px;height:92px;border-radius:50%;border:0;background:var(--rojo);color:#fff;font-weight:800;font-size:17px;letter-spacing:.02em;box-shadow:0 0 0 7px var(--amarillo),0 0 0 9px #111,0 6px 0 9px #7b1410;margin:6px 10px 12px 8px;touch-action:none}
+.paro:active{transform:translateY(5px);box-shadow:0 0 0 7px var(--amarillo),0 0 0 9px #111,0 1px 0 9px #7b1410}
+.home{min-width:104px;height:64px;font-weight:700}
+.principal{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.principal .btn{min-height:64px;font-size:19px;font-weight:700}
+.avance{grid-column:1/3;height:8px;background:var(--esmalte);border-radius:4px;overflow:hidden;border:1px solid var(--linea)}.avance i{display:block;height:100%;width:0;background:var(--azul);transition:width .25s}
+.avancetxt{grid-column:1/3;display:flex;justify-content:space-between;font-size:13px;color:var(--tenue);margin-top:-4px}
+.velo{display:flex;align-items:center;gap:6px}.velo button{width:46px;height:46px;border:1px solid var(--tecla-b);background:var(--tecla);border-radius:8px;font-size:22px}.velo span{min-width:52px;text-align:center;font-weight:600}
+
+dialog{border:0;border-radius:12px;padding:0;max-width:min(440px,92vw);background:var(--panel);color:var(--tinta);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog form{padding:20px 22px}dialog h2{margin:0 0 8px;font-size:18px}dialog p{margin:0 0 16px;color:var(--tenue)}
+dialog .fila{justify-content:flex-end}
+
+/* ---------- pantallas estrechas (móvil vertical) */
+@media (max-width:860px){
+  body{height:auto;min-height:100dvh;overflow:auto;display:block}
+  .cuerpo{display:block}
+  .tablero{height:56vh;min-height:300px;border-right:0;border-bottom:1px solid var(--linea)}
+  .ctrl{display:block}.hoja{overflow:visible}
+  .franja{flex-wrap:wrap;gap:6px 10px;padding:6px 12px}.franja .esp{flex-basis:0}
+  .aviso{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);top:76px}
+  .barra{position:sticky;bottom:0;z-index:5;grid-template-columns:auto 1fr}.barra .home{display:none}
+  .leyenda{display:none}.lectura span{font-size:22px}
+  .paro{width:76px;height:76px;font-size:15px}
+}
+@media (max-width:600px){#chPuerto,#bPantalla{display:none}}
+</style>
+</head>
+<body>
+<header class="franja">
+  <h1>Delta</h1>
+  <div class="modo" id="modo"><i></i><span id="modoTxt">…</span></div>
+  <span class="chip" id="chHoming">sin homing</span>
+  <span class="chip" id="chEna" hidden></span>
+  <span class="chip" id="chVent" hidden></span>
+  <span class="esp"></span>
+  <span class="chip" id="chPuerto"></span>
+  <button id="bPantalla" title="Pantalla completa">Pantalla completa</button>
+</header>
+
+<main class="cuerpo">
+  <section class="tablero" id="tablero" aria-label="Vista del robot">
+    <canvas id="cv"></canvas>
+    <div class="sobre ocupado" id="ocupado"></div>
+    <div class="sobre vistas" id="vistas" role="group" aria-label="Vista">
+      <button data-v="planta" aria-pressed="true">Planta</button><button data-v="d3" aria-pressed="false">3D</button><button data-v="frente" aria-pressed="false">Frente</button><button data-v="lado" aria-pressed="false">Lado</button>
+    </div>
+    <div class="sobre zoom">
+      <button id="zMas" aria-label="Acercar">+</button><button id="zMenos" aria-label="Alejar">−</button><button id="zAjusta" class="txt" aria-label="Ajustar la vista">Ajustar</button>
+    </div>
+    <div class="sobre aviso" id="aviso" role="status"></div>
+    <div class="sobre lecturas num" aria-label="Posición de la punta">
+      <div class="lectura"><b>X</b><span id="lx">–</span><small>mm</small></div>
+      <div class="lectura"><b>Y</b><span id="ly">–</span><small>mm</small></div>
+      <div class="lectura"><b>Z de la punta</b><span id="lh">–</span><small>mm</small></div>
+    </div>
+    <div class="sobre leyenda"><span><i style="background:var(--teal)"></i>alcance</span><span id="lgPP" hidden><i class="ci" style="background:var(--tinta)"></i>recogida <i class="sq" style="background:var(--verde);margin-left:8px"></i>depósito</span></div>
+    <div class="sobre sinconex" id="sinconex"><div>Sin conexión con el programa del robot.<br><small style="font-weight:400">Revisa que el servidor siga en marcha en la Raspberry Pi; esta página se reconecta sola.</small></div></div>
+  </section>
+
+  <section class="ctrl" aria-label="Controles">
+    <nav class="pestanas" role="tablist" id="pestanas">
+      <button role="tab" data-tab="mover" aria-selected="true">Mover</button>
+      <button role="tab" data-tab="control" aria-selected="false">Control</button>
+      <button role="tab" data-tab="ventosa" aria-selected="false">Ventosa</button>
+      <button role="tab" data-tab="encoders" aria-selected="false">Encoders</button>
+      <button role="tab" data-tab="pruebas" aria-selected="false">Pruebas</button>
+      <button role="tab" data-tab="registro" aria-selected="false">Registro</button>
+    </nav>
+
+    <div class="hoja" id="t-mover">
+      <button class="btn ok" style="width:100%;min-height:54px" id="bHoming">Hacer homing</button>
+      <div class="nota" id="hmNota"></div>
+
+      <div id="movBloq">
+        <h3>Mover la punta</h3>
+        <div class="mando">
+          <div class="cruz">
+            <span class="vacio"></span><button class="tecla" data-r="y+" aria-label="Hacia delante (+Y)"><svg viewBox="0 0 24 24"><path d="M12 4 20 14h-5.5v6h-5v-6H4z"/></svg></button><span class="vacio"></span>
+            <button class="tecla" data-r="x-" aria-label="Izquierda (−X)"><svg viewBox="0 0 24 24" style="transform:rotate(-90deg)"><path d="M12 4 20 14h-5.5v6h-5v-6H4z"/></svg></button>
+            <button class="tecla centro" id="bPaso" aria-label="Cambiar el paso"><span id="pasoTxt">5 mm</span></button>
+            <button class="tecla" data-r="x+" aria-label="Derecha (+X)"><svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><path d="M12 4 20 14h-5.5v6h-5v-6H4z"/></svg></button>
+            <span class="vacio"></span><button class="tecla" data-r="y-" aria-label="Hacia atrás (−Y)"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M12 4 20 14h-5.5v6h-5v-6H4z"/></svg></button><span class="vacio"></span>
+          </div>
+          <div class="zcol">
+            <button class="tecla" data-r="z+" aria-label="Subir"><svg viewBox="0 0 24 24"><path d="M12 4 20 14h-5.5v6h-5v-6H4z"/></svg>subir</button>
+            <button class="tecla" data-r="z-" aria-label="Bajar"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M12 4 20 14h-5.5v6h-5v-6H4z"/></svg>bajar</button>
+          </div>
+        </div>
+        <div class="pasos" id="pasos" role="group" aria-label="Tamaño del paso"></div>
+        <p>Mantén pulsada una flecha para repetir. El centro cambia el paso. «Bajar» acerca la punta a la pieza.</p>
+      </div>
+
+      <h3>Herramienta: la ventosa</h3>
+      <p>Distancia del TCP a la punta: la cara de la ventosa que toca la pieza. Si la cambias, hay que volver a enseñar los puntos del pick &amp; place.</p>
+      <div class="campo"><label for="inLapiz">Del TCP a la punta</label><input id="inLapiz" type="number" inputmode="decimal" min="0" max="400" step="0.5"><span>mm</span><button class="btn chico" id="bLapiz">Aplicar</button></div>
+      <dl class="kv num" style="margin-top:10px">
+        <dt>TCP z</dt><dd id="kTcp">–</dd><dt>Ángulos de motor</dt><dd id="kTheta">–</dd>
+      </dl>
+    </div>
+
+    <div class="hoja" id="t-control" hidden>
+      <div class="nota" id="cNota"></div>
+      <h3>Control del movimiento</h3>
+      <div class="conm" id="conCtrl"><button data-ctrl="cascada">Cascada</button><button data-ctrl="mpc">MPC articular</button><button data-ctrl="limitador">Limitador</button></div>
+      <p id="cCtrlTxt"></p>
+
+      <h3>Setpoint del MPC</h3>
+      <p>La punta sigue <b>r(t) = posición + velocidad·t + ½·aceleración·t²</b> (t = 0 al aplicar). Con velocidad y aceleración en 0 es «ir a este punto y quedarse». Las coordenadas son las de la <b>punta</b> (las mismas que ves arriba).</p>
+      <div class="spgrid" id="spGrid">
+        <span></span><b>X</b><b>Y</b><b>Z</b>
+        <span>Posición (mm)</span><input id="sp_p0" type="number" inputmode="decimal" step="any"><input id="sp_p1" type="number" inputmode="decimal" step="any"><input id="sp_p2" type="number" inputmode="decimal" step="any">
+        <span>Velocidad (mm/s)</span><input id="sp_v0" type="number" inputmode="decimal" step="any" value="0"><input id="sp_v1" type="number" inputmode="decimal" step="any" value="0"><input id="sp_v2" type="number" inputmode="decimal" step="any" value="0">
+        <span>Aceleración (mm/s²)</span><input id="sp_a0" type="number" inputmode="decimal" step="any" value="0"><input id="sp_a1" type="number" inputmode="decimal" step="any" value="0"><input id="sp_a2" type="number" inputmode="decimal" step="any" value="0">
+      </div>
+      <div class="campo"><label for="sp_dur">Duración (0 = hasta que pulses Parar)</label><input id="sp_dur" type="number" inputmode="decimal" min="0" max="600" step="0.5" value="0"><span>s</span></div>
+      <div class="fila"><button class="btn" id="bSpPos">Tomar la posición actual</button><button class="btn pri" id="bSpOk" style="flex:2">Aplicar setpoint</button><button class="btn mal" id="bSpStop">Parar</button></div>
+      <div class="ppest" id="spEstado"><b>–</b><span></span></div>
+
+      <h3>Trayectorias de prueba</h3>
+      <p>El robot va al punto de partida y recorre el dibujo registrando el error del efector (encoders + IMU). Repite la misma trayectoria cambiando el control de arriba para compararlos.</p>
+      <div class="campo"><label for="tr_nombre">Trayectoria</label><select id="tr_nombre" style="width:min(100%,290px)">
+        <option value="circulo_lento">Círculo lento (R 50 mm, 80 mm/s)</option><option value="circulo_rapido">Círculo rápido (R 50 mm, 250 mm/s)</option><option value="estrella">Estrella (200 mm/s)</option>
+        <option value="corazon">Corazón (120 mm/s)</option><option value="infinito">Infinito (150 mm/s)</option><option value="circulo">Círculo (elige la velocidad)</option><option value="cuadrado">Cuadrado</option><option value="linea">Línea de 100 mm</option></select></div>
+      <div class="cols2">
+        <div class="campo"><label for="tr_vel">Velocidad (mm/s)</label><input id="tr_vel" type="number" inputmode="decimal" min="5" max="500" step="5" placeholder="auto"></div>
+        <div class="campo"><label for="tr_reps">Repeticiones</label><input id="tr_reps" type="number" inputmode="numeric" min="1" max="50" step="1" placeholder="5"></div>
+        <div class="campo"><label for="tr_escala">Escala</label><input id="tr_escala" type="number" inputmode="decimal" min="0.2" max="2" step="0.1" value="1"></div>
+        <div class="campo"><label for="tr_z">Altura Z de la punta (mm)</label><input id="tr_z" type="number" inputmode="decimal" step="1" placeholder="la actual"></div>
+        <div class="campo"><label for="tr_x">Centro X (mm)</label><input id="tr_x" type="number" inputmode="decimal" step="1" value="0"></div>
+        <div class="campo"><label for="tr_y">Centro Y (mm)</label><input id="tr_y" type="number" inputmode="decimal" step="1" value="0"></div>
+      </div>
+      <div class="fila"><button class="btn ok" id="bTrIni" style="flex:2;min-height:54px;font-size:17px">Iniciar trayectoria</button><button class="btn mal" id="bTrCan" style="min-height:54px">Cancelar</button></div>
+      <div class="ppest" id="trEstado"><b>–</b><span></span></div>
+      <div class="barraP"><i id="trBar"></i></div>
+      <canvas class="graf" id="cvLive" aria-label="Error del efector durante la trayectoria"></canvas>
+
+      <h3>Resultados de las pasadas</h3>
+      <p>Error del efector contra la referencia (distancia en mm). Cada pasada guarda su CSV en <b>datos/ensayos</b> para graficarlo después.</p>
+      <canvas class="graf" id="cvEns" aria-label="Error contra el tiempo de las últimas pasadas"></canvas>
+      <div id="ensLista"></div>
+      <div class="fila sin"><button class="btn chico" id="bEnsBorrar">Vaciar la lista</button></div>
+
+      <details class="det"><summary>Ajustes del MPC del efector</summary>
+        <p>Pesos del costo (qué tanto importa cada cosa) y límites de la consigna. Cambia uno a la vez y mira el resultado en una trayectoria.</p>
+        <div class="cas" id="casForm">
+          <div><label>Peso de la posición</label><input data-cas="wp" type="number" step="any" min="0"></div><div><label>Peso de la velocidad</label><input data-cas="wv" type="number" step="any" min="0"></div>
+          <div><label>Peso de la aceleración</label><input data-cas="wa" type="number" step="any" min="0"></div><div><label>Peso del jerk</label><input data-cas="wj" type="number" step="any" min="0"></div>
+          <div><label>Peso de la consigna (suavidad)</label><input data-cas="wc" type="number" step="any" min="0"></div><div><label>Peso final</label><input data-cas="wN" type="number" step="any" min="0"></div>
+          <div><label>Velocidad máx. (mm/s)</label><input data-cas="vmax" type="number" step="10" min="10" max="800"></div><div><label>Aceleración máx. (mm/s²)</label><input data-cas="amax" type="number" step="100" min="100" max="20000"></div>
+          <div><label>Jerk máx. (mm/s³)</label><input data-cas="jmax" type="number" step="1000" min="1000" max="1000000"></div><div><label>Horizonte N (pasos de 20 ms)</label><input data-cas="N" type="number" step="1" min="5" max="60"></div>
+          <div><label>Frecuencia de la estructura (Hz)</label><input data-cas="fn_hz" type="number" step="0.5" min="0.5" max="40"></div><div><label>Amortiguamiento ζ</label><input data-cas="zeta" type="number" step="0.01" min="0.01" max="1"></div>
+          <div><label>Retardo del lazo (periodos)</label><input data-cas="retardo" type="number" step="1" min="0" max="8"></div><div><label>Cola de la STM32 (segmentos)</label><input data-cas="cola" type="number" step="1" min="1" max="6"></div>
+          <div><label>Ruido de la IMU (m/s²)</label><input data-cas="sigma_a" type="number" step="0.01" min="0.005" max="5"></div><div><label>Usar la IMU</label><select data-cas="usar_imu"><option value="true">Sí</option><option value="false">No (solo encoders)</option></select></div>
+        </div>
+        <p>N, frecuencia, ζ, retardo y ruido de la IMU solo se cambian con el robot quieto. El <b>retardo</b> debe ser igual a la <b>cola</b>: es el tiempo que tardan los motores en ejecutar lo que se les manda.</p>
+      </details>
+      <dl class="kv num" id="casKv" style="margin-top:6px"></dl>
+    </div>
+
+    <div class="hoja" id="t-ventosa" hidden>
+      <div class="nota" id="vNota"></div>
+      <h3>Estado</h3>
+      <div class="lamparas cuatro" id="vLamp"><div class="lampara"><b>Motores</b>–</div><div class="lampara"><b>Bomba</b>–</div><div class="lampara"><b>Válvula</b>–</div><div class="lampara"><b>Pieza</b>–</div></div>
+
+      <h3>Pick &amp; place</h3>
+      <div class="ppest" id="ppEstado"><b id="ppTit">–</b><span id="ppDet"></span></div>
+      <div class="fila" style="margin-top:8px"><button class="btn ok" id="bPpIni" style="flex:2;min-height:56px;font-size:17px">Iniciar</button><button class="btn mal" id="bPpCan" style="min-height:56px">Cancelar</button></div>
+      <p>Antes de mover nada, el programa entero se comprueba contra los límites del robot. El PARO detiene el robot en el acto: los motores siguen sujetando y la pieza <b>sigue pegada</b> a la ventosa. «Continuar» sigue donde quedó; «Cancelar» no suelta la pieza (usa SOLTAR).</p>
+
+      <h3>Enseñar los puntos</h3>
+      <p>Con las flechas de la pestaña Mover baja la <b>punta de la ventosa</b> hasta tocar la pieza y pulsa «Guardar aquí». Luego lleva la punta al sitio donde la vas a dejar y repite. Una rejilla repite el punto en columnas y filas (un ciclo por casilla).</p>
+      <div class="punto">
+        <h4><span>Recogida</span><span class="num" id="pRecogeTxt">sin enseñar</span></h4>
+        <div class="fila"><button class="btn chico pri" data-acc="pp_guardar" data-arg="recoge" id="bGRecoge">Guardar aquí</button><button class="btn chico" data-acc="pp_ir" data-arg="recoge" id="bIRecoge">Ir sobre el punto</button><button class="btn chico mal" data-borrar="recoge" id="bBRecoge">Borrar</button></div>
+        <div class="cols2">
+          <div class="campo"><label for="pp_recoge_cols">Columnas</label><input id="pp_recoge_cols" data-pp="recoge.cols" type="number" inputmode="numeric" min="1" max="30" step="1"></div>
+          <div class="campo"><label for="pp_recoge_filas">Filas</label><input id="pp_recoge_filas" data-pp="recoge.filas" type="number" inputmode="numeric" min="1" max="30" step="1"></div>
+          <div class="campo"><label for="pp_recoge_px">Paso en X (mm)</label><input id="pp_recoge_px" data-pp="recoge.px" type="number" inputmode="decimal" min="-200" max="200" step="1"></div>
+          <div class="campo"><label for="pp_recoge_py">Paso en Y (mm)</label><input id="pp_recoge_py" data-pp="recoge.py" type="number" inputmode="decimal" min="-200" max="200" step="1"></div>
+        </div>
+      </div>
+      <div class="punto">
+        <h4><span>Depósito</span><span class="num" id="pDejaTxt">sin enseñar</span></h4>
+        <div class="fila"><button class="btn chico pri" data-acc="pp_guardar" data-arg="deja" id="bGDeja">Guardar aquí</button><button class="btn chico" data-acc="pp_ir" data-arg="deja" id="bIDeja">Ir sobre el punto</button><button class="btn chico mal" data-borrar="deja" id="bBDeja">Borrar</button></div>
+        <div class="cols2">
+          <div class="campo"><label for="pp_deja_cols">Columnas</label><input id="pp_deja_cols" data-pp="deja.cols" type="number" inputmode="numeric" min="1" max="30" step="1"></div>
+          <div class="campo"><label for="pp_deja_filas">Filas</label><input id="pp_deja_filas" data-pp="deja.filas" type="number" inputmode="numeric" min="1" max="30" step="1"></div>
+          <div class="campo"><label for="pp_deja_px">Paso en X (mm)</label><input id="pp_deja_px" data-pp="deja.px" type="number" inputmode="decimal" min="-200" max="200" step="1"></div>
+          <div class="campo"><label for="pp_deja_py">Paso en Y (mm)</label><input id="pp_deja_py" data-pp="deja.py" type="number" inputmode="decimal" min="-200" max="200" step="1"></div>
+        </div>
+      </div>
+
+      <h3>Programa</h3>
+      <div class="campo"><label for="pp_todas">Ciclos</label><select id="pp_todas" data-pp="todas" style="width:200px"><option value="true">Uno por casilla de la rejilla</option><option value="false">Un número fijo</option></select></div>
+      <div class="campo"><label for="pp_ciclos">Número de ciclos</label><input id="pp_ciclos" data-pp="ciclos" type="number" inputmode="numeric" min="1" max="999" step="1"><span>veces</span></div>
+      <p>«Uno por casilla»: si agregas una fila o una columna, el programa crece solo. Cada vez que pulsas Iniciar empieza por la primera casilla.</p>
+      <div class="campo"><label for="pp_viaje">Altura de viaje sobre el punto más alto</label><input id="pp_viaje" data-pp="viaje" type="number" inputmode="decimal" min="5" max="150" step="5"><span>mm</span></div>
+      <div class="campo"><label for="pp_t_vacio">Bomba encendida antes de subir</label><input id="pp_t_vacio" data-pp="t_vacio" type="number" inputmode="decimal" min="0" max="10" step="0.1"><span>s</span></div>
+      <div class="campo"><label for="pp_t_soltar">Válvula abierta al soltar</label><input id="pp_t_soltar" data-pp="t_soltar" type="number" inputmode="decimal" min="0.05" max="5" step="0.05"><span>s</span></div>
+      <div class="campo"><label for="pp_asentar">Espera quieto antes de actuar</label><input id="pp_asentar" data-pp="asentar" type="number" inputmode="decimal" min="0" max="2" step="0.05"><span>s</span></div>
+      <div class="campo"><label for="pp_vel">Velocidad en horizontal</label><input id="pp_vel" data-pp="vel" data-esc="1000" type="number" inputmode="decimal" min="5" max="300" step="5"><span>mm/s</span></div>
+      <div class="campo"><label for="pp_vel_z">Velocidad al subir y bajar</label><input id="pp_vel_z" data-pp="vel_z" data-esc="1000" type="number" inputmode="decimal" min="3" max="150" step="1"><span>mm/s</span></div>
+      <div class="campo"><label for="pp_topologia">Montaje de la válvula</label><select id="pp_topologia" data-pp="topologia" style="width:200px"><option value="venteo">Venteo de la ventosa</option><option value="serie">Entre la bomba y la ventosa</option></select></div>
+      <p><b>Venteo</b>: la válvula (normalmente cerrada) deja entrar aire a la ventosa al abrirse. TOMAR = bomba encendida con la válvula cerrada; SOLTAR = bomba apagada y válvula abierta el tiempo indicado, y se cierra sola. <b>Entre la bomba y la ventosa</b>: TOMAR = bomba encendida y válvula abierta; SOLTAR = bomba apagada y válvula abierta un instante.</p>
+
+      <h3>Ventosa a mano</h3>
+      <div class="fila sin" style="flex-wrap:nowrap;align-items:center"><span style="min-width:64px;color:var(--tenue)">Bomba</span><div class="conm" id="cmBomba" style="flex:1"><button data-acc="bomba" data-arg="0">Apagada</button><button data-acc="bomba" data-arg="1">Encendida</button></div></div>
+      <div class="fila sin" style="flex-wrap:nowrap;align-items:center;margin-top:8px"><span style="min-width:64px;color:var(--tenue)">Válvula</span><div class="conm" id="cmValv" style="flex:1"><button data-acc="valvula" data-arg="0">Cerrada</button><button data-acc="valvula" data-arg="1">Abierta</button><button data-acc="valvula" data-arg="1:500">Pulso 0,5 s</button></div></div>
+      <div class="fila" style="margin-top:10px"><button class="btn pri" data-acc="tomar" id="bTomar" style="min-height:54px;font-size:17px">TOMAR</button><button class="btn" data-acc="soltar" id="bSoltar" style="min-height:54px;font-size:17px">SOLTAR</button></div>
+      <div class="fila" style="margin-top:8px"><button class="btn" data-acc="ventosa_off" id="bSeguro">Todo apagado (estado seguro)</button></div>
+      <p>TOMAR y SOLTAR hacen lo mismo que el pick &amp; place, según el montaje elegido. El PARO nunca suelta la pieza.</p>
+
+      <h3>Motores (pin ENA de los drivers)</h3>
+      <p>«Soltar» deshabilita los tres drivers: los motores quedan libres (se pueden girar a mano) pero <b>los brazos pueden caer</b> y se pierde la referencia; hay que repetir el homing al sujetar.</p>
+      <div class="fila"><button class="btn mal" id="bEnaOff">Soltar motores</button><button class="btn ok" id="bEnaOn">Sujetar motores</button></div>
+    </div>
+
+    <div class="hoja" id="t-encoders" hidden>
+      <div class="nota" id="eNota"></div>
+      <h3>Encoders de los motores</h3>
+      <table class="res num" id="eTabla"><thead><tr><th>Motor</th><th>Cuentas</th><th>Error</th><th>Vel. (c/s)</th><th>Índice Z</th></tr></thead><tbody></tbody></table>
+      <dl class="kv num" id="eKv"></dl>
+      <div class="fila" style="margin-top:8px"><button class="btn" id="bCalEnc">Calibrar encoders</button></div>
+      <p>Con el robot en HOME, cada motor baja unos pasos y vuelve: se mide hacia dónde cuenta cada encoder (el <b>signo</b>) y las cuentas por paso. Si un encoder cuenta al revés, se corrige solo y hay que repetir el homing.</p>
+
+      <h3>Posición de homing (índice Z)</h3>
+      <div class="ppest" id="zEstado"><b>–</b><span></span></div>
+      <dl class="kv num" id="zKv"></dl>
+      <div class="fila" style="margin-top:8px"><button class="btn" id="bZGuardar">Guardar este homing</button><button class="btn mal" id="bZBorrar">Borrar la referencia</button></div>
+      <p>El final de carrera repite a ±1–3 pasos; el índice Z del encoder, a ±1 cuenta. El homing sigue siendo contra los finales de carrera, pero la <b>primera vez</b> se guarda donde aparece el índice Z de cada encoder y en los siguientes homings se compara y se corrige el cero con él. Si el Z aparece muy lejos de lo guardado no se corrige y se avisa.</p>
+
+      <h3>Lazos de los motores (STM32, 1 kHz)</h3>
+      <p>Por motor: PD de posición (referencia de velocidad) y PI de velocidad con el encoder. La cascada les manda posición y velocidad cada 20 ms.</p>
+      <div class="cas" id="lazoForm">
+        <div><label>Kp de posición (PD)</label><input data-lazo="kpp" type="number" step="any" min="0" max="200"></div><div><label>Kd de posición (PD)</label><input data-lazo="kdp" type="number" step="any" min="0" max="5"></div>
+        <div><label>Kp de velocidad (PI)</label><input data-lazo="kpv" type="number" step="any" min="0" max="5"></div><div><label>Ki de velocidad (PI)</label><input data-lazo="kiv" type="number" step="any" min="0" max="100"></div>
+        <div><label>Observador α</label><input data-lazo="alfa" type="number" step="any" min="0.01" max="1"></div><div><label>Observador β</label><input data-lazo="beta" type="number" step="any" min="0" max="0.5"></div>
+        <div><label>Límite de aceleración (cuentas/s²)</label><input data-lazo="slew" type="number" step="1000" min="1000" max="200000"></div><div><label>Velocidad máx. (cuentas/s)</label><input data-lazo="vmax" type="number" step="100" min="500" max="15000"></div>
+      </div>
+      <div class="fila"><button class="btn pri" id="bLazoOk">Aplicar ganancias</button></div>
+
+      <h3>IMU BNO055 (en el efector)</h3>
+      <div class="lamparas" id="iLamp"><div class="lampara"><b>Estado</b>–</div><div class="lampara"><b>Aceleración (m/s²)</b>–</div><div class="lampara"><b>Calibración (0–3)</b>–</div></div>
+      <div class="nota bad" id="iErr"></div>
+      <div class="fila"><button class="btn" id="bImuRe">Reconectar la IMU</button></div>
+      <p>Calibración del BNO055 (0–3): sistema · giroscopio · acelerómetro · magnetómetro. Se usa en modo IMU (acelerómetro + giroscopio): el magnetómetro no se usa y su valor no importa. El giroscopio se calibra solo con el robot quieto unos segundos. Sin la IMU la cascada sigue funcionando solo con los encoders.</p>
+    </div>
+
+    <div class="hoja" id="t-pruebas" hidden>
+      <h3>Conexión con la STM32</h3>
+      <dl class="kv" id="kCon"></dl>
+      <div class="campo"><label for="selPuerto">Puerto</label><select id="selPuerto" style="width:200px"></select></div>
+      <div class="fila"><button class="btn" id="bConectar">Conectar</button><button class="btn" data-a="diagnostico">Diagnóstico (V ? F I)</button></div>
+      <div class="nota bad" id="errEnlace"></div>
+
+      <h3>Finales de carrera</h3>
+      <div class="lamparas" id="lamparas"><div class="lampara"><b>Brazo 1</b>–</div><div class="lampara"><b>Brazo 2</b>–</div><div class="lampara"><b>Brazo 3</b>–</div></div>
+      <p id="fcNota">Se leen solos varias veces por segundo mientras esta pestaña está abierta (no hace falta el homing): presiona cada final con la mano y su casilla debe encenderse. Con el brazo arriba, en HOME, las tres deben estar encendidas.</p>
+
+      <h3>Probar un motor</h3>
+      <p>Con el robot en HOME, el brazo elegido baja 8° y vuelve. Si sube o no se mueve, revisa el DIR y el cableado de ese driver.</p>
+      <div class="fila"><button class="btn" data-m="1">Motor 1</button><button class="btn" data-m="2">Motor 2</button><button class="btn" data-m="3">Motor 3</button></div>
+
+      <h3>Control del movimiento</h3>
+      <p>El control se elige en la pestaña Control. Aquí están los datos de la comunicación con la STM32.</p>
+
+      <h3>Rendimiento</h3>
+      <dl class="kv num" id="kPerf"></dl>
+    </div>
+
+    <div class="hoja" id="t-registro" hidden>
+      <h3>Registro</h3>
+      <div class="registro" id="registro"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="barra">
+  <button class="paro" id="bParo" aria-label="Paro">PARO</button>
+  <button class="btn home" id="bHome">HOME</button>
+  <div class="principal">
+    <button class="btn pri" id="bMain" disabled>…</button>
+    <div class="velo" title="Velocidad relativa del recorrido"><button id="bVelMenos" aria-label="Más lento">−</button><span class="num" id="velTxt">×1.0</span><button id="bVelMas" aria-label="Más rápido">+</button></div>
+    <div class="avance" id="avance"><i></i></div>
+    <div class="avancetxt num"><span id="avTxt">sin recorrido</span><span id="avT"></span></div>
+  </div>
+</footer>
+
+<dialog id="dlg"><form method="dialog"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="fila"><button class="btn" value="no">Cancelar</button><button class="btn pri" value="si" id="dlgOk">Continuar</button></div></form></dialog>
+
+<script>
+"use strict";
+const T = new URLSearchParams(location.search).get('t') || '';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const url = (p, q) => p + (p.includes('?') ? '&' : '?') + (q ? q + '&' : '') + 't=' + encodeURIComponent(T);
+const PASOS = [0.5, 1, 2, 5, 10, 20];
+const MENOS = '−';
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sg = (v, d = 1) => { const n = Number(v); if (!isFinite(n)) return '–'; const t = n.toFixed(d); const z = Number(t) === 0; return (z ? '' : (n > 0 ? '+' : MENOS)) + (z ? (0).toFixed(d) : Math.abs(n).toFixed(d)); };
+const st = (el, txt) => { if (el && el.textContent !== txt) el.textContent = txt; };
+const pref = { get(k, d) { try { return localStorage.getItem('delta.' + k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('delta.' + k, v); } catch (e) {} } };
+
+/* ================================================================ comunicación */
+let S = null, G = { gv: -1, borde: [], z_ref: -400 }, DAT = { dv: -1, puertos: [], puerto: '' };
+let ultimoOK = 0, offline = false, dirty = true, busyGeom = false, busyDat = false;
+async function getJSON(p, q) { const r = await fetch(url(p, q), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function accion(a, arg = '') {
+  try { const r = await fetch(url('/accion', 'a=' + encodeURIComponent(a) + '&arg=' + encodeURIComponent(arg)), { method: 'POST' }); return r.ok; } catch (e) { return false; }
+}
+async function sondea() {
+  try {
+    const q = [tabSel === 'pruebas' ? 'pruebas=1' : '', tabSel === 'encoders' || tabSel === 'control' ? 'enc=1' : ''].filter(Boolean).join('&');   // «pruebas=1»: finales de carrera en vivo; «enc=1»: cuentas, errores y velocidades de los lazos en vivo
+    S = await getJSON('/estado', q); ultimoOK = Date.now(); offline = false;
+    alEstado();
+    if (S.gv !== G.gv && !busyGeom) { busyGeom = true; getJSON('/geom').then(g => { G = g; dirty = true; }).catch(() => {}).finally(() => busyGeom = false); }
+    if (S.dv !== DAT.dv && !busyDat) cargaDatos();
+  } catch (e) { offline = true; }
+  $('#sinconex').style.display = (offline || Date.now() - ultimoOK > 4000) ? 'flex' : 'none';
+  setTimeout(sondea, document.hidden ? 1000 : 220);
+}
+function cargaDatos() { busyDat = true; return getJSON('/datos').then(d => { DAT = d; alDatos(); }).catch(() => {}).finally(() => busyDat = false); }
+
+/* ================================================================ interfaz */
+const MODOS = { 'MANUAL': '', 'LISTO': 'm-ok', 'TRAYECTORIA': 'm-dib', 'SETPOINT': 'm-dib', 'PICK & PLACE': 'm-dib', 'OCUPADO': 'm-warn', 'ARRANCANDO': 'm-warn', 'SIN HOMING': 'm-bad', 'SIN CONEXIÓN': 'm-bad' };
+let tabSel = pref.get('tab', 'mover'), vista = pref.get('vista', 'planta');
+let ENS = [], ensV = -1, spTocado = false;
+
+function ppPuede(s) {      // ¿se puede iniciar el pick & place ahora?
+  const p = s.pp, v = s.vent; return !!(s.conectado && s.homed && v && v.cap && p && p.completo && p.lapiz_ok && s.modo !== 'OCUPADO' && s.modo !== 'PICK & PLACE');
+}
+function alEstado() {
+  const s = S; dirty = true;
+  const m = $('#modo'); m.className = 'modo ' + (MODOS[s.modo] || ''); st($('#modoTxt'), s.modo === 'OCUPADO' ? 'Ocupado' : s.modo.charAt(0) + s.modo.slice(1).toLowerCase());
+  if (s.pp && s.pp.estado === 'pausa' && s.homed && !s.ocupado) { m.className = 'modo m-warn'; st($('#modoTxt'), 'Pick & place en pausa'); }
+  const h = $('#chHoming'); st(h, s.homed ? 'con homing' : 'sin homing'); h.className = 'chip ' + (s.homed ? 'ok' : 'bad');
+  st($('#chPuerto'), s.conectado ? s.puerto + (s.banner ? '  ' + s.banner : '') : 'sin conexión con la STM32'); $('#chPuerto').className = 'chip ' + (s.conectado ? '' : 'bad');
+  st($('#lx'), sg(s.real[0])); st($('#ly'), sg(s.real[1])); st($('#lh'), sg(s.punta[2]));
+  // aviso sobre el tablero
+  const av = $('#aviso'); const tx = s.nota || (s.homed ? '' : (s.error || '')); let cl = '';
+  if (s.nota && /PARO|límite|NO SE|rechaz|falló|ABORT|Error|OJO|No puedo|DETENIDO|LIBRES|SUJETA/i.test(s.nota)) cl = 'warn';
+  if (tx) { av.style.display = 'block'; st(av, tx); av.className = 'sobre aviso ' + cl; } else av.style.display = 'none';
+  const oc = $('#ocupado'); oc.style.display = s.ocupado ? 'block' : 'none'; st(oc, s.ocupado);
+  // mover
+  const enPP = s.modo === 'PICK & PLACE';
+  $('#movBloq').classList.toggle('bloqueado', !s.homed || enPP);
+  st($('#pasoTxt'), s.paso_mm + ' mm'); $$('#pasos .btn').forEach(b => b.classList.toggle('sel', +b.dataset.i === s.paso_i));
+  const sf = (el, v) => { if (document.activeElement !== el && el.value !== String(v)) el.value = v; };
+  sf($('#inLapiz'), +s.lapiz_mm.toFixed(1));
+  st($('#kTcp'), sg(s.cmd[2], 1) + ' mm'); st($('#kTheta'), s.theta_deg.map(v => sg(v, 1)).join('  ') + '°');
+  // homing (pestaña Mover)
+  const bh = $('#bHoming'), libres = !!(s.ena && s.ena.cap && !s.ena.on);
+  st(bh, s.homed ? 'Repetir el homing' : 'Hacer homing'); bh.className = 'btn ' + (s.homed ? '' : 'ok'); bh.disabled = !s.conectado || enPP || libres || s.modo === 'OCUPADO';
+  const hn = !s.conectado ? 'Sin conexión con la STM32.' : libres ? 'Los motores están libres: primero «Sujetar motores» (barra de abajo) y luego el homing.' : !s.homed ? 'Falta el homing: los tres brazos suben hasta los finales de carrera (zona despejada). Hay que hacerlo cada vez que se conecta o se reinicia la placa.' : '';
+  st($('#hmNota'), hn);
+  // pruebas
+  const hd = s.hw_datos, kc = [];
+  kc.push(['Estado', s.conectado ? 'conectada' : 'desconectada']); if (s.conectado) { kc.push(['Puerto', esc(s.puerto)]); kc.push(['Firmware', esc(s.info_fw && s.info_fw.version ? s.info_fw.version : (s.banner || '–'))]); if (s.ena && s.vent) { kc.push(['Pin ENA de los drivers', s.ena.cap ? 'sí' : 'no']); kc.push(['Ventosa (bomba + válvula)', s.vent.cap ? 'sí' : 'no']); } }
+  const kcs = kc.map(a => '<dt>' + a[0] + '</dt><dd>' + a[1] + '</dd>').join(''); if ($('#kCon').dataset.k !== kcs) { $('#kCon').dataset.k = kcs; $('#kCon').innerHTML = kcs; }
+  const ee = $('#errEnlace'); st(ee, s.error || '');
+  const lamp = $('#lamparas').children; for (let i = 0; i < 3; i++) { const on = s.fc ? s.fc[i] === 1 : false; lamp[i].className = 'lampara' + (on ? ' on' : ''); lamp[i].lastChild.textContent = s.fc ? (on ? 'presionado' : 'libre') : '–'; }
+  if (tabSel === 'control') alControl(s); else if (tabSel === 'encoders') alEncoders(s);
+  if (s.ens_v !== ensV) { ensV = s.ens_v; getJSON('/ensayos').then(d => { ENS = d.ensayos || []; if (tabSel === 'control') alEnsayos(); }).catch(() => {}); }
+  if (hd) {
+    const pr = [['Ciclo de control', s.ciclo.medio_ms.toFixed(1) + ' ms (máx ' + s.ciclo.max_ms + ')'], ['Cola del STM32', hd.cola + ' / ' + hd.qn], ['Cola vacía en pleno movimiento', hd.vacios + ' veces'], ['Pasos motor 1 · 2 · 3', hd.pos.join('  ')], ['Límites suaves (pasos)', hd.lo ? hd.lo.join('  ') + '  a  ' + hd.hi.join('  ') : '–'], ['Velocidad máx. del firmware', hd.maxsps.toFixed(0) + ' pasos/s'], ['Pasos por vuelta', hd.pasos_rev + '']];
+    const t = pr.map(a => '<dt>' + a[0] + '</dt><dd>' + a[1] + '</dd>').join(''); if ($('#kPerf').dataset.k !== t) { $('#kPerf').dataset.k = t; $('#kPerf').innerHTML = t; }
+  }
+  // registro
+  if (tabSel === 'registro') {
+    const k = s.log.length ? s.log[s.log.length - 1][0] + ':' + s.log.length : ''; const rg = $('#registro');
+    if (rg.dataset.k !== k) { rg.dataset.k = k; rg.innerHTML = s.log.slice().reverse().map(l => '<div><time>' + new Date(l[0] * 1000).toLocaleTimeString() + '</time></div>').join(''); [...rg.children].forEach((d, i) => d.append(document.createTextNode(s.log[s.log.length - 1 - i][1]))); }
+  }
+  // barra de abajo
+  const mb = $('#bMain'); let tx2 = '…', cl2 = 'btn pri', dis = false, fn = null;
+  const pp = s.pp || { estado: 'idle' }, ppPausa = pp.estado === 'pausa';
+  switch (s.modo) {
+    case 'SIN CONEXIÓN': tx2 = 'Conectar'; fn = 'conectar'; break;
+    case 'ARRANCANDO': tx2 = 'Empezar el homing ya'; fn = 'homing'; cl2 = 'btn ok'; break;
+    case 'SIN HOMING': if (libres) { tx2 = 'Sujetar motores'; fn = 'ena_on'; cl2 = 'btn ok'; } else { tx2 = 'Hacer homing'; fn = 'homing'; cl2 = 'btn ok'; } break;
+    case 'OCUPADO': tx2 = 'Trabajando …'; dis = true; break;
+    case 'PICK & PLACE': tx2 = 'Pick & place en marcha'; dis = true; break;
+    default: tx2 = 'Iniciar pick & place'; cl2 = 'btn ok'; fn = 'pp_ini'; dis = !ppPuede(s);
+  }
+  if (ppPausa && s.homed && s.conectado && s.modo !== 'OCUPADO') { tx2 = 'Continuar pick & place'; cl2 = 'btn ok'; fn = 'pp_iniciar'; dis = false; }
+  st(mb, tx2); mb.className = cl2; mb.disabled = dis; mb.dataset.fn = fn || '';
+  st($('#velTxt'), '×' + s.fv.toFixed(1));
+  const marcha = pp.estado === 'corriendo';
+  if (marcha || ppPausa) {
+    $('#avance').firstElementChild.style.width = (100 * pp.hechos / Math.max(pp.n, 1)).toFixed(1) + '%';
+    st($('#avTxt'), 'pick & place · ciclo ' + Math.min(pp.k + 1, pp.n) + ' de ' + pp.n); st($('#avT'), ppPausa ? 'en pausa' : pp.desc);
+  } else {
+    $('#avance').firstElementChild.style.width = (pp.estado === 'fin' ? 100 : 0) + '%';
+    st($('#avTxt'), pp.estado === 'fin' ? 'pick & place completo' : pp.estado === 'error' ? 'pick & place detenido' : 'sin pick & place en marcha'); st($('#avT'), pp.estado === 'fin' ? pp.hechos + ' ciclo(s)' : '');
+  }
+  $('#bHome').disabled = !s.homed || enPP;
+  if (s.vent && s.pp && s.ena) alVentosa(s);
+}
+
+/* ---------------------------------------------------------------- ventosa y pick & place */
+const lampara = (el, txt, cls) => { const c = 'lampara' + (cls ? ' ' + cls : ''); if (el.className !== c) el.className = c; st(el.lastChild, txt); };
+const puntoListo = p => p && p.x != null && p.y != null && p.z != null;
+const txtPunto = p => !puntoListo(p) ? 'sin enseñar' : '(' + sg(p.x) + ', ' + sg(p.y) + ', ' + sg(p.z) + ') mm' + (p.cols * p.filas > 1 ? ' · ' + p.cols + '×' + p.filas : '');
+function alVentosa(s) {
+  const v = s.vent, e = s.ena, p = s.pp, pg = p.programa, run = p.estado, marcha = run === 'corriendo', pausa = run === 'pausa', activo = marcha || pausa;
+  const listoR = puntoListo(pg.recoge), listoD = puntoListo(pg.deja), conH = s.conectado && s.homed;
+  // franja
+  const ce = $('#chEna'); ce.hidden = !(e.cap && !e.on); if (!ce.hidden) { st(ce, 'motores libres'); ce.className = 'chip bad'; }
+  const cvv = $('#chVent'); cvv.hidden = !(v.sujeta || v.bomba); if (!cvv.hidden) { st(cvv, v.sujeta ? 'pieza sujeta' : 'bomba encendida'); cvv.className = 'chip warn'; }
+  // lámparas
+  const L = $('#vLamp').children;
+  lampara(L[0], e.cap ? (e.on ? 'sujetando' : 'LIBRES') : '–', e.cap ? (e.on ? 'on' : 'warn') : '');
+  lampara(L[1], v.cap ? (v.bomba ? 'encendida' : 'apagada') : '–', v.bomba ? 'on azul' : '');
+  lampara(L[2], v.cap ? (v.valvula ? 'abierta' : 'cerrada') : '–', v.valvula ? 'on azul' : '');
+  lampara(L[3], v.sujeta ? 'SUJETA' : 'libre', v.sujeta ? 'warn' : '');
+  // aviso
+  let nt = '', bad = false;
+  if (!s.conectado) { nt = 'Sin conexión con la STM32.'; bad = true; }
+  else if (!v.cap) { nt = 'Este firmware no trae la ventosa. Carga delta_stm32f4ve.ino con USE_VENTOSA 1.'; bad = true; }
+  else if (run === 'error') { nt = 'Pick & place detenido: ' + p.msg + (v.sujeta ? ' La pieza SIGUE sujeta: pulsa SOLTAR.' : ''); bad = true; }
+  else if (v.sujeta) nt = 'Hay una pieza SUJETA por la ventosa. Lleva la punta a un lugar seguro y pulsa SOLTAR.';
+  else if (!p.lapiz_ok && (listoR || listoD)) { nt = 'La longitud de la herramienta cambió desde que enseñaste los puntos: vuelve a enseñarlos (pestaña Mover → Herramienta).'; bad = true; }
+  else if (!s.homed) nt = 'Falta el homing: ' + (e.cap && !e.on ? 'primero «Sujetar motores» y luego el homing.' : 'hazlo desde la barra de abajo.');
+  const nv = $('#vNota'); st(nv, nt); nv.className = 'nota' + (bad ? ' bad' : '');
+  // estado del programa
+  const est = $('#ppEstado'); const cl = 'ppest ' + (run === 'idle' ? '' : run); if (est.className !== cl) est.className = cl;
+  let tit = '', det = '';
+  if (marcha) { tit = 'Ciclo ' + Math.min(p.k + 1, p.n) + ' de ' + p.n; det = (p.desc || p.etiqueta) + (p.fase === 'esperando' ? ' …' : ''); }
+  else if (pausa) { tit = 'En pausa · ciclo ' + Math.min(p.k + 1, p.n) + ' de ' + p.n; det = v.sujeta ? 'La pieza sigue sujeta. Pulsa Continuar.' : 'Pulsa Continuar para seguir.'; }
+  else if (run === 'error') { tit = 'Detenido por un problema'; det = p.msg; }
+  else if (run === 'fin') { tit = 'Completo'; det = p.hechos + ' ciclo(s) terminados. Pulsa Iniciar para hacerlos otra vez desde la primera casilla.'; }
+  else { tit = p.completo ? 'Listo para empezar · ' + p.n_ciclos + ' ciclo(s)' : 'Faltan puntos por enseñar'; det = p.resumen; }
+  st($('#ppTit'), tit); st($('#ppDet'), det);
+  const bi = $('#bPpIni'); st(bi, marcha ? 'En marcha …' : pausa ? 'Continuar' : 'Iniciar');       // después de terminar (o de un error) vuelve a «Iniciar»
+  bi.disabled = marcha || (pausa ? !conH : !ppPuede(s));
+  $('#bPpCan').disabled = run === 'idle';
+  // puntos
+  st($('#pRecogeTxt'), txtPunto(pg.recoge)); st($('#pDejaTxt'), txtPunto(pg.deja));
+  [['Recoge', 'recoge', listoR], ['Deja', 'deja', listoD]].forEach(([n, c, ok]) => {
+    $('#bG' + n).disabled = !conH || activo; $('#bI' + n).disabled = !conH || activo || !ok || !v.cap; $('#bB' + n).disabled = activo || !ok;
+  });
+  // programa
+  $$('[data-pp]').forEach(i => {
+    const [a, b] = i.dataset.pp.split('.'); let val = b ? pg[a][b] : pg[a];
+    if (a === 'ciclos' && pg.todas) val = p.n_ciclos;                                  // con «uno por casilla» el número lo da la rejilla
+    sf(i, i.tagName === 'SELECT' ? val : +(val * (+i.dataset.esc || 1)).toFixed(3)); i.disabled = activo || (a === 'ciclos' && pg.todas);
+  });
+  // a mano
+  const libre = !v.cap || !s.conectado || marcha;
+  $$('#cmBomba button').forEach(b => { b.disabled = libre; b.setAttribute('aria-pressed', String((b.dataset.arg === '1') === v.bomba)); });
+  $$('#cmValv button').forEach(b => { b.disabled = libre; b.setAttribute('aria-pressed', String(b.dataset.arg === '1' ? v.valvula : (b.dataset.arg === '0' ? !v.valvula : false))); });
+  ['#bTomar', '#bSoltar', '#bSeguro'].forEach(q => $(q).disabled = libre);
+  // motores
+  $('#bEnaOff').disabled = !e.cap || !s.conectado || activo || !e.on; $('#bEnaOn').disabled = !e.cap || !s.conectado || e.on;
+  // leyenda
+  $('#lgPP').hidden = !(listoR || listoD);
+}
+function sf2(el, v) { if (document.activeElement !== el && el.value !== v) el.value = v; }
+function sf(el, v) { if (document.activeElement !== el && el.value !== String(v)) el.value = v; }
+
+function alDatos() {
+  const sp = $('#selPuerto'), prev = sp.value; sp.innerHTML = '';
+  const ops = [['auto', 'Buscar sola'], ...DAT.puertos.map(p => [p.dispositivo, p.dispositivo + (p.descripcion && p.descripcion !== 'n/a' ? '  ' + p.descripcion : '')]), ['sim', 'Emulado (sin hardware)']];
+  ops.forEach(o => { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sp.append(op); });
+  sp.value = prev || (ops.some(o => o[0] === DAT.puerto) ? DAT.puerto : 'auto');
+}
+
+/* ================================================================ entradas */
+function confirmar(titulo, texto, ok = 'Continuar') {
+  return new Promise(res => { const d = $('#dlg'); $('#dlgT').textContent = titulo; $('#dlgP').textContent = texto; $('#dlgOk').textContent = ok; d.returnValue = 'no'; d.onclose = () => res(d.returnValue === 'si'); try { d.showModal(); } catch (e) { res(window.confirm(titulo + '\n' + texto)); } });
+}
+async function hacerHoming() {
+  if (await confirmar('Hacer el homing', 'Los tres brazos SUBEN hasta los finales de carrera. Despeja la zona y ten la mano cerca del interruptor de la fuente. El botón PARO aborta el homing.', 'Hacer homing')) accion('homing', 'si');
+}
+// repetir al mantener pulsado
+function repetir(b, a) {
+  let id = null;
+  const fin = () => { clearInterval(id); id = null; b.classList.remove('on'); };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); accion(a); b.classList.add('on'); clearInterval(id); id = setInterval(() => accion(a), 170); try { b.setPointerCapture(e.pointerId); } catch (_) {} });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, fin));
+  window.addEventListener('blur', fin); document.addEventListener('visibilitychange', () => { if (document.hidden) fin(); });
+}
+$$('[data-r]').forEach(b => repetir(b, b.dataset.r));
+$$('[data-a]').forEach(b => b.addEventListener('click', () => accion(b.dataset.a)));
+PASOS.forEach((p, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = p; b.dataset.i = i; b.onclick = () => accion('paso', i); $('#pasos').append(b); });
+$('#bPaso').onclick = () => accion('paso+');
+$('#bParo').addEventListener('pointerdown', e => { e.preventDefault(); accion('paro'); });
+$('#bHome').onclick = () => accion('home');
+$('#bMain').onclick = () => { const f = $('#bMain').dataset.fn; if (f === 'homing') hacerHoming(); else if (f === 'conectar') accion('conectar', 'auto'); else if (f === 'ena_on') accion('ena', '1'); else if (f === 'pp_ini') ppIniciar(); else if (f) accion(f); };
+$('#bHoming').onclick = hacerHoming;
+$('#bVelMas').onclick = () => accion('vel+'); $('#bVelMenos').onclick = () => accion('vel-');
+$('#bLapiz').onclick = () => accion('lapiz', $('#inLapiz').value);
+$('#bConectar').onclick = () => accion('conectar', $('#selPuerto').value);
+// ventosa y pick & place
+$$('[data-acc]').forEach(b => b.addEventListener('click', () => accion(b.dataset.acc, b.dataset.arg || '')));
+$$('[data-borrar]').forEach(b => b.onclick = async () => { const c = b.dataset.borrar; if (await confirmar('Borrar el punto de ' + (c === 'recoge' ? 'recogida' : 'depósito'), 'Tendrás que volver a enseñarlo con la punta.', 'Borrar')) accion('pp_borrar', c); });
+$$('[data-pp]').forEach(i => {
+  const f = () => {
+    if (i.value === '') return; const esc = +(i.dataset.esc || 1), v = i.tagName === 'SELECT' ? i.value : +i.value / esc, k = i.dataset.pp, o = {};
+    if (k.includes('.')) { const [a, c] = k.split('.'); o[a] = { [c]: v }; } else o[k] = v;
+    accion('pp_set', JSON.stringify(o));
+  };
+  i.addEventListener('change', f); i.addEventListener('keydown', e => { if (e.key === 'Enter') { f(); i.blur(); } });
+});
+async function ppIniciar() {
+  if (S && S.pp && S.pp.estado === 'pausa') { accion('pp_iniciar'); return; }
+  if (await confirmar('Iniciar el pick & place', 'El robot se moverá solo, ' + (S && S.pp ? S.pp.n_ciclos : '') + ' ciclo(s), empezando por la primera casilla. Despeja la zona y ten la mano cerca del PARO y del interruptor de la fuente.', 'Iniciar')) accion('pp_iniciar');
+}
+$('#bPpIni').onclick = ppIniciar;
+$('#bPpCan').onclick = () => accion('pp_cancelar');
+$('#bEnaOff').onclick = async () => { if (await confirmar('Soltar los motores', 'Los tres drivers se deshabilitan: sin par de sujeción los brazos pueden CAER y se pierde la referencia (habrá que repetir el homing). Sujeta el efector con la mano.', 'Soltar motores')) accion('ena', '0'); };
+$('#bEnaOn').onclick = () => accion('ena', '1');
+$$('[data-m]').forEach(b => b.onclick = async () => { if (await confirmar('Probar el motor ' + b.dataset.m, 'El brazo ' + b.dataset.m + ' baja 8° desde HOME y vuelve. Despeja la zona y ten la mano cerca del interruptor de la fuente.', 'Probar')) accion('probar_motor', +b.dataset.m - 1); });
+$('#bPantalla').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); };
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea')) return;
+  const mp = { ArrowUp: 'y+', ArrowDown: 'y-', ArrowLeft: 'x-', ArrowRight: 'x+', PageUp: 'z+', PageDown: 'z-' };
+  if (e.key === 'Escape') { accion('paro'); e.preventDefault(); } else if (mp[e.key]) { accion(mp[e.key]); e.preventDefault(); } else if (e.key === 'Home') { accion('home'); e.preventDefault(); }
+});
+function pestana(n) {
+  tabSel = n; pref.set('tab', n);
+  $$('#pestanas button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === n)); $$('.hoja').forEach(h => h.hidden = h.id !== 't-' + n);
+  if (n === 'registro' && S) { $('#registro').dataset.k = ''; alEstado(); } if (n === 'pruebas') cargaDatos();
+  if (n === 'control') { alEnsayos(); if (S) alControl(S); } if (n === 'encoders' && S) alEncoders(S);
+}
+$$('#pestanas button').forEach(b => b.onclick = () => pestana(b.dataset.tab)); pestana(tabSel);
+
+
+/* ================================================================ pestaña Control: cascada, setpoint del MPC, trayectorias, ensayos */
+const NOMCTRL = { cascada: 'Cascada', mpc: 'MPC articular', limitador: 'Limitador' };
+const TXTCTRL = {
+  cascada: 'Cascada: el MPC del efector (encoders + IMU) manda posición y velocidad a los lazos de los motores (PD de posición + PI de velocidad con el encoder, en la STM32).',
+  mpc: 'MPC articular: calcula los pasos de cada motor en lazo abierto, respetando velocidad, aceleración y jerk. No usa los encoders para corregir.',
+  limitador: 'Limitador: rampas de velocidad y aceleración, en lazo abierto. Es el más simple; sirve de referencia para comparar.'
+};
+const colCtrl = () => { const c = col || (col = colores()); return { cascada: c.azul, mpc: c.teal, limitador: c.ambar }; };
+const num = id => { const v = $(id).value.trim(); return v === '' ? null : Number(v.replace(',', '.')); };
+function pone(el, v) { if (document.activeElement !== el && el.value !== String(v)) el.value = v; }
+function ponTx(id, tx, cl) { const e = $(id); st(e, tx); if (cl !== undefined && e.className !== cl) e.className = cl; }
+
+let tAviso = 0;
+function avisaLocal(tx) { const n = $('#cNota'); n.textContent = tx; n.style.display = 'block'; tAviso = Date.now() + 6000; }
+function lineas(cv, series, op = {}) {      // gráfica de líneas sencilla (t [s] en x)
+  const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(), w = Math.round(r.width * d), h = Math.round(r.height * d);
+  if (!w || !h) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, r.width, r.height);
+  const c = col || (col = colores()), L = 40, R = 8, Tp = 8, B = 20, W2 = r.width - L - R, H2 = r.height - Tp - B;
+  let xm = 0, ym = op.ymin0 === false ? 1e9 : 0, yM = op.ymax || 0;
+  series.forEach(se => { se.t.forEach((t, i) => { if (isFinite(t) && isFinite(se.y[i])) { xm = Math.max(xm, t); if (!op.ymax) yM = Math.max(yM, se.y[i]); } }); });
+  if (!(xm > 0)) xm = 1; yM = yM > 0 ? yM * 1.1 : 1; const px = t => L + W2 * t / xm, py = y => Tp + H2 * (1 - (y - ym) / (yM - ym));
+  g.font = '11px system-ui,sans-serif'; g.fillStyle = c.tenue; g.strokeStyle = c.linea; g.lineWidth = 1; g.textBaseline = 'middle'; g.textAlign = 'right';
+  const paso = [0.5, 1, 2, 5, 10, 20, 50, 100].find(v => yM / v <= 4) || 200;
+  for (let y = 0; y <= yM; y += paso) { const yy = Math.round(py(y)) + .5; g.beginPath(); g.moveTo(L, yy); g.lineTo(L + W2, yy); g.stroke(); g.fillText(String(y), L - 5, yy); }
+  g.textAlign = 'center'; g.textBaseline = 'top'; const pt = [1, 2, 5, 10, 20, 30, 60, 120].find(v => xm / v <= 6) || 240;
+  for (let t = 0; t <= xm; t += pt) g.fillText(t + ' s', px(t), Tp + H2 + 4);
+  series.forEach(se => {
+    g.strokeStyle = se.color; g.lineWidth = se.ancho || 1.6; g.beginPath(); let on = false;
+    se.t.forEach((t, i) => { const y = se.y[i]; if (!isFinite(t) || !isFinite(y)) { on = false; return; } const X = px(t), Y = py(Math.min(y, yM)); if (!on) { g.moveTo(X, Y); on = true; } else g.lineTo(X, Y); }); g.stroke();
+  });
+  if (!series.length || !series.some(se => se.t.length)) { g.fillStyle = c.tenue; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(op.vacio || 'sin datos todavía', L + W2 / 2, Tp + H2 / 2); }
+}
+
+function alControl(s) {
+  const cas = s.cas, ok = !!s.cascada_ok, libre = s.conectado && s.homed && !s.ocupado && s.modo !== 'PICK & PLACE';
+  $$('#conCtrl button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.ctrl === s.ctrl); b.disabled = b.dataset.ctrl === 'cascada' && !ok; });
+  st($('#cCtrlTxt'), TXTCTRL[s.ctrl] || '');
+  const nota = !s.conectado ? 'Sin conexión con la STM32.' : !ok ? 'Este firmware no tiene encoders / lazo cerrado: la cascada no está disponible. Carga delta_stm32f4ve.ino 4 con USE_ENCODER 1; mientras tanto se usa el MPC articular.' : !s.homed ? 'Falta el homing (barra de abajo). Sin él no se puede mandar nada.' : '';
+  const nn = $('#cNota'); if (Date.now() > tAviso) { st(nn, nota); nn.style.display = nota ? 'block' : 'none'; }
+  $('#spGrid').classList.toggle('bloqueado', !libre); $$('#t-control .btn').forEach(b => { if (!['bSpStop', 'bTrCan', 'bEnsBorrar'].includes(b.id)) b.disabled = !libre; });
+  if (!spTocado && s.homed && document.activeElement && !document.activeElement.id.startsWith('sp_')) { spTocado = true; [0, 1, 2].forEach(i => pone($('#sp_p' + i), +s.punta[i].toFixed(1))); }
+  // setpoint
+  const sp = s.sp; let b = 'Sin setpoint', d = '', cl = 'ppest';
+  if (sp) {
+    const ve = sp.v.some(x => x) || sp.a.some(x => x);
+    if (sp.activo) { b = sp.estado === 'frenando' ? 'Frenando' : 'Siguiendo el setpoint'; d = 't = ' + sp.t.toFixed(1) + ' s' + (sp.dur > 0 ? ' de ' + sp.dur.toFixed(1) : '') + (ve && sp.salida != null ? ' · saldría del espacio de trabajo a los ' + sp.salida.toFixed(1) + ' s' : ''); cl += ' moviendo'; }
+    else if (sp.estado === 'listo') { b = 'Setpoint alcanzado'; d = sp.err != null ? 'error del efector ' + sp.err.toFixed(2) + ' mm' : ''; cl += ' listo'; }
+    else if (sp.estado === 'cancelado') { b = 'Setpoint detenido'; }
+  }
+  const eSp = $('#spEstado'); if (eSp.className !== cl) eSp.className = cl; st(eSp.firstElementChild, b); st(eSp.lastElementChild, d);
+  // trayectoria
+  const tr = s.tray; b = 'Sin trayectoria'; d = ''; cl = 'ppest'; let fr = 0;
+  if (tr) {
+    if (tr.estado === 'yendo') { b = 'Yendo al punto de partida'; d = tr.nombre; cl += ' moviendo'; }
+    else if (tr.estado === 'corriendo') { b = 'Recorriendo «' + tr.nombre + '»'; d = tr.t.toFixed(0) + ' s de ' + tr.dur.toFixed(0) + ' · ' + NOMCTRL[s.ctrl]; fr = tr.t / Math.max(tr.dur + 1, 1); cl += ' moviendo'; }
+    else if (tr.estado === 'fin') { b = 'Trayectoria completa'; d = tr.nombre; cl += ' listo'; fr = 1; }
+    else if (tr.estado === 'cancelada') { b = 'Trayectoria detenida'; d = tr.nombre; }
+  }
+  const eTr = $('#trEstado'); if (eTr.className !== cl) eTr.className = cl; st(eTr.firstElementChild, b); st(eTr.lastElementChild, d);
+  $('#trBar').style.width = Math.min(100, 100 * fr).toFixed(1) + '%';
+  const marcha = tr && (tr.estado === 'yendo' || tr.estado === 'corriendo');
+  $('#bTrIni').disabled = !libre || marcha || (sp && sp.activo); $('#bTrCan').disabled = !marcha;
+  $('#bSpStop').disabled = !(sp && sp.activo) && !marcha;
+  const T2 = tr && tr.traza ? tr.traza : [];
+  lineas($('#cvLive'), [{ t: T2.map(x => x[0]), y: T2.map(x => x[1]), color: colCtrl()[s.ctrl] || '#888' }], { vacio: 'el error aparece aquí mientras recorre una trayectoria' });
+  // parámetros y datos del MPC
+  if (cas) {
+    $$('#casForm [data-cas]').forEach(i => { const v = cas.par[i.dataset.cas]; if (v !== undefined) { if (i.tagName === 'SELECT') { if (document.activeElement !== i) i.value = String(!!v); } else pone(i, v); } });
+    const kv = [['Resolver el MPC', cas.mpc_ms.toFixed(1) + ' ms (' + cas.iter + ' iteraciones)'], ['Estimado (encoders + IMU)', cas.est ? cas.est.map(v => sg(v, 1)).join('  ') + ' mm' : '–'], ['Por encoders', cas.enc ? cas.enc.map(v => sg(v, 1)).join('  ') + ' mm' : '–'],
+      ['Consigna a los motores', cas.cmd ? cas.cmd.map(v => sg(v, 1)).join('  ') + ' mm' : '–'], ['Aceleración de la IMU', cas.aimu ? cas.aimu.map(v => sg(v, 2)).join('  ') + ' m/s²' : '–'],
+      ['Límite de velocidad articular', cas.vlim.toFixed(0) + ' cuentas/s (limitada ' + cas.n_gob + ' veces)']];
+    const t = kv.map(a => '<dt>' + a[0] + '</dt><dd>' + a[1] + '</dd>').join(''); const k = $('#casKv'); if (k.dataset.k !== t) { k.dataset.k = t; k.innerHTML = t; }
+  }
+}
+function alEnsayos() {
+  const C = colCtrl(), lista = ENS.slice().reverse(), box = $('#ensLista');
+  if (!lista.length) { box.innerHTML = '<p>Todavía no hay pasadas: inicia una trayectoria arriba.</p>'; }
+  else {
+    const grupo = e => [e.trayectoria || e.nombre, e.vel, e.reps, e.escala].join('|'), mejor = {};
+    lista.forEach(e => { if (e.rms_mm == null) return; const g = grupo(e); mejor[g] = Math.min(mejor[g] ?? 1e9, e.rms_mm); });
+    const cnt = {}; lista.forEach(e => cnt[grupo(e)] = (cnt[grupo(e)] || 0) + 1);
+    box.innerHTML = '<table class="res num"><thead><tr><th>Control · trayectoria</th><th>rms mm</th><th>máx mm</th><th>vibración</th></tr></thead><tbody>' + lista.slice(0, 14).map(e => {
+      const g = grupo(e), best = e.rms_mm != null && cnt[g] > 1 && e.rms_mm === mejor[g];
+      return '<tr' + (best ? ' class="mejor"' : '') + '><td><span class="sw" style="background:' + (C[e.ctrl] || '#888') + '"></span>' + esc(NOMCTRL[e.ctrl] || e.ctrl) + ' · ' + esc(e.nombre) + (e.vel ? ' · ' + (+e.vel).toFixed(0) + ' mm/s' : '') + (e.completo === false ? ' (parcial)' : '') + '</td><td>' +
+        (e.rms_mm != null ? e.rms_mm.toFixed(2) : '–') + '</td><td>' + (e.max_mm != null ? e.max_mm.toFixed(1) : '–') + '</td><td>' + (e.vib_rms != null ? (+e.vib_rms).toFixed(2) : '–') + '</td></tr>';
+    }).join('') + '</tbody></table><p>En verde, la mejor pasada de cada trayectoria repetida con distintos controles. Vibración = aceleración rms de la IMU (m/s²) que no pide la trayectoria.</p>';
+  }
+  const ser = lista.filter(e => e.plot && e.plot.t).slice(0, 6).reverse().map(e => ({ t: e.plot.t, y: e.plot.err, color: C[e.ctrl] || '#888', ancho: 1.5 }));
+  lineas($('#cvEns'), ser, { vacio: 'cuando termine una pasada se dibuja aquí su error' });
+}
+addEventListener('resize', () => { if (tabSel === 'control') { alEnsayos(); if (S) alControl(S); } });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (tabSel === 'control') setTimeout(() => { alEnsayos(); if (S) alControl(S); }, 50); });
+
+$$('#conCtrl button').forEach(b => b.onclick = () => accion('ctrl', b.dataset.ctrl));
+$$('#spGrid input').forEach(i => i.addEventListener('input', () => { if (i.id.startsWith('sp_p')) spTocado = true; }));
+$('#bSpPos').onclick = () => { if (!S) return; spTocado = true; [0, 1, 2].forEach(i => { $('#sp_p' + i).value = +S.punta[i].toFixed(1); }); };
+$('#bSpOk').onclick = () => {
+  const p = [0, 1, 2].map(i => num('#sp_p' + i)), v = [0, 1, 2].map(i => num('#sp_v' + i) || 0), a = [0, 1, 2].map(i => num('#sp_a' + i) || 0), dur = num('#sp_dur') || 0;
+  if (p.some(x => x === null || !isFinite(x))) { avisaLocal('Falta la posición del setpoint: rellena X, Y y Z (o pulsa «Tomar la posición actual»).'); return; }
+  accion('sp_set', JSON.stringify({ p, v, a, dur }));
+};
+$('#bSpStop').onclick = () => { if (S && S.tray && (S.tray.estado === 'yendo' || S.tray.estado === 'corriendo')) accion('tray_cancelar'); else accion('sp_parar'); };
+$('#bTrIni').onclick = async () => {
+  const o = { nombre: $('#tr_nombre').value, escala: num('#tr_escala') ?? 1, x: num('#tr_x') ?? 0, y: num('#tr_y') ?? 0 };
+  [['vel', '#tr_vel'], ['reps', '#tr_reps'], ['z', '#tr_z']].forEach(([k, id]) => { const v = num(id); if (v !== null && isFinite(v)) o[k] = v; });
+  if (await confirmar('Iniciar la trayectoria', 'El robot irá solo al punto de partida y recorrerá «' + o.nombre + '» con el control ' + (NOMCTRL[S.ctrl] || S.ctrl) + '. Despeja la zona y ten la mano cerca del PARO y del interruptor de la fuente.', 'Iniciar')) accion('tray_iniciar', JSON.stringify(o));
+};
+$('#bTrCan').onclick = () => accion('tray_cancelar');
+$('#bEnsBorrar').onclick = () => accion('ens_borrar');
+$$('#casForm [data-cas]').forEach(i => i.addEventListener('change', () => {
+  const val = i.tagName === 'SELECT' ? i.value : Number(String(i.value).replace(',', '.'));
+  if (i.tagName !== 'SELECT' && (i.value.trim() === '' || !isFinite(val))) return; accion('cas_set', JSON.stringify({ [i.dataset.cas]: val }));
+}));
+
+/* ================================================================ pestaña Encoders: cuentas, índice Z, lazos de los motores, IMU */
+function alEncoders(s) {
+  const e = s.enc, im = s.imu, nn = $('#eNota');
+  const nota = !s.conectado ? 'Sin conexión con la STM32.' : !e ? 'Este firmware no tiene encoders. Carga delta_stm32f4ve.ino 4 con USE_ENCODER 1 (cableado en CABLEADO_ENCODERS.md).' : '';
+  st(nn, nota); nn.style.display = nota ? 'block' : 'none';
+  const libre = !!(e && s.homed && !s.ocupado && s.modo !== 'PICK & PLACE' && s.modo !== 'TRAYECTORIA' && s.modo !== 'SETPOINT');
+  $('#bCalEnc').disabled = !libre; $('#bZGuardar').disabled = !(e && e.z_usa && e.z_vistos.every(x => x) && s.homed); $('#bZBorrar').disabled = !(e && e.z_usa && e.ref); $('#bLazoOk').disabled = !(e && e.lazo_fw);
+  if (e) {
+    const tb = $('#eTabla').tBodies[0]; const filas = [0, 1, 2].map(i => '<tr><td>' + (i + 1) + '</td><td>' + e.c[i] + '</td><td>' + sg(e.err[i], 0) + '</td><td>' + sg(e.v[i], 0) + '</td><td>' + (!e.z_usa ? '–' : e.z_vistos[i] ? sg(e.z_rel[i], 0) : 'no visto') + '</td></tr>').join('');
+    if (tb.dataset.k !== filas) { tb.dataset.k = filas; tb.innerHTML = filas; }
+    const kv = [['Cuentas por vuelta', e.cpr + ' (×4, ' + (e.cpr / 4) + ' líneas)'], ['Cuentas por paso', e.cpp.toFixed(3)], ['Signo de cada encoder', e.signo.map(x => sg(x, 0)).join('  ')], ['Lazo cerrado de la STM32', e.lazo ? 'activo' : (e.lazo_fw ? 'apagado (el control elegido es de lazo abierto)' : 'sin soporte')],
+      ['Vigilante de error de seguimiento', 'para si pasa de ' + e.W + ' cuentas (' + (e.W * 360 / e.cpr).toFixed(1) + '°)' + (e.seg ? ' · PARÓ: pulsa HOME para recuperar' : '')], ['Cola vacía en pleno movimiento', e.rvacios + ' veces']];
+    const t = kv.map(a => '<dt>' + a[0] + '</dt><dd>' + a[1] + '</dd>').join(''); const k = $('#eKv'); if (k.dataset.k !== t) { k.dataset.k = t; k.innerHTML = t; }
+    const ez = $('#zEstado'); const okz = !e.z_usa || e.z_estado === 'ok' || e.z_estado === 'ref_nueva'; const clz = 'ppest' + (okz ? ' listo' : '');
+    if (ez.className !== clz) ez.className = clz; st(ez.firstElementChild, !e.z_estado ? 'Sin homing con índice Z todavía' : (e.z_estado === 'ok' ? 'Homing corregido con el índice Z' : e.z_estado === 'ref_nueva' ? 'Referencia guardada' : e.z_estado === 'fuera' ? 'El índice Z aparece fuera de lo guardado' : e.z_estado === 'sin_z' ? 'No se vio el índice Z' : 'Índice Z visto, sin referencia'));
+    if (!e.z_usa) st(ez.firstElementChild, 'Índice Z desactivado: el cero es el final de carrera'); st(ez.lastElementChild, e.z_texto || '');
+    const zk = [['Referencia (Z a … cuentas del final de carrera)', e.ref ? e.ref.z_rel.map(x => sg(x, 0)).join('  ') : 'sin guardar'], ['Guardada', e.ref ? esc(e.ref.fecha || '') : '–'],
+      ['Últimos homings (diferencia con la referencia)', e.hist && e.hist.length ? e.hist.slice(-4).map(h => h ? '[' + h.map(x => sg(x, 0)).join(' ') + ']' : '–').join('  ') : '–'], ['Dispersión del final de carrera (cuentas)', e.desv ? e.desv.join('  ') : '–'], ['Tolerancia para corregir', e.tol + ' cuentas' + (e.refinar ? '' : ' (corrección desactivada)')]];
+    const tz = zk.map(a => '<dt>' + a[0] + '</dt><dd>' + a[1] + '</dd>').join(''); const kz = $('#zKv'); if (kz.dataset.k !== tz) { kz.dataset.k = tz; kz.innerHTML = tz; }
+    $$('#lazoForm [data-lazo]').forEach(i => { const v = e.gan[i.dataset.lazo]; if (v !== undefined) pone(i, +(+v).toPrecision(5)); });
+  }
+  const lamp = $('#iLamp').children;
+  if (!im) { lamp[0].lastChild.textContent = 'no hay IMU'; lamp[1].lastChild.textContent = '–'; lamp[2].lastChild.textContent = '–'; lamp.item && [0, 1, 2].forEach(i => lamp[i].className = 'lampara'); st($('#iErr'), ''); $('#iErr').style.display = 'none'; }
+  else {
+    lamp[0].className = 'lampara' + (im.ok ? ' on' : ''); lamp[0].lastChild.textContent = im.ok ? (im.sim ? 'simulada' : 'conectada') : 'sin respuesta';
+    lamp[1].lastChild.textContent = im.a.map(v => sg(v, 2)).join('  '); lamp[2].lastChild.textContent = im.calib.join(' · ');
+    st($('#iErr'), im.error || ''); $('#iErr').style.display = im.error && !im.ok ? 'block' : 'none';
+  }
+}
+$('#bCalEnc').onclick = async () => { if (await confirmar('Calibrar los encoders', 'Desde HOME, cada motor baja unos grados y vuelve. Despeja la zona y ten la mano cerca del interruptor de la fuente.', 'Calibrar')) accion('cal_enc'); };
+$('#bZGuardar').onclick = async () => { if (await confirmar('Guardar este homing como referencia', 'La posición del índice Z de los tres encoders respecto a los finales de carrera pasa a ser la referencia: los próximos homings se corregirán contra ella.', 'Guardar')) accion('homing_guardar'); };
+$('#bZBorrar').onclick = async () => { if (await confirmar('Borrar la referencia del homing', 'El próximo homing con índice Z guardará una referencia nueva.', 'Borrar')) accion('homing_borrar'); };
+$('#bLazoOk').onclick = () => { const o = {}; $$('#lazoForm [data-lazo]').forEach(i => { const v = Number(String(i.value).replace(',', '.')); if (isFinite(v) && i.value !== '') o[i.dataset.lazo] = v; }); accion('ganancias', JSON.stringify(o)); };
+$('#bImuRe').onclick = () => accion('imu_reiniciar');
+
+/* ================================================================ dibujo del tablero */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+const cam = { planta: { cx: 0, cy: 0, k: null, modo: 'alcance' }, frente: { cx: 0, cz: -230, k: null }, lado: { cx: 0, cz: -230, k: null }, d3: { yaw: -0.65, pitch: 0.5, k: null, cz: -200 } };
+let W = 0, Hh = 0, col = null;
+function setVista(v) { vista = v; pref.set('vista', v); $$('#vistas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); dirty = true; }
+$$('#vistas button').forEach(b => b.onclick = () => setVista(b.dataset.v)); setVista(vista);
+const colores = () => { const c = getComputedStyle(document.documentElement), g = n => c.getPropertyValue(n).trim(); return { tablero: g('--tablero'), tinta: g('--tinta'), tenue: g('--tenue'), linea: g('--linea'), azul: g('--azul'), rojo: g('--rojo'), teal: g('--teal'), ambar: g('--ambar'), verde: g('--verde'), amarillo: g('--amarillo') }; };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { col = null; dirty = true; });
+function ajustaCanvas() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); const w = Math.round(r.width * d), h = Math.round(r.height * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; dirty = true; } W = r.width; Hh = r.height; ctx.setTransform(d, 0, 0, d, 0, 0); }
+new ResizeObserver(() => { dirty = true; }).observe(cv);
+
+function bboxPuntos() {                      // los puntos enseñados del pick & place y la punta del robot
+  const xs = [], ys = [];
+  ppPuntos().forEach(q => { xs.push(q.x); ys.push(q.y); });
+  if (S) { xs.push(S.real[0]); ys.push(S.real[1]); }
+  if (!xs.length) return null;
+  return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+}
+function ajusta() {
+  const c = cam.planta;
+  if (vista === 'planta') {
+    if (c.modo === 'alcance') { const R = G.borde.length ? Math.max(...G.borde.map(p => Math.hypot(p[0], p[1]))) : 300; c.cx = 0; c.cy = 0; c.k = Math.min(W - 24, Hh - 24) / (2 * R * 1.08); c.modo = 'puntos'; }
+    else { const b = bboxPuntos(); if (b) { const bw = Math.max(b[1] - b[0], 20) * 1.35, bh = Math.max(b[3] - b[2], 20) * 1.35; c.cx = (b[0] + b[1]) / 2; c.cy = (b[2] + b[3]) / 2; c.k = Math.min(Math.min((W - 24) / bw, (Hh - 24) / bh), 30); } c.modo = 'alcance'; }
+  } else { cam[vista].k = null; if (vista === 'd3') { Object.assign(cam.d3, { yaw: -0.65, pitch: 0.5, k: null }); } }
+  dirty = true;
+}
+function zoom(f, px, py) {
+  if (vista === 'planta') { const c = cam.planta, R = 20; if (c.k == null) return; const wx = c.cx + (px - (R + (W - R) / 2)) / c.k, wy = c.cy - (py - (R + (Hh - R) / 2)) / c.k; c.k = Math.max(0.2, Math.min(40, c.k * f)); c.cx = wx - (px - (R + (W - R) / 2)) / c.k; c.cy = wy + (py - (R + (Hh - R) / 2)) / c.k; }
+  else { const c = cam[vista]; if (c.k != null) c.k = Math.max(0.2, Math.min(10, c.k * f)); }
+  dirty = true;
+}
+$('#zMas').onclick = () => zoom(1.35, W / 2, Hh / 2); $('#zMenos').onclick = () => zoom(1 / 1.35, W / 2, Hh / 2); $('#zAjusta').onclick = ajusta;
+cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+const ptrs = new Map(); let dist0 = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; dist0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return; const p = ptrs.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1]; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = cv.getBoundingClientRect(); if (dist0 > 0) zoom(d / dist0, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); dist0 = d; return; }
+  if (vista === 'planta') { const c = cam.planta; if (c.k) { c.cx -= dx / c.k; c.cy += dy / c.k; } }
+  else if (vista === 'd3') { const c = cam.d3; c.yaw += dx * 0.008; c.pitch = Math.max(-0.2, Math.min(1.55, c.pitch + dy * 0.008)); }
+  else { const c = cam[vista]; if (c.k) { c.cx -= dx / c.k; c.cz += dy / c.k; } }
+  dirty = true;
+});
+['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, e => { ptrs.delete(e.pointerId); dist0 = 0; }));
+
+function pasoRegla(k) { const mayores = [[5, 1], [10, 2], [20, 5], [50, 10], [100, 20], [200, 50], [500, 100]]; for (const [M, m] of mayores) if (M * k >= 60) return [M, m]; return [500, 100]; }
+function planta() {
+  const R0 = 20, c = cam.planta; if (c.k == null) ajusta();
+  const ox = R0 + (W - R0) / 2, oy = R0 + (Hh - R0) / 2, k = c.k;
+  const X = x => ox + (x - c.cx) * k, Y = y => oy - (y - c.cy) * k;
+  const [M, m] = pasoRegla(k);
+  const x0 = c.cx - (ox) / k, x1 = c.cx + (W - ox) / k, y0 = c.cy - (Hh - oy) / k, y1 = c.cy + oy / k;
+  // rejilla
+  ctx.lineWidth = 1;
+  const paso = m * k >= 9 ? m : M;
+  for (let x = Math.ceil(x0 / paso) * paso; x <= x1; x += paso) { ctx.strokeStyle = (Math.round(x) % M === 0) ? col.linea : col.linea + '66'; ctx.globalAlpha = (Math.round(x) % M === 0) ? 0.9 : 0.45; ctx.beginPath(); ctx.moveTo(X(x), R0); ctx.lineTo(X(x), Hh); ctx.stroke(); }
+  for (let y = Math.ceil(y0 / paso) * paso; y <= y1; y += paso) { ctx.strokeStyle = col.linea; ctx.globalAlpha = (Math.round(y) % M === 0) ? 0.9 : 0.45; ctx.beginPath(); ctx.moveTo(R0, Y(y)); ctx.lineTo(W, Y(y)); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  // ejes
+  ctx.strokeStyle = col.tenue; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(0), R0); ctx.lineTo(X(0), Hh); ctx.moveTo(R0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
+  // alcance
+  if (G.borde.length) { ctx.beginPath(); G.borde.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.closePath(); ctx.fillStyle = col.teal + '14'; ctx.fill(); ctx.strokeStyle = col.teal; ctx.lineWidth = 1.6; ctx.stroke(); }
+  marcasPP((x, y) => [X(x), Y(y)]);
+  // robot
+  if (S) { robot((x, y) => [X(x), Y(y)], null, k); }
+  // cursor del modo manual
+  if (S && S.cursor) { const px = X(S.cursor[0]), py = Y(S.cursor[1]); ctx.strokeStyle = col.teal; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(X(S.real[0]), Y(S.real[1])); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(px, py, 7, 0, 7); ctx.stroke(); }
+  // reglas
+  ctx.fillStyle = col.tablero; ctx.globalAlpha = 0.96; ctx.fillRect(0, 0, W, R0); ctx.fillRect(0, 0, R0, Hh); ctx.globalAlpha = 1;
+  ctx.strokeStyle = col.tenue; ctx.fillStyle = col.tenue; ctx.lineWidth = 1; ctx.font = '11px ' + getComputedStyle(document.body).fontFamily; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+  ctx.beginPath(); ctx.moveTo(R0, R0 + .5); ctx.lineTo(W, R0 + .5); ctx.moveTo(R0 + .5, R0); ctx.lineTo(R0 + .5, Hh); ctx.stroke();
+  ctx.beginPath(); for (let x = Math.ceil(x0 / m) * m; x <= x1; x += m) { const sx = X(x); if (sx < R0) continue; const mj = Math.round(x) % M === 0; ctx.moveTo(sx, R0); ctx.lineTo(sx, R0 - (mj ? 9 : 4)); } ctx.stroke();
+  for (let x = Math.ceil(x0 / M) * M; x <= x1; x += M) { const sx = X(x); if (sx > R0 + 12) ctx.fillText(String(Math.round(x)).replace('-', MENOS), sx + 3, 1); }
+  ctx.beginPath(); for (let y = Math.ceil(y0 / m) * m; y <= y1; y += m) { const sy = Y(y); if (sy < R0) continue; const mj = Math.round(y) % M === 0; ctx.moveTo(R0, sy); ctx.lineTo(R0 - (mj ? 9 : 4), sy); } ctx.stroke();
+  ctx.save(); for (let y = Math.ceil(y0 / M) * M; y <= y1; y += M) { const sy = Y(y); if (sy > R0 + 12) { ctx.save(); ctx.translate(2, sy - 3); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'top'; ctx.fillText(String(Math.round(y)).replace('-', MENOS), 0, 0); ctx.restore(); } } ctx.restore();
+  ctx.fillText('mm', 4, 3);
+}
+
+// puntos del pick & place (recogida = círculo, depósito = cuadrado) con una proyección P(x,y,z)->[sx,sy]
+function ppPuntos() {
+  const out = []; if (!S || !S.pp) return out; const g = S.pp.programa;
+  [['recoge', g.recoge], ['deja', g.deja]].forEach(([t, p]) => {
+    if (!puntoListo(p)) return;
+    for (let j = 0; j < p.filas; j++) for (let i = 0; i < p.cols; i++) out.push({ t, x: p.x + i * p.px, y: p.y + j * p.py, z: p.z, n: i + j * p.cols, p0: i === 0 && j === 0 });
+  });
+  return out;
+}
+function marcasPP(P) {
+  const pts = ppPuntos(); if (!pts.length) return;
+  const run = S.pp, act = run.estado === 'corriendo' || run.estado === 'pausa', f = ctx.font;
+  const nR = S.pp.n_recoge, nD = S.pp.n_deja, kR = run.k % Math.max(nR, 1), kD = run.k % Math.max(nD, 1);
+  const a = pts.find(q => q.t === 'recoge' && q.p0), b = pts.find(q => q.t === 'deja' && q.p0);
+  if (a && b) { const s1 = P(a.x, a.y, a.z), s2 = P(b.x, b.y, b.z); ctx.strokeStyle = col.tenue; ctx.lineWidth = 1; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(s1[0], s1[1]); ctx.lineTo(s2[0], s2[1]); ctx.stroke(); ctx.setLineDash([]); }
+  pts.forEach(q => {
+    const c = q.t === 'recoge' ? col.tinta : col.verde, s = P(q.x, q.y, q.z), actual = act && q.n === (q.t === 'recoge' ? kR : kD), r = q.p0 ? 7 : 4.5;
+    ctx.strokeStyle = c; ctx.fillStyle = c + (actual ? 'AA' : '33'); ctx.lineWidth = actual ? 3 : 1.8;
+    ctx.beginPath(); if (q.t === 'recoge') ctx.arc(s[0], s[1], r, 0, 7); else ctx.rect(s[0] - r, s[1] - r, 2 * r, 2 * r); ctx.fill(); ctx.stroke();
+    if (q.p0) { ctx.font = '600 12px ' + getComputedStyle(document.body).fontFamily; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; const et = q.t === 'recoge' ? 'recogida' : 'depósito';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = col.tablero; ctx.strokeText(et, s[0] + 11, s[1] - 9); ctx.fillStyle = c; ctx.fillText(et, s[0] + 11, s[1] - 9); ctx.font = f; }
+  });
+}
+// dibuja el robot con una proyección P(x,y,z)->[sx,sy]; k = px/mm
+function robot(P2, P3, k) {
+  const B = S.brazos, pr = P3 || ((x, y, z) => P2(x, y)); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // base
+  ctx.strokeStyle = col.tenue; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * 2 * Math.PI, q = pr(86.5 * Math.cos(a), 86.5 * Math.sin(a), 0); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke();
+  // efector
+  ctx.beginPath(); B.forEach((b, i) => { const q = pr(b[2][0], b[2][1], b[2][2]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fillStyle = col.tinta + '30'; ctx.fill(); ctx.strokeStyle = col.tinta; ctx.lineWidth = 1.5; ctx.stroke();
+  B.forEach(b => {
+    const a = pr(b[0][0], b[0][1], b[0][2]), j = pr(b[1][0], b[1][1], b[1][2]), e = pr(b[2][0], b[2][1], b[2][2]);
+    ctx.strokeStyle = col.tinta; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(j[0], j[1]); ctx.stroke();
+    ctx.strokeStyle = col.tenue; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(j[0], j[1]); ctx.lineTo(e[0], e[1]); ctx.stroke();
+    ctx.fillStyle = col.tablero; ctx.strokeStyle = col.tinta; ctx.lineWidth = 1.5; [a, j, e].forEach((q, n) => { ctx.beginPath(); ctx.arc(q[0], q[1], n === 0 ? 5 : 3.5, 0, 7); ctx.fill(); ctx.stroke(); });
+  });
+  // lápiz y punta
+  const r = S.real, tcp = pr(r[0], r[1], r[2]), tip = pr(r[0], r[1], r[2] - S.lapiz_mm);
+  if (S.lapiz_mm > 0.5) { ctx.strokeStyle = col.tinta; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tcp[0], tcp[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke(); }
+  const t = col.rojo;
+  ctx.strokeStyle = t; ctx.fillStyle = t; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(tip[0], tip[1], 6, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(tip[0], tip[1], 2.2, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(tip[0] - 13, tip[1]); ctx.lineTo(tip[0] - 8, tip[1]); ctx.moveTo(tip[0] + 8, tip[1]); ctx.lineTo(tip[0] + 13, tip[1]); ctx.moveTo(tip[0], tip[1] - 13); ctx.lineTo(tip[0], tip[1] - 8); ctx.moveTo(tip[0], tip[1] + 8); ctx.lineTo(tip[0], tip[1] + 13); ctx.stroke();
+  ctx.lineCap = 'butt';
+}
+function proj3() { const c = cam.d3; if (c.k == null) c.k = Math.min(W, Hh) / 640; const cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch); return (x, y, z) => { const u = x * cy - y * sy, w = x * sy + y * cy; return [W / 2 + c.k * u, Hh / 2 - c.k * ((z - c.cz) * cp + w * sp)]; }; }
+function vista3d() {
+  const P = proj3(), zp = G.z_ref, zt = G.z_ref;
+  const lineas = (pts, z, cs, ls, cerrar, fill) => { if (!pts.length) return; ctx.beginPath(); pts.forEach((p, i) => { const q = P(p[0], p[1], z); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); if (cerrar) ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } ctx.strokeStyle = cs; ctx.lineWidth = ls; ctx.stroke(); };
+  // plano de referencia del alcance: rejilla de 50 mm
+  ctx.strokeStyle = col.linea; ctx.lineWidth = 1; ctx.beginPath(); for (let v = -300; v <= 300; v += 50) { let a = P(v, -300, zp), b = P(v, 300, zp); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); a = P(-300, v, zp); b = P(300, v, zp); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } ctx.stroke();
+  lineas(G.borde, zt, col.teal, 1.5, true, col.teal + '14');
+  marcasPP((x, y, z) => P(x, y, z));
+  // ejes del robot
+  ctx.strokeStyle = col.tenue; ctx.lineWidth = 1; ctx.beginPath(); let a = P(0, 0, 0), b = P(0, 0, zp - 20); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  if (S) robot(null, P, cam.d3.k);
+}
+function vistaLateral() {
+  const c = cam[vista], esFrente = vista === 'frente'; if (c.k == null) { c.k = Math.min((W - 40) / 640, (Hh - 40) / 520); c.cx = 0; c.cz = -235; }
+  const X = h => W / 2 + (h - c.cx) * c.k, Z = z => Hh / 2 - (z - c.cz) * c.k, h = esFrente ? 0 : 1, zt = G.z_ref;
+  ctx.font = '11px ' + getComputedStyle(document.body).fontFamily; ctx.fillStyle = col.tenue; ctx.strokeStyle = col.linea; ctx.lineWidth = 1; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  for (let z = 0; z >= -500; z -= 50) { ctx.globalAlpha = z % 100 === 0 ? 0.9 : 0.45; ctx.beginPath(); ctx.moveTo(30, Z(z)); ctx.lineTo(W, Z(z)); ctx.stroke(); ctx.globalAlpha = 1; if (z % 100 === 0) ctx.fillText(String(z).replace('-', MENOS), 3, Z(z)); }
+  for (let v = -300; v <= 300; v += 50) { ctx.globalAlpha = v % 100 === 0 ? 0.9 : 0.45; ctx.beginPath(); ctx.moveTo(X(v), 0); ctx.lineTo(X(v), Hh); ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.strokeStyle = col.tenue; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(30, Z(0)); ctx.lineTo(W, Z(0)); ctx.stroke(); ctx.setLineDash([]); ctx.fillText('plano de los motores (z = 0)', 40, Z(0) - 9);
+  if (G.borde.length) { const v = G.borde.map(p => p[h]); ctx.strokeStyle = col.teal; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X(Math.min(...v)), Z(zt)); ctx.lineTo(X(Math.max(...v)), Z(zt)); ctx.stroke(); ctx.fillStyle = col.teal; ctx.fillText('alcance a z = ' + zt.toFixed(0).replace('-', MENOS) + ' mm', 40, Z(zt) + 12); }
+  marcasPP((x, y, z) => [X(h ? y : x), Z(z)]);
+  if (S) robot(null, (x, y, z) => [X(h ? y : x), Z(z)], c.k);
+}
+function loop() {
+  if (dirty || (G.peor && vista === 'planta')) {
+    dirty = false; ajustaCanvas(); if (!col) col = colores(); ctx.clearRect(0, 0, W, Hh); ctx.fillStyle = col.tablero; ctx.fillRect(0, 0, W, Hh);
+    try { if (vista === 'planta') planta(); else if (vista === 'd3') vista3d(); else vistaLateral(); } catch (e) { console.error(e); }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+sondea(); cargaDatos();
+</script>
+</body>
+</html>

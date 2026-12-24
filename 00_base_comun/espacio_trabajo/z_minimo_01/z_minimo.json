@@ -1,0 +1,7 @@
+{
+  "descripcion": "Punto más bajo que el efector puede alcanzar (marcado a mano por el operador, 16/12/2026). z del TCP por FK de los encoders, con el cero del homing (home = 0, 0, -213.751).",
+  "z_tcp_minimo_mm": -437.106,
+  "xy_en_el_punto_mm": [7.177, -24.6],
+  "cuentas_encoder": [-2041, -2233, -2187],
+  "nota": "Medido con el efector sujeto a mano en un punto no centrado: es el límite en ese punto. El límite en otros puntos de x,y puede ser distinto."
+}

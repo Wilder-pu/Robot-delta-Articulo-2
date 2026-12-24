@@ -1,0 +1,18 @@
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -1, -1]).
+  M1 escalón +150: {'sobreimpulso_cuentas': 16.0, 't_asent_s': 2.254, 'error_final': -1.0, 'error_seg_max': 17.0}
+  M1 escalón -150: {'sobreimpulso_cuentas': 0.0, 't_asent_s': 2.321, 'error_final': -1.0, 'error_seg_max': 17.0}
+  M1 escalón  +50: {'sobreimpulso_cuentas': 17.0, 't_asent_s': 2.252, 'error_final': 0.0, 'error_seg_max': 20.0}
+  M1 escalón  -50: {'sobreimpulso_cuentas': 0.0, 't_asent_s': 2.207, 'error_final': -2.0, 'error_seg_max': 18.0}
+  M1 seno: {'rms': 5.81, 'max': 24.0, 'err_seg_max': 24.0, 'u_max_sps': 6187.0}
+  M2 escalón +150: {'sobreimpulso_cuentas': 17.0, 't_asent_s': 2.318, 'error_final': -1.0, 'error_seg_max': 19.0}
+  M2 escalón -150: {'sobreimpulso_cuentas': 0.0, 't_asent_s': 2.271, 'error_final': -1.0, 'error_seg_max': 26.0}
+  M2 escalón  +50: {'sobreimpulso_cuentas': 23.0, 't_asent_s': 2.197, 'error_final': -2.0, 'error_seg_max': 24.0}
+  M2 escalón  -50: {'sobreimpulso_cuentas': 0.0, 't_asent_s': 2.268, 'error_final': -1.0, 'error_seg_max': 21.0}
+  M2 seno: {'rms': 7.38, 'max': 28.0, 'err_seg_max': 28.0, 'u_max_sps': 6068.0}
+  M3 escalón +150: {'sobreimpulso_cuentas': 17.0, 't_asent_s': 2.299, 'error_final': -2.0, 'error_seg_max': 19.0}
+  M3 escalón -150: {'sobreimpulso_cuentas': 0.0, 't_asent_s': 2.272, 'error_final': -1.0, 'error_seg_max': 22.0}
+  M3 escalón  +50: {'sobreimpulso_cuentas': 9.0, 't_asent_s': 2.035, 'error_final': -2.0, 'error_seg_max': 9.0}
+  M3 escalón  -50: {'sobreimpulso_cuentas': 0.0, 't_asent_s': 2.216, 'error_final': 1.0, 'error_seg_max': 23.0}
+  M3 seno: {'rms': 5.87, 'max': 31.0, 'err_seg_max': 31.0, 'u_max_sps': 6266.0}

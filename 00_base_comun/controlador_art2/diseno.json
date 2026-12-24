@@ -1,0 +1,27 @@
+{
+ "ganancias": {
+  "kpp": 28.8458,
+  "kdp": 0.2916,
+  "kpv": 0.054,
+  "kiv": 0.0,
+  "alfa": 0.8807,
+  "beta": 0.0737,
+  "vmax": 3500.0,
+  "slew": 60000.0
+ },
+ "error_rms_cuentas": [
+  0.15,
+  0.29,
+  0.16
+ ],
+ "ms": 1.59,
+ "lazo_alta_frecuencia": 0.299,
+ "ruido_max": 93.1,
+ "v_pico_ref_cps": 2281,
+ "a_pico_ref_cps2": 27876,
+ "error_rms_sin_correccion_cuentas": [
+  1.78,
+  1.78,
+  1.89
+ ]
+}

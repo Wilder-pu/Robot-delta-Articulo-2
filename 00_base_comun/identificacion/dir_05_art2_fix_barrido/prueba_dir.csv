@@ -1,0 +1,13 @@
+motor,condicion,vaivenes,cambio_desfase_cuentas
+1,tick1,100,1.0
+1,tick2,100,0.0
+1,tick3,100,0.0
+1,tick4,100,0.0
+2,tick1,100,1.0
+2,tick2,100,0.0
+2,tick3,100,0.0
+2,tick4,100,0.0
+3,tick1,100,0.0
+3,tick2,100,0.0
+3,tick3,100,0.0
+3,tick4,100,0.0

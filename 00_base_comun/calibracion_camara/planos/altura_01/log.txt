@@ -1,0 +1,59 @@
+[23:35:39] conectando 
+[23:35:43] homing 
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+[23:35:46] esperando_LISTO {'homing': 'Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -1, 0]).', 'mensaje': 'Homing hecho. Con LISTO se deshabilitan los drivers.'}
+[23:36:22] libre {'mensaje': 'Drivers deshabilitados: baja el efector a mano.'}
+[23:36:22] libre {'cuentas': [0, -1, 0], 'xyz_rel_mm': [-0.03, -0.05, -0.02]}
+[23:36:23] libre {'cuentas': [-22, -36, -28], 'xyz_rel_mm': [-0.06, -0.73, -1.53]}
+[23:36:23] libre {'cuentas': [-22, -37, -28], 'xyz_rel_mm': [-0.09, -0.78, -1.54]}
+[23:36:24] libre {'cuentas': [-29, -45, -47], 'xyz_rel_mm': [0.61, -0.84, -2.16]}
+[23:36:24] libre {'cuentas': [-356, -454, -486], 'xyz_rel_mm': [6.6, -6.89, -29.35]}
+[23:36:25] libre {'cuentas': [-520, -610, -630], 'xyz_rel_mm': [5.85, -6.99, -43.32]}
+[23:36:25] libre {'cuentas': [-681, -778, -794], 'xyz_rel_mm': [6.39, -8.31, -59.95]}
+[23:36:26] libre {'cuentas': [-779, -875, -892], 'xyz_rel_mm': [6.8, -8.68, -70.66]}
+[23:36:26] libre {'cuentas': [-965, -1064, -1082], 'xyz_rel_mm': [7.78, -9.85, -92.7]}
+[23:36:27] libre {'cuentas': [-1117, -1215, -1226], 'xyz_rel_mm': [7.4, -10.44, -111.16]}
+[23:36:27] libre {'cuentas': [-1231, -1342, -1334], 'xyz_rel_mm': [6.12, -12.41, -125.89]}
+[23:36:28] libre {'cuentas': [-1351, -1467, -1501], 'xyz_rel_mm': [12.52, -13.56, -143.21]}
+[23:36:28] libre {'cuentas': [-1438, -1545, -1591], 'xyz_rel_mm': [13.93, -12.82, -153.97]}
+[23:36:29] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:30] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:30] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:31] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:31] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:32] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:32] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:33] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:33] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:34] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:34] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:35] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:35] marca {'etiqueta': 'toque1', 'dz_mm': -161.418}
+[23:36:35] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:36] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:36] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:37] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:37] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:38] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:38] marca {'etiqueta': 'toque2', 'dz_mm': -161.418}
+[23:36:38] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:39] libre {'cuentas': [-1523, -1594, -1630], 'xyz_rel_mm': [10.18, -8.68, -161.46]}
+[23:36:39] libre {'cuentas': [-1523, -1594, -1630], 'xyz_rel_mm': [10.18, -8.68, -161.46]}
+[23:36:40] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:40] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:41] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:41] marca {'etiqueta': 'toque3', 'dz_mm': -161.418}
+[23:36:41] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:42] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:42] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:43] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:43] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:44] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:44] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:45] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:45] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:46] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:46] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:47] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:47] libre {'cuentas': [-1522, -1594, -1630], 'xyz_rel_mm': [10.25, -8.8, -161.42]}
+[23:36:48] completo 

@@ -1,0 +1,7 @@
+{
+  "vel_jog": 0.04,
+  "lapiz": 0.0,
+  "paso_jog": 20.0,
+  "ctrl": "mpc",
+  "v": 2
+}

@@ -1,0 +1,31 @@
+# Servicio de systemd: al encender la Raspberry arranca SOLO todo lo que hace funcionar el robot:
+#   servidor web para la tableta y conexión con la STM32. El homing automático depende de robot_config.json.
+# Lo instala instalar.sh (rellena @USUARIO@, @CARPETA@, @OPCIONES@ y @GRUPOS@: dialout para la STM32 e i2c para la IMU BNO055).
+#   Ver el estado:   systemctl status delta-rpi5          Ver el registro:   journalctl -u delta-rpi5 -f
+#   Reiniciar:       sudo systemctl restart delta-rpi5    Parar:             sudo systemctl stop delta-rpi5
+[Unit]
+Description=Delta - robot (servidor web para la tableta, STM32, pick and place)
+# NO espera a la red: el servidor escucha en todas las interfaces y la del punto Wi-Fi aparece sola cuando NetworkManager la levanta; el robot no depende de ella.
+After=local-fs.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USUARIO@
+WorkingDirectory=@CARPETA@
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 @CARPETA@/servidor.py --puerto auto @OPCIONES@
+SupplementaryGroups=@GRUPOS@
+# prioridad algo mayor para que el ciclo de control de 20 ms no se atrase si la Raspberry hace otras cosas
+Nice=-5
+# si el programa se cae por cualquier motivo, vuelve a arrancar solo (el homing solo se ejecuta si está configurado como automático)
+Restart=always
+RestartSec=2
+# al parar, el servidor recibe SIGTERM, cierra el puerto (la STM32 apaga la bomba y cierra la valvula) y los motores quedan sujetando
+KillSignal=SIGTERM
+TimeoutStopSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

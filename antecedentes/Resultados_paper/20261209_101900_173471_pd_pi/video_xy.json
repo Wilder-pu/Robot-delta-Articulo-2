@@ -1,0 +1,62 @@
+{
+  "video": "video_camara.avi",
+  "muestras": 55,
+  "lado_mm": 10,
+  "cobertura_s": [
+    19.9,
+    24.866666666666667
+  ],
+  "esquinas": [
+    [
+      256.0,
+      113.0
+    ],
+    [
+      244.0,
+      128.0
+    ],
+    [
+      260.0,
+      141.0
+    ],
+    [
+      272.0,
+      125.0
+    ]
+  ],
+  "recorrido_mm": 393.9025861476588,
+  "calibracion": {
+    "metodo": "escala_mediana_del_marcador",
+    "escala_equivalente_mm_por_pixel": [
+      0.49280199354744414,
+      0.49280199354744414
+    ],
+    "mediana_mm_por_pixel": 0.49280199354744414,
+    "escala_u_mm_por_pixel": [
+      0.49280199354744414,
+      0.49280199354744414
+    ],
+    "escala_v_mm_por_pixel": [
+      0.49280199354744414,
+      0.49280199354744414
+    ]
+  },
+  "espacio": "XY relativo al primer punto negro, alineado a la referencia",
+  "sincronizacion": "inicio de referencia del banco y reloj de captura",
+  "resolucion_px": [
+    640,
+    480
+  ],
+  "fotogramas_descartados": 95,
+  "comparacion": {
+    "rms_mm": 3.049487303221868,
+    "pico_mm": 7.061598403464029,
+    "p95_mm": 5.4792610167189775,
+    "muestras": 55,
+    "video_t0_s": 19.879334688186646,
+    "cobertura_s": [
+      0.02066531181335307,
+      4.987331978480022
+    ]
+  }
+}

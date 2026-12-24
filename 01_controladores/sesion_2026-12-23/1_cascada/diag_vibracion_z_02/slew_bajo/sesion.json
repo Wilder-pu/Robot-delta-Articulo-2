@@ -1,0 +1,32 @@
+{
+ "plan": "/tmp/claude-1000/s/694656383212/scratchpad/plan1.csv",
+ "ganancias": {
+  "kpp": 28.8458,
+  "kdp": 0.2916,
+  "kpv": 0.054,
+  "kiv": 0.0,
+  "alfa": 0.8807,
+  "beta": 0.0737,
+  "vmax": 3500.0,
+  "slew": 15000
+ },
+ "nota": "diagn\u00f3stico slew_bajo",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "V_002",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1046,
+    "p95": 0.2111,
+    "max": 0.3184,
+    "n": 295
+   },
+   "contorno_camara_mm": null,
+   "latencia_camara_s": null,
+   "brecha_contorno_rms_mm": null,
+   "deteccion_fraccion": 0.0
+  }
+ ],
+ "terminado_utc": "2026-12-23T18:09:00.312013+00:00"
+}

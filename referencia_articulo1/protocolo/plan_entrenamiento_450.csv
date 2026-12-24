@@ -1,0 +1,9 @@
+id,sesion,orden,modo,figura,v_mm_s,carga_g,replica,z_mm,tipo
+E_007,0,1,cerrado,circulo_R50,450,0,1,-350,entrenamiento
+E_008,0,2,abierto,circulo_R50,450,0,1,-350,entrenamiento
+E_009,0,3,cerrado,cuadrado_100,450,0,1,-350,entrenamiento
+E_010,0,4,abierto,cuadrado_100,450,0,1,-350,entrenamiento
+E_011,0,5,cerrado,hexagono_100,450,0,1,-350,entrenamiento
+E_012,0,6,abierto,hexagono_100,450,0,1,-350,entrenamiento
+E_013,0,7,cerrado,estrella_R50,450,0,1,-350,entrenamiento
+E_014,0,8,abierto,estrella_R50,450,0,1,-350,entrenamiento

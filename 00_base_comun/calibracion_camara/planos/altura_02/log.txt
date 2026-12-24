@@ -1,0 +1,49 @@
+[23:42:36] conectando 
+[23:42:40] homing 
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+[23:42:44] esperando_LISTO {'homing': 'Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-1, 1, 0]).', 'mensaje': 'Homing hecho. Con LISTO se deshabilitan los drivers.'}
+[23:43:17] libre {'mensaje': 'Drivers deshabilitados: baja el efector a mano.'}
+[23:43:17] libre {'cuentas': [0, 0, 0], 'xyz_rel_mm': [0.0, 0.0, 0.0]}
+[23:43:18] libre {'cuentas': [-31, -30, -21], 'xyz_rel_mm': [-0.57, 0.05, -1.45]}
+[23:43:18] libre {'cuentas': [-32, -39, -28], 'xyz_rel_mm': [-0.45, -0.37, -1.76]}
+[23:43:19] libre {'cuentas': [-210, -229, -204], 'xyz_rel_mm': [-1.08, -1.15, -12.88]}
+[23:43:20] libre {'cuentas': [-329, -390, -365], 'xyz_rel_mm': [0.42, -4.1, -23.68]}
+[23:43:20] libre {'cuentas': [-339, -449, -501], 'xyz_rel_mm': [8.71, -7.71, -29.09]}
+[23:43:21] libre {'cuentas': [-461, -581, -613], 'xyz_rel_mm': [8.1, -9.11, -39.91]}
+[23:43:21] libre {'cuentas': [-516, -650, -704], 'xyz_rel_mm': [11.14, -10.61, -46.64]}
+[23:43:22] libre {'cuentas': [-891, -903, -907], 'xyz_rel_mm': [1.08, -1.12, -76.74]}
+[23:43:22] libre {'cuentas': [-890, -916, -957], 'xyz_rel_mm': [5.89, -2.44, -79.07]}
+[23:43:23] libre {'cuentas': [-893, -920, -962], 'xyz_rel_mm': [6.07, -2.54, -79.54]}
+[23:43:23] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:24] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:24] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:25] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:25] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:26] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:26] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:27] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:27] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:28] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:28] marca {'etiqueta': 'toque1', 'dz_mm': -79.495}
+[23:43:28] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:29] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:29] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:30] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:30] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:31] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:31] marca {'etiqueta': 'toque2', 'dz_mm': -79.495}
+[23:43:31] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:32] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:32] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:33] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:33] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:34] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:34] marca {'etiqueta': 'toque3', 'dz_mm': -79.495}
+[23:43:34] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:35] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:35] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:36] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:36] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:37] libre {'cuentas': [-892, -920, -962], 'xyz_rel_mm': [6.12, -2.64, -79.5]}
+[23:43:37] completo 

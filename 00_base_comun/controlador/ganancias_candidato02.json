@@ -1,0 +1,11 @@
+{
+ "kpp": 10.0,
+ "kdp": 0.0,
+ "kpv": 0.0,
+ "kiv": 0.0,
+ "alfa": 0.4,
+ "beta": 0.1,
+ "slew": 40000.0,
+ "vmax": 2500.0,
+ "nota": "CONGELADO 18/12/2026 (ver CONGELADO_fase2.md). Candidato 02 de DISENIO_02.md. Cualquier cambio exige nueva versi\u00f3n y repetir el entrenamiento."
+}

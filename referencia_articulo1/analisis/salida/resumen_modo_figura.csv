@@ -1,0 +1,9 @@
+modo,figura,contorno_camara_mm_rms,contorno_fk_mm_rms,seguimiento_temporal_fk_mm_rms
+abierto,circulo_R50,2.19,1.326,2.002
+abierto,cuadrado_100,2.107,1.59,2.262
+abierto,estrella_R50,2.102,1.26,1.903
+abierto,hexagono_100,2.025,1.413,2.037
+cerrado,circulo_R50,1.383,0.286,0.315
+cerrado,cuadrado_100,1.265,0.184,0.323
+cerrado,estrella_R50,1.535,0.144,0.323
+cerrado,hexagono_100,1.338,0.198,0.335

@@ -1,0 +1,100 @@
+{
+  "perfil": "H7",
+  "pasadas": [],
+  "eventos": [
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 1562 pasos, final ACTIVADO",
+    "M2: 1561 pasos, final ACTIVADO",
+    "M3: 1577 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 394 pasos, liberado",
+    "M2: 395 pasos, liberado",
+    "M3: 401 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 391 pasos, final ACTIVADO",
+    "M2: 393 pasos, final ACTIVADO",
+    "M3: 395 pasos, final ACTIVADO",
+    "HOMING COMPLETADO"
+  ],
+  "estado": "incompleto",
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "metodo": {
+    "dt_s": 0.02,
+    "recorrido_horizontal_mm": 100,
+    "banda_hz": [
+      4,
+      35
+    ],
+    "centro_mm": [
+      1.3877787807814457e-14,
+      0.0,
+      -249.0209947244547
+    ],
+    "orden": [
+      [
+        "x",
+        155
+      ],
+      [
+        "y",
+        155
+      ],
+      [
+        "x",
+        160
+      ],
+      [
+        "y",
+        160
+      ],
+      [
+        "x",
+        165
+      ],
+      [
+        "y",
+        165
+      ],
+      [
+        "x",
+        170
+      ],
+      [
+        "y",
+        170
+      ]
+    ],
+    "posiciones_mm": [
+      0,
+      -50,
+      50,
+      -50,
+      0
+    ],
+    "techo_quintico_mm_s": 234,
+    "tolerancia_rms_mm": 0.55,
+    "tolerancia_pico_mm": 1.5,
+    "tolerancia_recorrido_mm": 1.0
+  },
+  "error": "Cobertura de IMU insuficiente",
+  "estado_final": "st -1551 -1555 -1562 23 0 1 0 1 0 0 -498 -499 -497 0 0 1",
+  "errores_imu": 0
+}

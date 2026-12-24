@@ -1,0 +1,77 @@
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -1]).
+control inicio: desfase [-5.7, -17.0, 0.1]  cámara (-2.18, -1.18) mm
+M1  4 Hz  ganancia  0.98  cambio de desfase +1.0 cuentas
+M1  5 Hz  ganancia  0.98  cambio de desfase +0.0 cuentas
+M1  6 Hz  ganancia  0.99  cambio de desfase +0.0 cuentas
+M1  7 Hz  ganancia  1.00  cambio de desfase +0.0 cuentas
+M1  8 Hz  ganancia  1.02  cambio de desfase +0.0 cuentas
+M1  9 Hz  ganancia  1.05  cambio de desfase +0.0 cuentas
+M1 10 Hz  ganancia  1.05  cambio de desfase +0.0 cuentas
+M1 11 Hz  ganancia  1.12  cambio de desfase +0.0 cuentas
+M1 12 Hz  ganancia  1.23  cambio de desfase +4.0 cuentas
+M1 13 Hz  ganancia  1.41  cambio de desfase +1.0 cuentas
+M1 14 Hz  ganancia  1.52  cambio de desfase +0.0 cuentas
+M1 15 Hz  ganancia  1.38  cambio de desfase +5.0 cuentas
+M1 16 Hz  ganancia  0.76  cambio de desfase +0.0 cuentas
+M1 17 Hz  ganancia  0.72  cambio de desfase +0.0 cuentas
+M1 18 Hz  ganancia  0.71  cambio de desfase +0.0 cuentas
+M1 19 Hz  ganancia  0.73  cambio de desfase +2.0 cuentas
+M1 20 Hz  ganancia  0.76  cambio de desfase +0.0 cuentas
+M1 21 Hz  ganancia  0.76  cambio de desfase +2.0 cuentas
+M1 22 Hz  ganancia  0.80  cambio de desfase +4.0 cuentas
+M1 23 Hz  ganancia  0.83  cambio de desfase +1.0 cuentas
+M1 24 Hz  ganancia  0.87  cambio de desfase +10.0 cuentas
+M1 25 Hz  ganancia  1.00  cambio de desfase +0.0 cuentas
+control tras M1: desfase [25.4, -17.0, 0.1]  cámara (-2.26, -1.22) mm
+M2  4 Hz  ganancia  1.03  cambio de desfase +1.0 cuentas
+M2  5 Hz  ganancia  1.04  cambio de desfase +0.0 cuentas
+M2  6 Hz  ganancia  1.05  cambio de desfase +0.0 cuentas
+M2  7 Hz  ganancia  1.07  cambio de desfase +0.0 cuentas
+M2  8 Hz  ganancia  1.09  cambio de desfase +0.0 cuentas
+M2  9 Hz  ganancia  1.14  cambio de desfase +0.0 cuentas
+M2 10 Hz  ganancia  1.16  cambio de desfase +0.0 cuentas
+M2 11 Hz  ganancia  1.28  cambio de desfase +0.0 cuentas
+M2 12 Hz  ganancia  1.49  cambio de desfase +4.0 cuentas
+M2 13 Hz  ganancia  1.26  cambio de desfase +1.0 cuentas
+M2 14 Hz  ganancia  0.93  cambio de desfase +0.0 cuentas
+M2 15 Hz  ganancia  0.72  cambio de desfase +6.0 cuentas
+M2 16 Hz  ganancia  0.64  cambio de desfase +0.0 cuentas
+M2 17 Hz  ganancia  0.66  cambio de desfase +0.0 cuentas
+M2 18 Hz  ganancia  0.69  cambio de desfase +0.0 cuentas
+M2 19 Hz  ganancia  0.75  cambio de desfase +1.0 cuentas
+M2 20 Hz  ganancia  0.79  cambio de desfase +0.0 cuentas
+M2 21 Hz  ganancia  0.82  cambio de desfase +2.0 cuentas
+M2 22 Hz  ganancia  0.85  cambio de desfase +5.0 cuentas
+M2 23 Hz  ganancia  0.90  cambio de desfase +2.0 cuentas
+M2 24 Hz  ganancia  0.94  cambio de desfase +9.0 cuentas
+M2 25 Hz  ganancia  0.99  cambio de desfase +0.0 cuentas
+control tras M2: desfase [24.4, 14.1, 0.1]  cámara (-2.27, -1.24) mm
+M3  4 Hz  ganancia  0.99  cambio de desfase +0.0 cuentas
+M3  5 Hz  ganancia  0.99  cambio de desfase +0.0 cuentas
+M3  6 Hz  ganancia  0.99  cambio de desfase +0.0 cuentas
+M3  7 Hz  ganancia  1.00  cambio de desfase +0.0 cuentas
+M3  8 Hz  ganancia  1.02  cambio de desfase +0.0 cuentas
+M3  9 Hz  ganancia  1.05  cambio de desfase +0.0 cuentas
+M3 10 Hz  ganancia  1.06  cambio de desfase +0.0 cuentas
+M3 11 Hz  ganancia  1.14  cambio de desfase +0.0 cuentas
+M3 12 Hz  ganancia  1.23  cambio de desfase +4.0 cuentas
+M3 13 Hz  ganancia  1.34  cambio de desfase +1.0 cuentas
+M3 14 Hz  ganancia  1.42  cambio de desfase +0.0 cuentas
+M3 15 Hz  ganancia  0.83  cambio de desfase +5.0 cuentas
+M3 16 Hz  ganancia  0.72  cambio de desfase +0.0 cuentas
+M3 17 Hz  ganancia  0.67  cambio de desfase +0.0 cuentas
+M3 18 Hz  ganancia  0.73  cambio de desfase +0.0 cuentas
+M3 19 Hz  ganancia  0.75  cambio de desfase +1.0 cuentas
+M3 20 Hz  ganancia  0.77  cambio de desfase +0.0 cuentas
+M3 21 Hz  ganancia  0.80  cambio de desfase +2.0 cuentas
+M3 22 Hz  ganancia  0.84  cambio de desfase +4.0 cuentas
+M3 23 Hz  ganancia  0.90  cambio de desfase +1.0 cuentas
+M3 24 Hz  ganancia  0.98  cambio de desfase +10.0 cuentas
+M3 25 Hz  ganancia  1.07  cambio de desfase +0.0 cuentas
+control tras M3: desfase [24.4, 13.1, 29.9]  cámara (-2.57, -1.23) mm
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+homing final, cuentas en los finales antes de fijar el cero: [-2, -2, -2] 

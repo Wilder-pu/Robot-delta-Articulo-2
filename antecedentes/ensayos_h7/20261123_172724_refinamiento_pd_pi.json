@@ -1,0 +1,350 @@
+{
+  "perfiles": {
+    "actual": [
+      10,
+      0.05,
+      0.2,
+      1.2
+    ],
+    "H4": [
+      10,
+      0,
+      0.2,
+      1.2
+    ],
+    "H5": [
+      8,
+      0.02,
+      0.15,
+      0.8
+    ],
+    "H6": [
+      11,
+      0.025,
+      0.17,
+      1.0
+    ]
+  },
+  "claves": [
+    "kpp",
+    "kdp",
+    "kpv",
+    "kiv"
+  ],
+  "resultados": [
+    {
+      "pasada": 1,
+      "perfil": "actual",
+      "total": 1.9125117164875487,
+      "movimiento": 2.147575097839453,
+      "asentamiento": 0.5428219903805216,
+      "error_mm": 0.05490600090683283
+    },
+    {
+      "pasada": 2,
+      "perfil": "H4",
+      "total": 1.4590559143305102,
+      "movimiento": 1.641310588086543,
+      "asentamiento": 0.37107066858460475,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 3,
+      "perfil": "H5",
+      "total": 1.5135975261778043,
+      "movimiento": 1.676167993589906,
+      "asentamiento": 0.6809294490583628,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 4,
+      "perfil": "H6",
+      "total": 1.9393120935882373,
+      "movimiento": 2.1834601576753343,
+      "asentamiento": 0.4625813390795485,
+      "error_mm": 0.05490600090683283
+    },
+    {
+      "pasada": 5,
+      "perfil": "H5",
+      "total": 1.528954968821377,
+      "movimiento": 1.7139255960134974,
+      "asentamiento": 0.4732754651083221,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 6,
+      "perfil": "H6",
+      "total": 2.086673006018259,
+      "movimiento": 2.3462463874846233,
+      "asentamiento": 0.5472383495784984,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 7,
+      "perfil": "H4",
+      "total": 1.6912923835386777,
+      "movimiento": 1.909573699281001,
+      "asentamiento": 0.30124632126350476,
+      "error_mm": 0.05490600090683283
+    },
+    {
+      "pasada": 8,
+      "perfil": "actual",
+      "total": 1.911025991321153,
+      "movimiento": 2.124804548854294,
+      "asentamiento": 0.7821566281888201,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 9,
+      "perfil": "H6",
+      "total": 1.8022753330972296,
+      "movimiento": 2.0277883128222904,
+      "asentamiento": 0.45230484177933783,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 10,
+      "perfil": "H4",
+      "total": 1.7342814350384663,
+      "movimiento": 1.9262081768230797,
+      "asentamiento": 0.7294479817044303,
+      "error_mm": 0.05490600090683283
+    },
+    {
+      "pasada": 11,
+      "perfil": "actual",
+      "total": 2.1725974396512355,
+      "movimiento": 2.4044608195863266,
+      "asentamiento": 0.9902166590126431,
+      "error_mm": 0.10625244255634968
+    },
+    {
+      "pasada": 12,
+      "perfil": "H5",
+      "total": 1.527774946444186,
+      "movimiento": 1.7219325308700502,
+      "asentamiento": 0.3327608778994954,
+      "error_mm": 0.05490600090683283
+    }
+  ],
+  "banda": [
+    4,
+    35
+  ],
+  "calibracion": [
+    0,
+    3,
+    0,
+    0
+  ],
+  "errores": 0,
+  "resumen_recta": {
+    "actual": {
+      "total": 1.998711715819979,
+      "movimiento": 2.2256134887600245,
+      "asentamiento": 0.771731759193995,
+      "error_max_mm": 0.10625244255634968
+    },
+    "H4": {
+      "total": 1.628209910969218,
+      "movimiento": 1.8256974880635413,
+      "asentamiento": 0.46725499051751324,
+      "error_max_mm": 0.10625244255634968
+    },
+    "H5": {
+      "total": 1.5234424804811224,
+      "movimiento": 1.7040087068244845,
+      "asentamiento": 0.4956552640220601,
+      "error_max_mm": 0.10625244255634968
+    },
+    "H6": {
+      "total": 1.9427534775679087,
+      "movimiento": 2.185831619327416,
+      "asentamiento": 0.48737484347912824,
+      "error_max_mm": 0.10625244255634968
+    }
+  },
+  "recta_mejor": "H5",
+  "resultados_cuadrado": [
+    {
+      "perfil": "H3",
+      "vuelta": 1,
+      "lado": 1,
+      "total": 5.734220242644999,
+      "movimiento": 6.354520784034856,
+      "asentamiento": 0.7371176556415202,
+      "error_final_mm": 0.08634277980495728
+    },
+    {
+      "perfil": "H3",
+      "vuelta": 1,
+      "lado": 2,
+      "total": 2.089045432353387,
+      "movimiento": 2.3050531115270694,
+      "asentamiento": 0.5204445291541447,
+      "error_final_mm": 0.08634277980494268
+    },
+    {
+      "perfil": "H3",
+      "vuelta": 1,
+      "lado": 3,
+      "total": 4.13952772965406,
+      "movimiento": 4.590310687047721,
+      "asentamiento": 0.4060428732577817,
+      "error_final_mm": 0.08930885313274496
+    },
+    {
+      "perfil": "H3",
+      "vuelta": 1,
+      "lado": 4,
+      "total": 2.740043560083018,
+      "movimiento": 3.022979690694064,
+      "asentamiento": 0.6899393965183654,
+      "error_final_mm": 0.1475483869652064
+    },
+    {
+      "perfil": "H3",
+      "vuelta": 4,
+      "lado": 1,
+      "total": 7.052813463482026,
+      "movimiento": 7.807198714315463,
+      "asentamiento": 1.1824983360297812,
+      "error_final_mm": 0.08634277980495728
+    },
+    {
+      "perfil": "H3",
+      "vuelta": 4,
+      "lado": 2,
+      "total": 2.4011610919913475,
+      "movimiento": 2.6571473808318458,
+      "asentamiento": 0.42602949465571444,
+      "error_final_mm": 0.10262434869524126
+    },
+    {
+      "perfil": "H3",
+      "vuelta": 4,
+      "lado": 3,
+      "total": 4.731940949547375,
+      "movimiento": 5.239629403846135,
+      "asentamiento": 0.7479602999366219,
+      "error_final_mm": 0.17159811450274678
+    },
+    {
+      "perfil": "H3",
+      "vuelta": 4,
+      "lado": 4,
+      "total": 2.4404819336024945,
+      "movimiento": 2.6952327460902112,
+      "asentamiento": 0.5601694199203721,
+      "error_final_mm": 0.13313546608931676
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 2,
+      "lado": 1,
+      "total": 2.584546562230088,
+      "movimiento": 2.865202068991666,
+      "asentamiento": 0.2896613770715011,
+      "error_final_mm": 0.09646803211176226
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 2,
+      "lado": 2,
+      "total": 1.4622507593295089,
+      "movimiento": 1.6203400494805764,
+      "asentamiento": 0.1912850667160773,
+      "error_final_mm": 0.10262434869524126
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 2,
+      "lado": 3,
+      "total": 1.3623036648323568,
+      "movimiento": 1.5096181774746182,
+      "asentamiento": 0.1770791686945058,
+      "error_final_mm": 0.08997645938241514
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 2,
+      "lado": 4,
+      "total": 2.358224904773458,
+      "movimiento": 2.5819426263194263,
+      "asentamiento": 0.891648282683849,
+      "error_final_mm": 0.13313546608931676
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 3,
+      "lado": 1,
+      "total": 1.5915227156334497,
+      "movimiento": 1.7599844924581216,
+      "asentamiento": 0.31321454081488154,
+      "error_final_mm": 0.08634277980495728
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 3,
+      "lado": 2,
+      "total": 1.9463409490094854,
+      "movimiento": 2.154887903566392,
+      "asentamiento": 0.31585925698905243,
+      "error_final_mm": 0.10262434869524126
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 3,
+      "lado": 3,
+      "total": 1.3003580704591204,
+      "movimiento": 1.4394516019931518,
+      "asentamiento": 0.21790212403295833,
+      "error_final_mm": 0.08930885313274496
+    },
+    {
+      "perfil": "candidato",
+      "vuelta": 3,
+      "lado": 4,
+      "total": 2.6050255898398706,
+      "movimiento": 2.8810462117223063,
+      "asentamiento": 0.5058393769744092,
+      "error_final_mm": 0.13313546608931676
+    }
+  ],
+  "resumen_cuadrado": {
+    "H3": {
+      "total": 3.9161543004198385,
+      "movimiento": 4.334009064798421,
+      "asentamiento": 0.6587752506392877,
+      "error_max_mm": 0.17159811450274678,
+      "por_lado": {
+        "1": 6.393516853063512,
+        "2": 2.245103262172367,
+        "3": 4.435734339600717,
+        "4": 2.5902627468427566
+      }
+    },
+    "candidato": {
+      "total": 1.9013216520134173,
+      "movimiento": 2.101559141500782,
+      "asentamiento": 0.36281114924715435,
+      "error_max_mm": 0.13313546608931676,
+      "por_lado": {
+        "1": 2.0880346389317688,
+        "2": 1.704295854169497,
+        "3": 1.3313308676457387,
+        "4": 2.4816252473066642
+      }
+    }
+  },
+  "csv_cuadrado": "20261123_172903_validacion_refinamiento_cuadrado.csv",
+  "seleccion": "H5",
+  "ganancias_aplicadas": {
+    "kpp": 8,
+    "kdp": 0.02,
+    "kpv": 0.15,
+    "kiv": 0.8
+  }
+}

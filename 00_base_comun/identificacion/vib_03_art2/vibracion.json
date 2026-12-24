@@ -1,0 +1,94 @@
+{
+ "v_pico": 2500.0,
+ "dt": 0.005,
+ "control": [
+  {
+   "etapa": "inicio",
+   "cuentas": [
+    -1383.0,
+    -1383.0,
+    -1381.0
+   ],
+   "desfase": [
+    -5.7,
+    -14.7,
+    1.1
+   ],
+   "camara_mm": [
+    -2.408508066356625,
+    -1.3142250033785892
+   ]
+  },
+  {
+   "etapa": "tras M1",
+   "cuentas": [
+    -1383.0,
+    -1384.0,
+    -1381.0
+   ],
+   "desfase": [
+    -4.8,
+    -20.8,
+    0.1
+   ],
+   "camara_mm": [
+    -2.6818137062528407,
+    -1.1813419375266887
+   ]
+  },
+  {
+   "etapa": "tras M2",
+   "cuentas": [
+    -1384.0,
+    -1383.0,
+    -1381.0
+   ],
+   "desfase": [
+    -5.8,
+    -19.8,
+    0.1
+   ],
+   "camara_mm": [
+    -2.454151004289969,
+    -1.0709090220475728
+   ]
+  },
+  {
+   "etapa": "tras M3",
+   "cuentas": [
+    -1384.0,
+    -1384.0,
+    -1381.0
+   ],
+   "desfase": [
+    -5.8,
+    -20.8,
+    0.1
+   ],
+   "camara_mm": [
+    -2.1000689300075757,
+    -1.035169080756663
+   ]
+  }
+ ],
+ "homing_inicial": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2]).",
+ "homing_final_info": {
+  "finales": [
+   1,
+   1,
+   1
+  ],
+  "cuentas": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2])."
+ },
+ "cuentas_en_finales_antes": [
+  -2,
+  -2,
+  -2
+ ],
+ "homing_final_error": null
+}

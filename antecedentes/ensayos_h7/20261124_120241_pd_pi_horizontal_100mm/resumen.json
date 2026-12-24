@@ -1,0 +1,41 @@
+{
+  "perfil": "H7",
+  "pasadas": [],
+  "eventos": [
+    "fase 1: aproximacion rapida",
+    "aproximando a los finales...",
+    "M1: 254 pasos, final ACTIVADO",
+    "M2: 310 pasos, final ACTIVADO",
+    "M3: 289 pasos, final ACTIVADO",
+    "retrocediendo para liberar los finales...",
+    "M1: 400 pasos, liberado",
+    "M2: 400 pasos, liberado",
+    "M3: 402 pasos, liberado",
+    "fase 2: aproximacion lenta",
+    "aproximando a los finales...",
+    "M1: 395 pasos, final ACTIVADO",
+    "M2: 395 pasos, final ACTIVADO",
+    "M3: 398 pasos, NO alcanzo el final"
+  ],
+  "estado": "incompleto",
+  "firmware": "DELTA-FW 4 tick=20000 maxsps=8000 qn=24 frac=64 ena=1 vent=1 spr=25000 enc=1 cpr=8000 idx=1 lazo=1",
+  "calibracion_imu": [
+    0,
+    3,
+    3,
+    0
+  ],
+  "ganancias": {
+    "kpp": 7.0,
+    "kdp": 0.01,
+    "kpv": 0.12,
+    "kiv": 0.6,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000.0,
+    "vmax": 2500.0
+  },
+  "error": "M3: 398 pasos, NO alcanzo el final",
+  "estado_final": "st 0 0 0 23 0 0 0 1 0 0 81 97 92 0 0 3",
+  "errores_imu": 0
+}

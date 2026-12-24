@@ -1,0 +1,8 @@
+# Regla udev para la placa STM32F4VE del Delta (USB-CDC).  La instala instalar.sh (cambia @VID@ / @PID@ por los de tu placa).
+#   - ModemManager NO debe tocar la placa (si no, le manda comandos AT al conectarla y puede mezclar el protocolo)
+#   - nombre fijo /dev/delta_stm32 (aunque aparezca como ttyACM0, ttyACM1 ...) y permiso para el grupo dialout
+# Para ver el VID:PID de tu placa:   lsusb      (una STM32 con firmware CDC suele ser 0483:5740)
+ACTION!="add|change", GOTO="delta_stm32_fin"
+SUBSYSTEM=="usb", ATTR{idVendor}=="@VID@", ATTR{idProduct}=="@PID@", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="@VID@", ATTRS{idProduct}=="@PID@", SYMLINK+="delta_stm32", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+LABEL="delta_stm32_fin"

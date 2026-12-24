@@ -1,0 +1,98 @@
+{
+  "_ayuda": "Tu hardware (lo lee servidor.py). Las opciones de la linea de comandos (--micropaso, --pasos-rev, --lapiz, ...) mandan sobre este archivo. pasos_rev = pasos por vuelta del driver (DM556 configurado a 25000 pulsos por vuelta). signo = sentido de cada motor (si un brazo sube cuando debe bajar, cambia su signo o invierte DIR+/DIR- en el driver). home_deg = angulo del brazo respecto a la pose de ensamblaje cuando toca el final de carrera (0 = pose de ensamblaje, 34.8 grados por encima de la horizontal). vmax / amax = limites de velocidad [deg/s] y aceleracion [deg/s^2] de cada articulacion.",
+  "pasos_rev": 25000,
+  "reduccion": 1.0,
+  "signo": [
+    -1,
+    -1,
+    -1
+  ],
+  "home_deg": 0.0,
+  "vmax": 90.0,
+  "amax": 400.0,
+  "espejo_y": true,
+  "_espejo_y": "Sentido de Y. true = los brazos 1 y 2 estan fisicamente al reves de como los supone el modelo (brazo 1 a -60 grados, brazo 2 a +60, brazo 3 a 180): asi la flecha de arriba mueve la punta hacia delante (+Y) y X y Z siguen igual. Si despues de cambiarlo Y sigue invertida pon false. Los puntos del pick & place que ya ensenaste se reflejan solos para que la punta vaya al mismo sitio fisico.",
+  "lapiz_mm": 0.0,
+  "_lapiz_mm": "Distancia del TCP a la punta de la herramienta (lapiz o ventosa) [mm]. --lapiz o la casilla Herramienta de la pestana Mover la cambian.",
+  "ventosa": {
+    "topologia": "venteo",
+    "viaje": 30.0,
+    "t_vacio": 0.8,
+    "t_soltar": 0.4,
+    "asentar": 0.1,
+    "vel": 0.08,
+    "vel_z": 0.03
+  },
+  "_ventosa": "Valores de fabrica del pick & place con ventosa (lo ensenado en la tableta se guarda aparte en datos/pickplace.json y manda sobre esto). topologia: 'venteo' = la valvula normalmente cerrada es el venteo de la ventosa (TOMAR = bomba ON y valvula cerrada; SOLTAR = bomba OFF y valvula abierta t_soltar); 'serie' = la valvula va entre la bomba y la ventosa (TOMAR = bomba ON y valvula abierta). viaje = mm de altura sobre el punto mas alto del ciclo; t_vacio = s de bomba encendida antes de levantar; t_soltar = s de valvula abierta al soltar; asentar = s de espera con el robot parado antes de actuar; vel / vel_z = m/s en horizontal / vertical.",
+  "arranque": {
+    "homing_auto": false,
+    "espera_potencia_s": 20,
+    "reintentos": 3,
+    "pausa_s": 5,
+    "espera_reconexion_s": 3
+  },
+  "_arranque": "Arranque automatico (lo hace el servicio al encender la Raspberry). Al conectar con la STM32, sus pines ya estan configurados y los drivers DM556 siguen DESHABILITADOS (pin ENA). homing_auto=false lo desactiva (el robot no se mueve hasta que pulses Hacer homing). espera_potencia_s = segundos que espera ANTES del homing para que energices los DM556 (0 = empezar de inmediato; si los drivers ya estaban habilitados, p. ej. se reinicio solo el programa, espera espera_reconexion_s). Despues habilita ENA y hace el homing; si falla (p. ej. aun sin potencia) reintenta 'reintentos' veces cada 'pausa_s' s con los drivers HABILITADOS; si sigue fallando se detiene y avisa. El PARO de la tableta cancela el arranque.",
+  "encoder": {
+    "cpr": 8000,
+    "montaje": "motor",
+    "signo": [
+      1,
+      1,
+      1
+    ],
+    "busca_z_pasos": 0,
+    "ventana_cuentas": 200,
+    "parar_si_error": true,
+    "refinar_con_Z": false,
+    "tol_z_cuentas": 60,
+    "cero_espera_s": 1.2,
+    "cero_tol_cuentas": 8
+  },
+  "_encoder": "CERO DE LOS ENCODERS: al terminar el homing el firmware ya fija el cero de cada encoder en el final de carrera; cero_espera_s = segundos que se espera con los brazos quietos en los finales (el rotor se asienta y el DM556 baja la corriente) antes de volver a fijar ese cero con las cuentas ya asentadas (0 = no re-fijar); si algun encoder esta a mas de cero_tol_cuentas (8 cuentas = 0.36 grados del eje) NO se re-fija y se avisa. INDICE Z DESACTIVADO: busca_z_pasos = 0 -> el homing termina en los finales de carrera (no se alejan buscando la marca Z) y el cero de los encoders es el final de carrera; no se guarda ni se compara ninguna referencia (datos/homing.json no se usa). Para volver a usarlo: busca_z_pasos = 3125 y refinar_con_Z = true. Encoders GHST58-6G2000BMP526 (2000 PPR, salida A/B/Z): la STM32 los cuenta en x4 con los temporizadores TIM3, TIM4 y TIM2 -> cpr = 8000 cuentas/vuelta del eje del motor (0.045 grados). montaje 'motor' = el encoder va en el eje del motor (no en el brazo). signo = lo que calibra el boton «Calibrar encoders» de la pestana Encoders (queda en datos/encoder.json y manda sobre este). busca_z_pasos = pasos que se busca el indice Z de cada encoder al alejarse del final de carrera (3125 pasos = 1000 cuentas = 45 grados del motor): el indice Z aparece UNA vez por vuelta del motor y el brazo solo recorre ~150 grados, asi que la marca Z tiene que caer dentro de esa ventana; si no la ve, gira el encoder respecto al eje del motor (afloja el acoplamiento, gira unos grados y aprieta) o sube el valor (maximo 6000). ventana_cuentas = error de seguimiento (cuentas) a partir del cual la STM32 PARA todo (200 = 9 grados del motor); parar_si_error=false solo avisa. refinar_con_Z: la primera vez que se ven los 3 indices Z se guarda esa posicion de homing de REFERENCIA (datos/homing.json) y en los siguientes homings el cero de los encoders se corrige con el indice Z (la repetibilidad debe medirse en la mecanica real); tol_z_cuentas = diferencia maxima con la referencia para corregir (si es mayor se avisa y no se corrige).",
+  "imu": {
+    "activa": true,
+    "bus": 1,
+    "direccion": "0x28",
+    "ejes": [
+      "x",
+      "y",
+      "z"
+    ],
+    "hz": 100
+  },
+  "_imu": "IMU BNO055 en el efector final por I2C: VIN -> 3V3 (pin 1), GND -> pin 6, SDA -> GPIO2 (pin 3), SCL -> GPIO3 (pin 5), PS0 y PS1 a GND (modo I2C), ADR a GND = 0x28 (a 3V3 = 0x29). Activa el I2C (sudo raspi-config -> Interface Options -> I2C) y, como el BNO055 estira el reloj (clock stretching), baja la velocidad del bus: en /boot/firmware/config.txt  dtparam=i2c_arm=on,i2c_arm_baudrate=50000. ejes = a que eje del robot corresponde cada eje de la IMU (con signo opcional, p. ej. [\"x\", \"-y\", \"z\"]). Se usa la aceleracion lineal (sin gravedad) a 100 Hz. Sin IMU la cascada sigue funcionando solo con los encoders.",
+  "lazo": {
+    "kpp": 20.0,
+    "kdp": 0.0,
+    "kpv": 0.4,
+    "kiv": 4.0,
+    "alfa": 0.4,
+    "beta": 0.06,
+    "slew": 40000,
+    "vmax": 2500
+  },
+  "_lazo": "Lazos de cada motor en la STM32 (1 kHz, con el encoder): PD de posicion (kpp, kdp) que da una velocidad de correccion + PI de velocidad (kpv, kiv) que da los pasos/s. alfa y beta = observador alfa-beta de posicion/velocidad del encoder; slew = limite de aceleracion de los pasos [cuentas/s2]; vmax = velocidad maxima [cuentas/s] (2500 = 18.75 rpm del motor). Tambien se cambian en vivo desde la pestana Encoders (se guardan en datos/cascada.json).",
+  "cascada": {
+    "N": 25,
+    "fn_hz": 6.0,
+    "zeta": 0.15,
+    "wp": 1.0,
+    "wv": 2.0,
+    "wa": 0.3,
+    "wj": 0.001,
+    "wc": 0.0001,
+    "wN": 4.0,
+    "vmax": 400.0,
+    "amax": 3000.0,
+    "jmax": 60000.0,
+    "sigma_a": 0.1,
+    "usar_imu": true,
+    "retardo": 3,
+    "cola": 3
+  },
+  "_cascada": "MPC del efector (cada 20 ms, horizonte N pasos): estima la posicion/velocidad REAL del efector con un filtro de Kalman por eje que mezcla los encoders (a traves de la cinematica directa) y la aceleracion de la IMU, y calcula la consigna de posicion/velocidad/aceleracion que se manda a los lazos de los motores. fn_hz y zeta = frecuencia y amortiguamiento de la estructura flexible entre los encoders y el efector (HAY QUE MEDIRLOS en tu robot: hoy son valores supuestos). wp wv wa wj wc wN = pesos del costo (posicion, velocidad, aceleracion, jerk, esfuerzo de la consigna, final); vmax [mm/s], amax [mm/s2], jmax [mm/s3] = limites de la consigna; sigma_a = ruido de la IMU [m/s2]. retardo = periodos de 20 ms entre mandar una consigna y que los motores la ejecuten = cola de la STM32 (deben ser iguales). Todo se cambia en vivo desde la pestana Control (se guarda en datos/cascada.json).",
+  "simulacion": {},
+  "_simulacion": "Solo con --puerto sim (STM32 emulada): defectos de la mecanica simulada para probar la robustez, p. ej. {\"ruido\": 1.5, \"holgura\": 1.0, \"slip\": 0.002} = ruido de los encoders [cuentas], holgura [pasos] y pasos perdidos [fraccion]. Vacio = emulacion ideal.",
+  "geometria": {},
+  "_geometria": "OPCIONAL, vacio = geometria del CAD (Rb 86.5, L1 137.746, L2 340, Re 25.786 mm). Sobrescribe medidas del robot [m]: {\"Rb\": 0.087502, \"L1\": 0.137746, \"L2\": 0.340, \"Re\": 0.025786}. Rb = radio de la base (centro -> eje del motor), L1 = brazo, L2 = antebrazo (rotula a rotula), Re = radio del efector. Tu medicion (geometria_real_delta.md) da Rb = 87.502 mm, 1 mm mas que el CAD: lo que entra en la cinematica es Rb - Re, y 1 mm de diferencia mueve la punta unos milimetros. Antes de activarlo mide la altura real de HOME y verifica home_deg (tambien cambia la posicion cartesiana de HOME); despues repite el homing y vuelve a ensenar los puntos del pick & place."
+}

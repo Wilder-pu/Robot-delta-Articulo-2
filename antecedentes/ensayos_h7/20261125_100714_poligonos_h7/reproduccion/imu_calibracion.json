@@ -1,0 +1,9 @@
+{
+  "bus": 1,
+  "direccion": 40,
+  "perfil": {
+    "acelerometro": "e8fffaffd0ff",
+    "giroscopio": "ffff01000100",
+    "radio_acelerometro": "e803"
+  }
+}
