@@ -1,9 +1,9 @@
 # Experimento final (empezado el 24/12/2026)
-Sesión 1, **bloques 1 y 2 completos: S1_001–S1_096 (96/384)**. Sigue el bloque 3 (S1_097–S1_144).
+Sesión 1, **bloques 1–3 completos: S1_001–S1_144 (144/384)**. Sigue el bloque 4 (S1_145–S1_192).
 
 Para seguir (corrida.py omite las completas), desde `codigo/`:
 
-    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s1.csv --ids S1_097,...,S1_144 --salida ../01_controladores/experimento_final/sesion_1 --verificar-xy --nota "bloque 3"
+    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s1.csv --ids S1_145,...,S1_192 --salida ../01_controladores/experimento_final/sesion_1 --verificar-xy --nota "bloque 4"
 
 Al terminar, dejar los motores sin par (enviar `E 0`). Descansar motores entre bloques.
 
@@ -31,3 +31,9 @@ S1_109 quedó incompleta ("el ciclo perdió el horizonte de envío"): cómputo d
 con Chromium abierto en la Pi desde las 10:30. No tener otros programas abiertos durante las corridas.
 Para seguir: el mismo comando con S1_097...S1_144 (omite las completas y aparta la incompleta); antes renombrar
 bloque3.log y verificacion_xy_S1_097.json con sufijo _tramo1.
+
+### Bloque 3 terminado (25/12/2026)
+Segundo tramo desde S1_109: 48/48 completas, sin eventos, detección 100 %. Medias (16 por controlador), temporal / contorno (mm) / vibración 4-35 Hz (m/s²):
+cascada 0,248 / 0,128 / 1,975; MPC sin IMU 0,636 / 0,219 / 1,990; MPC con IMU 0,612 / 0,221 / 1,919.
+Para revisar en el análisis: cómputo del MPC alto en S1_118 (máx. 27,5 ms) y S1_124 (máx. 34,4 ms), completas; Chromium estaba abierto.
+La vibración media del bloque subió en los tres controladores respecto a los bloques 1-2 (causa sin determinar).

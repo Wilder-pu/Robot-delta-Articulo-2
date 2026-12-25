@@ -60,8 +60,8 @@
     "duracion_s": 3.247595264191645,
     "parametrizacion": "quintica_v1"
   },
-  "estado": "incompleto",
-  "creado_utc": "2026-12-25T15:31:15.999010+00:00",
+  "estado": "completo",
+  "creado_utc": "2026-12-25T15:40:06.076350+00:00",
   "eventos": [],
   "calibracion_imu": [
     0,
@@ -186,7 +186,7 @@
       0.0,
       0.0
     ],
-    "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-1, -2, -2]).",
+    "cero": "Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-1, -1, -2]).",
     "reutilizado": true
   },
   "ganancias": {
@@ -222,27 +222,26 @@
     "k_perp": 9.69,
     "desfase_ref": 5
   },
-  "inicio_referencia_unix_s": 1798212680.8205135,
-  "inicio_referencia_utc": "2026-12-25T15:31:20.820513+00:00",
+  "inicio_referencia_unix_s": 1798213207.7664087,
+  "inicio_referencia_utc": "2026-12-25T15:40:07.766409+00:00",
   "huecos_cola": 0,
-  "error": "El ciclo perdió el horizonte de envío de referencias.",
   "mpc_computo_ms": {
-    "media": 12.274,
-    "p99": 27.41,
-    "max": 32.498,
-    "ciclos": 83
+    "media": 9.472,
+    "p99": 15.582,
+    "max": 19.549,
+    "ciclos": 188
   },
   "seguimiento_fk": {
-    "rms_mm": 0.4919971219090946,
-    "pico_mm": 1.1295541179123578,
-    "p95_mm": 0.8251842949145242,
-    "muestras": 81
+    "rms_mm": 0.44608326291131284,
+    "pico_mm": 0.8683091225150837,
+    "p95_mm": 0.7715053721503686,
+    "muestras": 162
   },
   "vibracion": {
-    "muestras": 130,
-    "max_hueco_s": 0.03164935111999512,
-    "pico_m_s2": 4.495887009256349,
-    "rms_4_35_m_s2": null,
-    "calidad": "cobertura insuficiente"
+    "muestras": 261,
+    "max_hueco_s": 0.02247166633605957,
+    "pico_m_s2": 4.657220200935318,
+    "rms_4_35_m_s2": 1.356901637532238,
+    "calidad": "válida"
   }
 }
