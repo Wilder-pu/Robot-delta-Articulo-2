@@ -1,9 +1,9 @@
 # Experimento final (empezado el 24/12/2026)
-**Sesión 1 completa: S1_001–S1_192 (192/384)**. Sigue la sesión 2 (plan_experimento_s2.csv, salida experimento_final/sesion_2).
+**Sesión 1 completa: S1_001–S1_192 (192/384)**. **Sesión 2, bloque 1 completo: S2_001–S2_048 (240/384)**. Sigue S2_049–S2_096.
 
 Para seguir (corrida.py omite las completas), desde `codigo/`:
 
-    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s2.csv --ids S2_001,...,S2_048 --salida ../01_controladores/experimento_final/sesion_2 --verificar-xy --nota "sesion 2, bloque 1"
+    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s2.csv --ids S2_049,...,S2_096 --salida ../01_controladores/experimento_final/sesion_2 --verificar-xy --nota "sesion 2, bloque 2"
 
 Al terminar, dejar los motores sin par (enviar `E 0`). Descansar motores entre bloques.
 
@@ -42,3 +42,7 @@ La vibración media del bloque subió en los tres controladores respecto a los b
 48/48 completas, sin eventos, detección 100 %. Medias de la sesión 1 (64 por controlador), temporal / contorno (mm) / vibración 4-35 Hz (m/s²):
 cascada 0,242 / 0,128 / 1,815; MPC sin IMU 0,644 / 0,218 / 1,886; MPC con IMU 0,622 / 0,224 / 1,831.
 Picos de cómputo del MPC en el bloque 4 (corridas completas), revisar en el análisis: S1_153, 155, 156, 174, 176, 185, 186 (máx. 33 ms). Chromium seguía abierto.
+
+## Sesión 2, bloque 1 (25/12/2026)
+48/48 completas, sin eventos, detección mínima 100%. Temporal / contorno (mm) / vibración 4-35 Hz (m/s²): PD/PI 0.242 / 0.129 / 1.774; MPC+PD/PI 0.623 / 0.217 / 1.765; MPC+PD/PI+IMU 0.658 / 0.225 / 1.754.
+Corridas con cómputo del MPC > 23 ms: S2_003, S2_038, S2_039, S2_040.

@@ -73,3 +73,7 @@ Decidido **después** de ver el espectro de las primeras 96 corridas (`analisis/
 declararlo así en el artículo. Motivo: el pico XY en 4-5 Hz parece ser el movimiento de la propia trayectoria (hipótesis sin comprobar).
 
 Descartado: filtro de trayectoria (input shaping) a 19,5 Hz; la banda 17-22 Hz es solo el 16 % de la energía XY en 4-35 Hz.
+
+**Nombres de las condiciones** (la comparación es la cascada sola frente a la misma cascada con un MPC encima):
+1. PD/PI  2. MPC + PD/PI con encoders  3. MPC + PD/PI con encoders e IMU.
+El PD/PI corre en la STM32 (1 kHz, por motor); el MPC del efector en la Pi (50 Hz), con un Kalman que estima la posición del efector.
