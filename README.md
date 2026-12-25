@@ -35,7 +35,7 @@ La banda de 8-45 Hz se fijó **después** de ver las primeras 96 corridas; por e
 | # | Tarea | Estado |
 |---|---|---|
 | 1 | Identificación, diseño y sintonía de los tres controles | Hecho |
-| 2 | Experimento de 384 corridas | **240 de 384** |
+| 2 | Experimento de 384 corridas | **288 de 384** |
 | 3 | Análisis y estadística pareada | Empezado (resultados parciales) |
 | 4 | Oscilación residual y tiempo de asentamiento al parar | Pendiente |
 | 5 | Robustez: perturbación y error en el modelo del MPC (fn ±20 %, retardo ±1 ciclo) | Pendiente |

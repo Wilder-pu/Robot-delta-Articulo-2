@@ -1,0 +1,27 @@
+{
+ "plan": "../protocolo/plan_experimento_s2.csv",
+ "ganancias": {
+  "kpp": 17.79,
+  "kdp": 0.0,
+  "kpv": 0.03715,
+  "kiv": 0.1354,
+  "alfa": 0.9465,
+  "beta": 0.1132,
+  "vmax": 3500.0,
+  "slew": 48240.0
+ },
+ "nota": "sesion 2, bloque 2",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "S2_049",
+   "estado": "incompleto",
+   "contorno_fk_mm": null,
+   "contorno_camara_mm": null,
+   "latencia_camara_s": null,
+   "brecha_contorno_rms_mm": null,
+   "deteccion_fraccion": null
+  }
+ ],
+ "terminado_utc": "2026-12-25T16:54:37.010871+00:00"
+}

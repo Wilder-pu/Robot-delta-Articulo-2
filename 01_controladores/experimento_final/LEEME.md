@@ -1,9 +1,9 @@
 # Experimento final (empezado el 24/12/2026)
-**Sesión 1 completa: S1_001–S1_192 (192/384)**. **Sesión 2, bloque 1 completo: S2_001–S2_048 (240/384)**. Sigue S2_049–S2_096.
+**Sesión 1 completa: S1_001–S1_192 (192/384)**. **Sesión 2, bloques 1 y 2 completos: S2_001–S2_096 (288/384)**. Sigue S2_097–S2_144.
 
 Para seguir (corrida.py omite las completas), desde `codigo/`:
 
-    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s2.csv --ids S2_049,...,S2_096 --salida ../01_controladores/experimento_final/sesion_2 --verificar-xy --nota "sesion 2, bloque 2"
+    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s2.csv --ids S2_097,...,S2_144 --salida ../01_controladores/experimento_final/sesion_2 --verificar-xy --nota "sesion 2, bloque 3"
 
 Al terminar, dejar los motores sin par (enviar `E 0`). Descansar motores entre bloques.
 
@@ -46,3 +46,7 @@ Picos de cómputo del MPC en el bloque 4 (corridas completas), revisar en el an�
 ## Sesión 2, bloque 1 (25/12/2026)
 48/48 completas, sin eventos, detección mínima 100%. Temporal / contorno (mm) / vibración 4-35 Hz (m/s²): PD/PI 0.242 / 0.129 / 1.774; MPC+PD/PI 0.623 / 0.217 / 1.765; MPC+PD/PI+IMU 0.658 / 0.225 / 1.754.
 Corridas con cómputo del MPC > 23 ms: S2_003, S2_038, S2_039, S2_040.
+
+## Sesión 2, bloque 2 (25/12/2026)
+48/48 completas, sin eventos. El primer intento se detuvo en S2_049 por una pérdida de lectura de la IMU (`bloque2_intento1.log`);
+con el robot quieto leyó 60 s sin errores y al relanzar no se repitió. Si vuelve a pasar, revisar el cable de la IMU.
