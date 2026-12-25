@@ -1,9 +1,9 @@
 # Experimento final (empezado el 24/12/2026)
-Sesión 1, **bloque 1 completo: S1_001–S1_048 (48/384)**. Sigue el bloque 2 (S1_049–S1_096).
+Sesión 1, **bloques 1 y 2 completos: S1_001–S1_096 (96/384)**. Sigue el bloque 3 (S1_097–S1_144).
 
 Para seguir (corrida.py omite las completas), desde `codigo/`:
 
-    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s1.csv --ids S1_049,...,S1_096 --salida ../01_controladores/experimento_final/sesion_1 --verificar-xy --nota "bloque 2"
+    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s1.csv --ids S1_097,...,S1_144 --salida ../01_controladores/experimento_final/sesion_1 --verificar-xy --nota "bloque 3"
 
 Al terminar, dejar los motores sin par (enviar `E 0`). Descansar motores entre bloques.
 
@@ -15,3 +15,19 @@ Antes de correr:
 Medias del bloque 1 (1 réplica, preliminar): error temporal RMS cascada 0,255 mm,
 MPC sin IMU 0,651, MPC con IMU 0,636; contorno (encoders) 0,129 / 0,218 / 0,224.
 MPC: cómputo máximo 21,5 ms (> periodo de 20 ms); declarar como limitación.
+
+## Bloque 2 (25/12/2026)
+48/48 completas, sin eventos, detección 100 %, sin huecos de cámara. Medias (1 réplica por bloque, preliminar), RMS temporal / contorno por encoders en mm:
+cascada 0,229 / 0,126; MPC sin IMU 0,642 / 0,218; MPC con IMU 0,605 / 0,225.
+
+El primer intento se detuvo en S1_049 porque la IMU marcaba calibración (0,0,0,0) tras el encendido (`bloque2_intento1.log`,
+`verificacion_xy_S1_049_tramo1.json`); leída unos segundos después marcaba 3/3 y se relanzó. Antes de correr tras un encendido, comprobarla.
+
+El bloque 1 tuvo una interrupción en S1_019 (KeyboardInterrupt), que se repitió. Verificación XY de S1_001–S1_018 en
+`verificacion_xy_S1_001_tramo1.json` y de S1_019–S1_048 en `verificacion_xy_S1_001.json`.
+
+## Bloque 3 (25/12/2026): a medias, S1_097–S1_108 completas (108/384)
+S1_109 quedó incompleta ("el ciclo perdió el horizonte de envío"): cómputo del MPC p99 27 ms y máximo 32 ms (habitual 14,5 y 21 ms),
+con Chromium abierto en la Pi desde las 10:30. No tener otros programas abiertos durante las corridas.
+Para seguir: el mismo comando con S1_097...S1_144 (omite las completas y aparta la incompleta); antes renombrar
+bloque3.log y verificacion_xy_S1_097.json con sufijo _tramo1.

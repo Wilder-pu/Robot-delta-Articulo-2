@@ -1,0 +1,33 @@
+{
+ "id": "S1_049",
+ "sesion": "1",
+ "orden": "49",
+ "modo": "cerrado",
+ "figura": "cuadrado_100",
+ "v_mm_s": "300",
+ "carga_g": "0",
+ "replica": "2",
+ "z_mm": "-350",
+ "tipo": "experimento",
+ "creado_utc": "2026-12-25T14:41:51.108619+00:00",
+ "estado": "incompleto",
+ "error": "IMU sin calibraci\u00f3n completa de giroscopio y aceler\u00f3metro: (0, 0, 0, 0).",
+ "firmware": null,
+ "ganancias_pedidas": {
+  "kpp": 17.79,
+  "kdp": 0.0,
+  "kpv": 0.03715,
+  "kiv": 0.1354,
+  "alfa": 0.9465,
+  "beta": 0.1132,
+  "vmax": 3500.0,
+  "slew": 48240.0
+ },
+ "ganancias_leidas": null,
+ "huecos_cola": null,
+ "excluida": false,
+ "motivo_exclusion": "",
+ "homing": null,
+ "homing_previo_corrida": null,
+ "observaciones": ""
+}

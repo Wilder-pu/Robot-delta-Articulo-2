@@ -1,0 +1,22 @@
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-1, -1, -2]).
+Verificación XY: [-0.871, -0.183] RMS 0.955
+  residuo tras corregir (RMS mm): 0.345
+== DEMO_1_cascada: cerrado estrella_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.0712, "p95": 0.1335, "max": 0.2244}, "seguimiento_temporal_fk_mm": {"rms": 0.1391, "p95": 0.242, "max": 0.3388}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2472, "p95": 0.4936, "max": 0.7662}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.185, "error_camara_vs_fk_alineado_mm_rms": 0.7482, "brecha_contorno_rms_mm": 0.176}
+== DEMO_2_mpc_sin_imu: mpc_sin_imu estrella_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.073, "p95": 0.1363, "max": 0.2233}, "seguimiento_temporal_fk_mm": {"rms": 0.2334, "p95": 0.3859, "max": 0.7121}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.3462, "p95": 0.72, "max": 0.8593}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.1143, "brecha_contorno_rms_mm": 0.2732}
+== DEMO_3_mpc_imu: mpc_imu estrella_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.0739, "p95": 0.1462, "max": 0.1904}, "seguimiento_temporal_fk_mm": {"rms": 0.2118, "p95": 0.3747, "max": 0.5136}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2271, "p95": 0.4165, "max": 0.7306}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.2, "error_camara_vs_fk_alineado_mm_rms": 1.1662, "brecha_contorno_rms_mm": 0.1532}

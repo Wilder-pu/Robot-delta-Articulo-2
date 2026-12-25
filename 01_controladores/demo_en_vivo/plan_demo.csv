@@ -1,0 +1,4 @@
+id,sesion,orden,modo,figura,v_mm_s,carga_g,replica,z_mm,tipo
+DEMO_1_cascada,1,1,cerrado,estrella_R50,100,0,1,-350,demo
+DEMO_2_mpc_sin_imu,1,2,mpc_sin_imu,estrella_R50,100,0,1,-350,demo
+DEMO_3_mpc_imu,1,3,mpc_imu,estrella_R50,100,0,1,-350,demo

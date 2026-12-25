@@ -61,3 +61,15 @@ Identificación en lazo abierto en `00_base_comun/identificacion/ident_02_art2/`
 
 ## Antecedente a tener en cuenta
 `antecedentes/Resultados_paper/comparacion_paper.csv` (09/12/2026): el **MPC articular, sin IMU,** dio más error por cinemática directa que PD/PI (≈ 0,53 frente a 0,14-0,20 mm a 150 mm/s; 2-3,6 frente a 0,29 mm a 300 mm/s). Son 1 o 2 réplicas de 4, así que no es concluyente.
+
+## Cambio de enfoque (25/12/2026): la IMU como medida independiente
+**Pregunta:** ¿qué controlador sigue mejor la trayectoria y cuánto hace vibrar el efector?
+- Error: encoders y cámara. Vibración del efector: IMU (100 Hz), igual para los tres controladores.
+- MPC con IMU: se mantiene como tercera condición, en una sección corta; su resultado se reporta.
+- Controladores congelados, plan de 384 corridas y figuras sin cambios.
+
+**Banda de vibración:** principal 8-45 Hz; se reporta también la original 4-35 Hz.
+Decidido **después** de ver el espectro de las primeras 96 corridas (`analisis/espectro_imu.py`) y antes de las 288 restantes:
+declararlo así en el artículo. Motivo: el pico XY en 4-5 Hz parece ser el movimiento de la propia trayectoria (hipótesis sin comprobar).
+
+Descartado: filtro de trayectoria (input shaping) a 19,5 Hz; la banda 17-22 Hz es solo el 16 % de la energía XY en 4-35 Hz.

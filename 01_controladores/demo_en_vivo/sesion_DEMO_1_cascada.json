@@ -1,0 +1,75 @@
+{
+ "plan": "../01_controladores/demo_en_vivo/plan_demo.csv",
+ "ganancias": {
+  "kpp": 17.79,
+  "kdp": 0.0,
+  "kpv": 0.03715,
+  "kiv": 0.1354,
+  "alfa": 0.9465,
+  "beta": 0.1132,
+  "vmax": 3500.0,
+  "slew": 48240.0
+ },
+ "nota": "demostracion en vivo",
+ "homing_por_corrida": true,
+ "corridas": [
+  {
+   "id": "DEMO_1_cascada",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.0712,
+    "p95": 0.1335,
+    "max": 0.2244,
+    "n": 446
+   },
+   "contorno_camara_mm": {
+    "rms": 0.2472,
+    "p95": 0.4936,
+    "max": 0.7662,
+    "n": 165
+   },
+   "latencia_camara_s": 0.185,
+   "brecha_contorno_rms_mm": 0.176,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "DEMO_2_mpc_sin_imu",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.073,
+    "p95": 0.1363,
+    "max": 0.2233,
+    "n": 446
+   },
+   "contorno_camara_mm": {
+    "rms": 0.3462,
+    "p95": 0.72,
+    "max": 0.8593,
+    "n": 151
+   },
+   "latencia_camara_s": 0.2,
+   "brecha_contorno_rms_mm": 0.2732,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "DEMO_3_mpc_imu",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.0739,
+    "p95": 0.1462,
+    "max": 0.1904,
+    "n": 446
+   },
+   "contorno_camara_mm": {
+    "rms": 0.2271,
+    "p95": 0.4165,
+    "max": 0.7306,
+    "n": 149
+   },
+   "latencia_camara_s": 0.2,
+   "brecha_contorno_rms_mm": 0.1532,
+   "deteccion_fraccion": 1.0
+  }
+ ],
+ "terminado_utc": "2026-12-25T15:11:00.205545+00:00"
+}

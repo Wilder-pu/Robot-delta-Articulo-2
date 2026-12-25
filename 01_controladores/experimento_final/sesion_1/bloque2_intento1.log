@@ -1,0 +1,9 @@
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-1, 0, -1]).
+Verificación XY: [-0.639, 0.074] RMS 0.765
+  residuo tras corregir (RMS mm): 0.414
+== S1_049: cerrado cuadrado_100 300 mm/s ==
+  INCOMPLETA: IMU sin calibración completa de giroscopio y acelerómetro: (0, 0, 0, 0).
+Se detiene la sesión tras una corrida incompleta.

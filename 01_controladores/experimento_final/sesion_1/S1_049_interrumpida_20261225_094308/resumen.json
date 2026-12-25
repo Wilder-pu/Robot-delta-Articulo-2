@@ -1,0 +1,62 @@
+{
+  "id": "S1_049",
+  "nombre": "S1_049 cerrado cuadrado_100 300",
+  "controlador": "pd_pi",
+  "etiqueta": "PD → PI en cascada",
+  "simulacion": false,
+  "parametros": {
+    "kpp": 17.79,
+    "kdp": 0.0,
+    "kpv": 0.0372,
+    "kiv": 0.1354,
+    "alfa": 0.9465,
+    "beta": 0.1132,
+    "slew": 48240.0,
+    "vmax": 3500.0
+  },
+  "comparacion": "b403e612042acff3",
+  "trayectoria": {
+    "figura": "cuadrado",
+    "velocidad_mm_s": 300.0,
+    "dt_s": 0.02,
+    "vertices_mm": [
+      [
+        50.0,
+        50.0,
+        -350.0
+      ],
+      [
+        -50.0,
+        50.0,
+        -350.0
+      ],
+      [
+        -50.0,
+        -50.0,
+        -350.0
+      ],
+      [
+        50.0,
+        -50.0,
+        -350.0
+      ],
+      [
+        50.0,
+        50.0,
+        -350.0
+      ]
+    ],
+    "diametro_mm": null,
+    "duracion_s": 2.5,
+    "parametrizacion": "quintica_v1"
+  },
+  "estado": "incompleto",
+  "creado_utc": "2026-12-25T14:41:51.046203+00:00",
+  "eventos": [],
+  "error": "IMU sin calibración completa de giroscopio y acelerómetro: (0, 0, 0, 0).",
+  "vibracion": {
+    "muestras": 0,
+    "rms_4_35_m_s2": null,
+    "calidad": "sin cobertura"
+  }
+}
