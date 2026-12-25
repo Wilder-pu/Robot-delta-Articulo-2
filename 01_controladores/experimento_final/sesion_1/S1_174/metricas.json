@@ -1,0 +1,48 @@
+{
+ "error_seguimiento_stm32": {
+  "e_inicio_cuentas": [
+   0.0,
+   -1.0,
+   1.0
+  ],
+  "e_fin_cuentas": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "e_max_abs_cuentas": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "variacion_en_corrida_cuentas": [
+   0.0,
+   1.0,
+   -1.0
+  ],
+  "nota": "e = error de seguimiento de la STM32 (en lazo abierto: pasos mandados \u00d7 cuentas/paso \u2212 encoder); variacion = cuentas ganadas/perdidas durante la corrida"
+ },
+ "contorno_fk_mm": {
+  "rms": 0.1219,
+  "p95": 0.2315,
+  "max": 0.3043,
+  "n": 162
+ },
+ "seguimiento_temporal_fk_mm": {
+  "rms": 0.523,
+  "p95": 0.8479,
+  "max": 1.0752,
+  "n": 162
+ },
+ "deteccion_fraccion": 1.0,
+ "contorno_camara_mm": {
+  "rms": 0.3416,
+  "p95": 0.6277,
+  "max": 0.6895,
+  "n": 54
+ },
+ "huecos_camara_en_movimiento": 0,
+ "latencia_camara_s": 0.2,
+ "error_camara_vs_fk_alineado_mm_rms": 2.8887,
+ "brecha_contorno_rms_mm": 0.2197
+}

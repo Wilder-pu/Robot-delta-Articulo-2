@@ -1,9 +1,9 @@
 # Experimento final (empezado el 24/12/2026)
-Sesión 1, **bloques 1–3 completos: S1_001–S1_144 (144/384)**. Sigue el bloque 4 (S1_145–S1_192).
+**Sesión 1 completa: S1_001–S1_192 (192/384)**. Sigue la sesión 2 (plan_experimento_s2.csv, salida experimento_final/sesion_2).
 
 Para seguir (corrida.py omite las completas), desde `codigo/`:
 
-    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s1.csv --ids S1_145,...,S1_192 --salida ../01_controladores/experimento_final/sesion_1 --verificar-xy --nota "bloque 4"
+    python3 -u pruebas/corrida_art2.py --plan ../protocolo/plan_experimento_s2.csv --ids S2_001,...,S2_048 --salida ../01_controladores/experimento_final/sesion_2 --verificar-xy --nota "sesion 2, bloque 1"
 
 Al terminar, dejar los motores sin par (enviar `E 0`). Descansar motores entre bloques.
 
@@ -37,3 +37,8 @@ Segundo tramo desde S1_109: 48/48 completas, sin eventos, detección 100 %. Medi
 cascada 0,248 / 0,128 / 1,975; MPC sin IMU 0,636 / 0,219 / 1,990; MPC con IMU 0,612 / 0,221 / 1,919.
 Para revisar en el análisis: cómputo del MPC alto en S1_118 (máx. 27,5 ms) y S1_124 (máx. 34,4 ms), completas; Chromium estaba abierto.
 La vibración media del bloque subió en los tres controladores respecto a los bloques 1-2 (causa sin determinar).
+
+## Bloque 4 y cierre de la sesión 1 (25/12/2026)
+48/48 completas, sin eventos, detección 100 %. Medias de la sesión 1 (64 por controlador), temporal / contorno (mm) / vibración 4-35 Hz (m/s²):
+cascada 0,242 / 0,128 / 1,815; MPC sin IMU 0,644 / 0,218 / 1,886; MPC con IMU 0,622 / 0,224 / 1,831.
+Picos de cómputo del MPC en el bloque 4 (corridas completas), revisar en el análisis: S1_153, 155, 156, 174, 176, 185, 186 (máx. 33 ms). Chromium seguía abierto.
