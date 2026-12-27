@@ -124,6 +124,22 @@ Ejemplo de trayectorias y de error en el tiempo (sesión 1, réplica 1, 450 mm/s
 ![Trayectorias a 450 mm/s](analisis/salida/trayectorias_450.png)
 ![Error en el tiempo, círculo a 450 mm/s](analisis/salida/error_tiempo_450.png)
 
+### ¿La IMU mejora la estimación de la posición del efector?
+Estudio posterior sobre las 384 corridas grabadas, sin mover el robot: cada estimación se compara con lo que ve la cámara, en la dirección perpendicular a la trayectoria. Detalle: [`analisis/estimacion_imu/RESULTADO.md`](analisis/estimacion_imu/RESULTADO.md).
+
+| Error frente a la cámara (mm RMS, media de las corridas) | 100 mm/s | 450 mm/s | Todas |
+|---|---|---|---|
+| Encoders | 0,277 | 1,079 | 0,581 |
+| Filtro de Kalman del MPC sin IMU | 0,276 | 1,096 | 0,586 |
+| Filtro de Kalman del MPC con IMU | 0,276 | 1,095 | 0,586 |
+| Encoders + doble integral de la IMU (> 4 Hz, no causal) | 0,285 | 1,128 | 0,601 |
+| Modelo lineal con encoders (aprendido en la otra sesión) | 0,308 | 0,790 | 0,449 |
+| Modelo lineal con encoders + IMU (aprendido en la otra sesión) | 0,308 | 0,782 | 0,449 |
+
+- **La IMU no mejoró la estimación** con ninguno de los métodos probados.
+- Un modelo que usa solo los encoders redujo el error un 23 %. Casi todo se explica con la **posición** del efector (0,467 mm usando solo eso), lo que apunta a un error fijo de geometría o de calibración de la cámara; no se ha separado cuál. A 100 mm/s el modelo empeora.
+- **Alcance:** la cámara (30 cuadros/s) no ve por encima de 15 Hz, así que no evalúa el modo de 19,5 Hz; no se estudió el retraso a lo largo de la trayectoria.
+
 ## Limitaciones conocidas
 - **Cómputo del MPC:** en 41 de las 256 corridas con MPC algún ciclo superó los 20 ms del periodo (máximo 34,4 ms). En parte de ellas había un navegador abierto en la Pi; no se comprobó que fuera la causa.
 - **Cámara:** la relación cámara-robot se desplaza entre días y se corrige por traslación. El 26/12 el desfase fue el mayor (2,0 y 2,5 mm RMS antes de corregir; ≈ 0,6 mm después, con límite de 0,7). Causa sin identificar.
@@ -163,9 +179,10 @@ No necesita el robot. Requiere Python con `numpy`, `pandas`, `scipy` y `matplotl
 
     python3 analisis/analisis.py          # métricas, estadística y figuras
     python3 analisis/figuras_readme.py    # trayectorias de ejemplo
+    python3 analisis/estimacion_imu/estudio.py    # estimación con IMU
 
 ## Pendiente
-- Estudiar qué puede aportar la IMU a la estimación del efector (sin cambiar los controladores del experimento).
+- Separar el error fijo dependiente de la posición: geometría del robot frente a calibración de la cámara.
 - Oscilación residual y tiempo de asentamiento al parar.
 - Robustez: perturbaciones y error en el modelo del MPC.
 - Bibliografía y redacción.

@@ -9,10 +9,13 @@
 - Cámara y vibración: sin diferencias significativas.
 - MPC con IMU frente a sin IMU: ninguna diferencia significativa tras Holm.
 
+## Estudio de estimación con IMU
+`analisis/estimacion_imu/`: la IMU no mejora la estimación frente a la cámara (0,449 mm con y sin ella en el modelo aprendido).
+
 ## Para declarar
 - Desfase XY de la cámara mayor el 26/12 (ver LEEME del experimento).
 - Cómputo del MPC: 41 de 256 corridas con algún ciclo > 20 ms (máximo 34,4 ms).
 
 ## Pendiente
-- Estudiar qué se puede hacer con las estimaciones con IMU (pedido del usuario). No cambiar los controladores congelados del experimento.
+- Separar geometría del robot frente a calibración de la cámara (error dependiente de la posición).
 - Punto a punto, robustez, bibliografía y redacción.
