@@ -50,3 +50,8 @@ Corridas con cómputo del MPC > 23 ms: S2_003, S2_038, S2_039, S2_040.
 ## Sesión 2, bloque 2 (25/12/2026)
 48/48 completas, sin eventos. El primer intento se detuvo en S2_049 por una pérdida de lectura de la IMU (`bloque2_intento1.log`);
 con el robot quieto leyó 60 s sin errores y al relanzar no se repitió. Si vuelve a pasar, revisar el cable de la IMU.
+
+## Sesión 2, bloques 3 y 4 (26/12/2026): experimento completo, 384/384
+96/96 completas, sin huecos, detección >= 99 %. Un ciclo del MPC > 23 ms (S2_155, 26,7 ms). Motores sin par al terminar.
+La verificación XY dio un desfase mayor que en días anteriores: RMS 2,03 mm (bloque 3) y 2,51 mm (bloque 4) antes de corregir;
+residuo tras corregir 0,60 y 0,58 mm (límite 0,7). Causa sin comprobar. Declararlo al reportar las medidas de cámara.
